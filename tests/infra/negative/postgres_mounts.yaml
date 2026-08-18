@@ -1,0 +1,5 @@
+# Negative control (KTD2): the implementation mounted into the database service under an innocent name.
+services:
+  postgres:
+    volumes:
+      - ./src:/db/extra:ro

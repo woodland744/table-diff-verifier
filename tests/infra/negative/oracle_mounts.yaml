@@ -1,0 +1,5 @@
+# Negative control (KTD18): the implementation mounted into the oracle under an innocent name.
+services:
+  oracle:
+    volumes:
+      - ./src:/oracle/extra:ro

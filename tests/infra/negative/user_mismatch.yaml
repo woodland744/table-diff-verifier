@@ -1,0 +1,4 @@
+# Negative control: a service running as root instead of the host user.
+services:
+  dev:
+    user: "0:0"

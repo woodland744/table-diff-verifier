@@ -1,0 +1,5 @@
+# Negative control (KTD2): the database published on every interface of the host.
+services:
+  postgres:
+    ports:
+      - "5432:5432"

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[project]
+name = "table-diff-verifier"
+# The release is a merge to local master after the release review: no tag, no wheel, no push (KTD12).
+version = "0.1.0"
+description = "Report exactly what differs between two PostgreSQL relations, and say what was not compared."
+requires-python = ">=3.12"
+dependencies = ["psycopg[binary]", "jsonschema"]
+
+[project.scripts]
+table-diff = "table_diff.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/table_diff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+# Test modules may share a basename across directories.
+addopts = "--import-mode=importlib"

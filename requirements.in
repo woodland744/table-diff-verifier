@@ -1,0 +1,5 @@
+# Direct dependencies of the dev image (KTD1). Regenerate requirements.lock with `make lock`;
+# docs/decisions/0001-toolchain-pins.md records each pin and when it was resolved.
+psycopg[binary]
+jsonschema
+pytest
