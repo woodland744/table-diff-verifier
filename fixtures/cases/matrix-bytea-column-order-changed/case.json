@@ -1,0 +1,77 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "v",
+    "type": "bytea"
+   },
+   {
+    "name": "id",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    {
+     "hex": "00ff"
+    },
+    1
+   ],
+   [
+    {
+     "hex": "00ff"
+    },
+    2
+   ],
+   [
+    {
+     "hex": "00ff"
+    },
+    3
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "bytea"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    {
+     "hex": "00ff"
+    }
+   ],
+   [
+    2,
+    {
+     "hex": "00ff"
+    }
+   ],
+   [
+    3,
+    {
+     "hex": "00ff"
+    }
+   ]
+  ]
+ },
+ "case": "matrix-bytea-column-order-changed",
+ "covers": [
+  "R6"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

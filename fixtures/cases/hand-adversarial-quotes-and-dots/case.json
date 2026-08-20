@@ -1,0 +1,6 @@
+{"case": "hand-adversarial-quotes-and-dots", "kind": "hand", "covers": ["R21"],
+ "before": {"schema": "a\"b", "relation": "c.d", "columns": [{"name": "k\"1", "type": "int4"}, {"name": "v.w", "type": "text"}],
+            "rows": [[1, "x"], [2, "y"]]},
+ "after": {"schema": "a\"b", "relation": "e\"f", "columns": [{"name": "k\"1", "type": "int4"}, {"name": "v.w", "type": "text"}],
+           "rows": [[1, "x"], [2, "z"]]},
+ "key": ["k\"1"], "exclude": []}

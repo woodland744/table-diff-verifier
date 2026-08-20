@@ -1,0 +1,61 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "time"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    "10:00:00",
+    1
+   ],
+   [
+    "10:00:01",
+    2
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "time"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    "10:00:00",
+    1
+   ],
+   [
+    "10:00:01",
+    2
+   ],
+   [
+    "10:00:02",
+    3
+   ]
+  ]
+ },
+ "case": "matrix-time-key-only-before",
+ "covers": [
+  "R9"
+ ],
+ "exclude": [],
+ "key": [
+  "k"
+ ],
+ "kind": "matrix"
+}

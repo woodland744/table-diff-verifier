@@ -1,0 +1,70 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "numeric(10,2)"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    "1.50",
+    1
+   ],
+   [
+    "1.51",
+    2
+   ],
+   [
+    "2.00",
+    3
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "numeric(10,2)"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    "1.50",
+    1
+   ],
+   [
+    "1.51",
+    2
+   ],
+   [
+    "2.00",
+    3
+   ],
+   [
+    "1.50",
+    9
+   ]
+  ]
+ },
+ "case": "matrix-numeric10_2-key-duplicate-before-single-after",
+ "covers": [
+  "R3",
+  "R12"
+ ],
+ "exclude": [],
+ "key": [
+  "k"
+ ],
+ "kind": "matrix"
+}

@@ -1,0 +1,49 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "numeric(12,4)"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    "1.5100"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "numeric(10,2)"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    "1.50"
+   ]
+  ]
+ },
+ "case": "matrix-retype-numeric10_2-to-numeric12_4-changed",
+ "covers": [
+  "R8"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

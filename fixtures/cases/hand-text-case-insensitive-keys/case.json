@@ -1,0 +1,7 @@
+{"case": "hand-text-case-insensitive-keys", "kind": "hand", "covers": ["R3", "R7"],
+ "collations": {"ci": {"locale": "und-u-ks-level2"}},
+ "before": {"relation": "before", "columns": [{"name": "k", "type": "text", "collation": "ci"}, {"name": "n", "type": "int4"}],
+            "rows": [["A", 1], ["a", 2], ["b", 3]]},
+ "after": {"relation": "after", "columns": [{"name": "k", "type": "text", "collation": "ci"}, {"name": "n", "type": "int4"}],
+           "rows": [["A", 1], ["a", 5], ["b", 3]]},
+ "key": ["k"], "exclude": []}

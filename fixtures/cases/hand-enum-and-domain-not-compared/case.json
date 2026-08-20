@@ -1,0 +1,7 @@
+{"case": "hand-enum-and-domain-not-compared", "kind": "hand", "covers": ["R8", "R12"],
+ "types": {"mood": {"enum": ["sad", "ok"]}, "posint": {"domain": "int4"}},
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "m", "type": "mood"}, {"name": "p", "type": "posint"}],
+            "rows": [[1, "sad", 1], [2, "ok", 2]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "m", "type": "mood"}, {"name": "p", "type": "posint"}],
+           "rows": [[1, "sad", 1], [2, "ok", 2]]},
+ "key": ["id"], "exclude": []}

@@ -1,0 +1,6 @@
+{"case": "hand-jsonb-not-compared", "kind": "hand", "covers": ["R8", "R12", "AE7"],
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "doc", "type": "jsonb"}, {"name": "n", "type": "int4"}],
+            "rows": [[1, "{\"a\": 1}", 10], [2, "{\"a\": 2}", 20]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "doc", "type": "jsonb"}, {"name": "n", "type": "int4"}],
+           "rows": [[1, "{\"a\": 1}", 10], [2, "{\"a\": 2}", 20]]},
+ "key": ["id"], "exclude": []}

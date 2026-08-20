@@ -1,0 +1,6 @@
+{"case": "hand-adversarial-reserved-words", "kind": "hand", "covers": ["R21"],
+ "before": {"schema": "select", "relation": "table", "columns": [{"name": "order", "type": "int4"}, {"name": "from", "type": "text"}, {"name": "select", "type": "text"}],
+            "rows": [[1, "x", "p"], [2, "y", "q"]]},
+ "after": {"schema": "select", "relation": "where", "columns": [{"name": "order", "type": "int4"}, {"name": "from", "type": "text"}, {"name": "select", "type": "text"}],
+           "rows": [[1, "x", "p"], [2, "y", "r"]]},
+ "key": ["order"], "exclude": []}

@@ -1,0 +1,49 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "int8"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    6
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "int4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    5
+   ]
+  ]
+ },
+ "case": "matrix-retype-int4-to-int8-changed",
+ "covers": [
+  "R8"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

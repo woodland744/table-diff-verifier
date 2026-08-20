@@ -1,0 +1,6 @@
+{"case": "hand-duplicate-key-and-another-change", "kind": "hand", "covers": ["R3", "R12", "AE2"],
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "v", "type": "text"}],
+            "rows": [[1, "a"], [1, "b"], [2, "x"], [3, "z"]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "v", "type": "text"}],
+           "rows": [[1, "a"], [2, "y"], [3, "z"]]},
+ "key": ["id"], "exclude": []}

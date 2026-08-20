@@ -1,0 +1,3 @@
+[
+  {"origin": "streaming-reference-platform", "ref": "master", "ref_commit": "6ad319e0e8ebb5ed0e21865db5dcbd54a26a0994", "path": "booking-analytics/fixtures/expected/retro-correction.json", "last_changed_commit": "89f58fb0cbb91c42872006893083dce4f8b4e5e7", "sha256": "71064fe00f039ad67abe66c742a77bed9e3d18ad0d83be75ab5c8f657687614b", "target": "fixtures/streaming/retro-correction.json"}
+]

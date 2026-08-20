@@ -1,0 +1,72 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "date"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    "2026-01-02"
+   ],
+   [
+    2,
+    "2026-01-02"
+   ],
+   [
+    3,
+    "2026-01-02"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "date"
+   },
+   {
+    "name": "extra",
+    "type": "date"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    "2026-01-02",
+    "2026-01-02"
+   ],
+   [
+    2,
+    "2026-01-02",
+    "2026-01-02"
+   ],
+   [
+    3,
+    "2026-01-02",
+    "2026-01-02"
+   ]
+  ]
+ },
+ "case": "matrix-date-column-removed",
+ "covers": [
+  "R6"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

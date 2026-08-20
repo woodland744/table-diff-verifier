@@ -1,0 +1,65 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "v",
+    "type": "int8"
+   },
+   {
+    "name": "id",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    9007199254740993,
+    1
+   ],
+   [
+    9007199254740993,
+    2
+   ],
+   [
+    9007199254740993,
+    3
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "int8"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    9007199254740993
+   ],
+   [
+    2,
+    9007199254740993
+   ],
+   [
+    3,
+    9007199254740993
+   ]
+  ]
+ },
+ "case": "matrix-int8-column-order-changed",
+ "covers": [
+  "R6"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

@@ -1,0 +1,69 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "varchar(10)"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    "alpha",
+    1
+   ],
+   [
+    "beta",
+    2
+   ],
+   [
+    "gamma",
+    3
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "varchar(10)"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    "alpha",
+    1
+   ],
+   [
+    "beta",
+    2
+   ],
+   [
+    "gamma",
+    3
+   ],
+   [
+    "alpha",
+    9
+   ]
+  ]
+ },
+ "case": "matrix-varchar10-key-duplicate-before",
+ "covers": [
+  "R3"
+ ],
+ "exclude": [],
+ "key": [
+  "k"
+ ],
+ "kind": "matrix"
+}

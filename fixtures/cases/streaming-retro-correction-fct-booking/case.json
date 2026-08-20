@@ -1,0 +1,184 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "booking_id",
+    "type": "text"
+   },
+   {
+    "name": "booking_version",
+    "type": "int4"
+   },
+   {
+    "name": "status",
+    "type": "text"
+   },
+   {
+    "name": "amount_minor",
+    "type": "int8"
+   },
+   {
+    "name": "currency",
+    "type": "text"
+   },
+   {
+    "name": "booked_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "customer_id",
+    "type": "text"
+   },
+   {
+    "name": "property_id",
+    "type": "text"
+   },
+   {
+    "name": "customer_segment",
+    "type": "text"
+   },
+   {
+    "name": "property_region",
+    "type": "text"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    "RC1",
+    1,
+    "confirmed",
+    10000,
+    "EUR",
+    "2026-01-05T12:00:00.000000Z",
+    "C1",
+    "P1",
+    "leisure",
+    "south"
+   ],
+   [
+    "RC2",
+    1,
+    "confirmed",
+    20000,
+    "EUR",
+    "2025-12-20T12:00:00.000000Z",
+    "C1",
+    "P1",
+    "leisure",
+    "north"
+   ],
+   [
+    "RC3",
+    1,
+    "confirmed",
+    30000,
+    "EUR",
+    "2026-02-10T12:00:00.000000Z",
+    "C1",
+    "P1",
+    "leisure",
+    "south"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "booking_id",
+    "type": "text"
+   },
+   {
+    "name": "booking_version",
+    "type": "int4"
+   },
+   {
+    "name": "status",
+    "type": "text"
+   },
+   {
+    "name": "amount_minor",
+    "type": "int8"
+   },
+   {
+    "name": "currency",
+    "type": "text"
+   },
+   {
+    "name": "booked_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "customer_id",
+    "type": "text"
+   },
+   {
+    "name": "property_id",
+    "type": "text"
+   },
+   {
+    "name": "customer_segment",
+    "type": "text"
+   },
+   {
+    "name": "property_region",
+    "type": "text"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    "RC1",
+    1,
+    "confirmed",
+    10000,
+    "EUR",
+    "2026-01-05T12:00:00.000000Z",
+    "C1",
+    "P1",
+    "leisure",
+    "north"
+   ],
+   [
+    "RC2",
+    1,
+    "confirmed",
+    20000,
+    "EUR",
+    "2025-12-20T12:00:00.000000Z",
+    "C1",
+    "P1",
+    "leisure",
+    "north"
+   ],
+   [
+    "RC3",
+    1,
+    "confirmed",
+    30000,
+    "EUR",
+    "2026-02-10T12:00:00.000000Z",
+    "C1",
+    "P1",
+    "leisure",
+    "north"
+   ]
+  ]
+ },
+ "case": "streaming-retro-correction-fct-booking",
+ "covers": [
+  "R18",
+  "AE4"
+ ],
+ "exclude": [],
+ "key": [
+  "booking_id"
+ ],
+ "kind": "streaming",
+ "origin": {
+  "after_phase": 2,
+  "before_phase": 1,
+  "file": "fixtures/streaming/retro-correction.json",
+  "table": "fct_booking"
+ }
+}
