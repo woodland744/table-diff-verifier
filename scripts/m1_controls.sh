@@ -1,0 +1,238 @@
+#!/usr/bin/env bash
+# M1 mutation controls: each mutation, made in a scratch clone of HEAD, must make its guarding test
+# fail at the assertion under test (scripts/controls.sh). Run it through `make controls M=m1`.
+# Usage: bash scripts/m1_controls.sh FACTS_DIR   (the facts the compose tests read)
+set -euo pipefail
+shopt -s inherit_errexit
+cd "$(dirname "$0")/.."
+facts=${1:?usage: m1_controls.sh FACTS_DIR}
+# shellcheck source=scripts/controls.sh
+source scripts/controls.sh
+controls_setup m1-controls
+compose_env=("TDV_FACTS=/workspace/$facts")
+zeros=$(printf '0%.0s' $(seq 40))   # the parametrize id of the stale-tree case
+
+# KTD2: the compose check, judged on the running stack
+control swap-not-checked scripts/check_compose.py \
+  '        elif svc.get("memswap_limit") != svc["mem_limit"]:' \
+  '        elif False:' \
+  tests/infra/test_check_compose.py::test_uncapped_swap_is_reported_with_its_values \
+  'assert "FAIL swap_not_capped: dev memswap_limit 2684354560 != mem_limit 1342177280" in result.stdout' \
+  "${compose_env[@]}"
+
+control running-total-counts-only-this-project scripts/check_compose.py \
+  '            continue  # another dc repo or project: it counts toward the track budget only' \
+  '            total_cpus -= cpus; total_mib -= mem / 1024**2; continue' \
+  tests/infra/test_check_compose.py::test_other_dc_repo_containers_count_toward_the_budget \
+  'assert "FAIL over_budget_running: dc containers hold 3.10 CPUs and 5120 MiB" in result.stdout' \
+  "${compose_env[@]}"
+
+control budget-exclusive scripts/check_compose.py \
+  '    if total_cpus > BUDGET_CPUS + 1e-9 or total_mib > BUDGET_MIB:' \
+  '    if total_cpus >= BUDGET_CPUS or total_mib >= BUDGET_MIB:' \
+  tests/infra/test_check_compose.py::test_other_dc_repo_containers_exactly_at_the_budget_pass \
+  'assert "FAIL over_budget_running" not in result.stdout' "${compose_env[@]}"
+
+control negative-any-reason scripts/check_compose.py \
+  '        details = [d for r, d in found if r == reason]' \
+  '        details = [d for r, d in found]' \
+  tests/infra/test_check_compose.py::test_negative_control_failing_for_another_reason_fails_the_check \
+  'assert "negative privileged: NOT rejected for privileged (got docker_socket)" in result.stdout' \
+  "${compose_env[@]}"
+
+control restart-ignored scripts/check_compose.py \
+  '        if c.get("RestartCount"):' \
+  '        if False:' \
+  tests/infra/test_check_compose.py::test_a_restarted_container_fails_with_its_count \
+  'assert f"FAIL container_restarted: {LIVE}-dev-1 restarted 2 time(s); memory.events were reset" in result.stdout' \
+  "${compose_env[@]}"
+
+control identity-ignores-started-at scripts/check_compose.py \
+  '            identity = {(c["Id"], (c.get("State") or {}).get("StartedAt"), c.get("RestartCount") or 0)' \
+  '            identity = {(c["Id"], baseline.get(service, (0, 0))[1], c.get("RestartCount") or 0)' \
+  tests/infra/test_check_compose.py::test_the_identity_baseline_catches_a_restart_that_leaves_the_restart_count_at_zero \
+  'assert "FAIL container_replaced: dev is [('"'"'" in result.stdout' \
+  "${compose_env[@]}"
+
+control tree-label-not-compared scripts/check_compose.py \
+  '            if labels.get("jobs.tree") != host.get("git_tree"):' \
+  '            if False:' \
+  "tests/infra/test_check_compose.py::test_an_image_not_built_from_heads_tree_fails[$zeros]" \
+  'assert "FAIL stale_image_tree: dev runs an image whose jobs.tree label is not HEAD'"'"'s tree hash" in result.stdout' \
+  "${compose_env[@]}"
+
+control stack-not-required scripts/check_compose.py \
+  '        if len(ours.get(service, [])) != 1:' \
+  '        if False:' \
+  tests/infra/test_check_compose.py::test_a_stack_that_is_not_running_fails \
+  'assert f"FAIL stack_not_running: {service}: 0 running container(s), expected 1" in result.stdout' \
+  "${compose_env[@]}"
+
+control no-network-service-allowed scripts/check_compose.py \
+  '    if name in NO_NETWORK_SERVICES and (svc.get("network_mode") != "none" or svc.get("networks")):' \
+  '    if False:' \
+  tests/infra/test_check_compose.py::test_live_config_passes \
+  'assert f"negative {reason}: failed as expected" in result.stdout' \
+  "${compose_env[@]}"
+
+control fact-negative-vacuous scripts/check_compose.py \
+  '        if reason in base:' \
+  '        if False:' \
+  tests/infra/test_check_compose.py::test_a_fact_negative_that_the_real_facts_already_show_proves_nothing \
+  'assert "negative stale_image_tree: the real facts already show stale_image_tree" in result.stdout' \
+  "${compose_env[@]}"
+
+# Text hygiene: U+2028 must be reported
+control hygiene-misses-line-separator tests/test_text_hygiene.py \
+  'INVISIBLE = {"Cc", "Cf", "Zl", "Zp"}' \
+  'INVISIBLE = {"Cc", "Cf", "Zp"}' \
+  tests/test_text_hygiene.py::test_the_check_reports_each_kind_without_echoing_the_line \
+  'assert result == [("x.md", 2, code)] and canary not in repr(result)'
+
+# The line-splitting guard must see splitlines
+control guard-ignores-splitlines tests/test_no_line_splitting.py \
+  'FORBIDDEN_METHODS = {"splitlines", "readlines", "read_text", "write_text"}' \
+  'FORBIDDEN_METHODS = {"readlines", "read_text", "write_text"}' \
+  "tests/test_no_line_splitting.py::test_the_guard_finds_each_form[text.splitlines()-expected0]" \
+  'assert violations(ast.parse(source)) == expected'
+
+# Evidence headers: a status must match whole
+control status-prefix-match scripts/evidence.py \
+  'STATUS = re.compile(r"(passed|failed|unavailable|pending: \S.*)\Z")' \
+  'STATUS = re.compile(r"(passed|failed|unavailable|pending: \S.*)")' \
+  "tests/infra/test_evidence.py::test_header_rejects_any_other_status[passed!]" \
+  'assert "status must be passed, failed, unavailable or '"'"'pending: <reason>'"'"'" in result.stderr'
+
+# errexit (host side): a substitution used as an argument, and a function called from a condition
+host_control facts-substitution-as-argument scripts/docker_facts.sh \
+  'porcelain=$(git -C "$repo" status --porcelain)
+dirty=false
+[ -z "$porcelain" ] || dirty=true' \
+  'dirty=false
+[ -z "$(git -C "$repo" status --porcelain)" ] || dirty=true' \
+  'FAIL: docker_facts.sh recorded facts after git status failed' \
+  bash tests/infra/test_errexit.sh
+
+host_control owned-in-a-condition scripts/run_project.sh \
+  '  ( set -e; owned "$project" "$token" )
+  rc=$?' \
+  '  owned "$project" "$token" && rc=0 || rc=$?' \
+  'FAIL: run_project.sh down went on after docker ps failed' \
+  bash tests/infra/test_errexit.sh
+
+# Fixtures: a changed vendored byte, a changed generator type list, a changed matrix byte
+control vendored-fixture-byte-changed fixtures/streaming/retro-correction.json \
+  '"scenario": "retro-correction",' \
+  '"scenario": "retro-correctioN",' \
+  tests/test_fixtures.py::test_the_vendored_file_is_the_one_sources_json_records_and_no_host_path_is_recorded \
+  'assert hashlib.sha256((REPO / entry["target"]).read_bytes()).hexdigest() == entry["sha256"]' \
+  "${compose_env[@]}"
+
+control generator-type-list-changed scripts/gen_matrix.py \
+  '    "bool": [True, False],
+' \
+  '' \
+  tests/test_fixtures.py::test_the_matrix_crosses_every_supported_type_with_every_kind_that_applies \
+  'assert {fixture_types.split(t)[0] for t in declared} == set(fixture_types.SUPPORTED)' \
+  "${compose_env[@]}"
+
+control matrix-case-byte-changed fixtures/cases/matrix-int2-identical/case.json \
+  '"case": "matrix-int2-identical",' \
+  '"case": "matrix-int2-identicaL",' \
+  tests/test_fixtures.py::test_the_matrix_regenerates_byte_identical_and_a_changed_type_list_is_drift \
+  'assert gen_matrix.generate() == committed' \
+  "${compose_env[@]}"
+
+control streaming-conversion-changed scripts/convert_streaming.py \
+  '        "covers": ["R18", "AE4"]},' \
+  '        "covers": ["R18"]},' \
+  tests/test_fixtures.py::test_the_streaming_cases_regenerate_byte_identical_from_the_vendored_phases \
+  'assert convert_streaming.generate() == have and len(have) == 3' \
+  "${compose_env[@]}"
+
+# The loader: a value that does not read back as written is refused
+control read-back-compares-nothing scripts/load_fixtures.py \
+  '            if all(same(f, e, c) for (f, e), c in zip(decoded, candidate)):' \
+  '            if True:' \
+  tests/test_fixtures.py::test_the_read_back_notices_a_value_that_was_changed_after_loading \
+  'with pytest.raises(load_fixtures.FixtureError) as caught:' \
+  "${compose_env[@]}"
+
+# The database: rights, read through a real stack started from the mutated clone (each control starts its own fresh one)
+db_control diff-reader-granted-insert db/init/01-roles.sql \
+  'GRANT SELECT ON TABLES TO diff_reader;' \
+  'GRANT SELECT, INSERT ON TABLES TO diff_reader;' \
+  tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501 \
+  'with pytest.raises(psycopg.Error) as caught:'
+
+db_control temporary-not-revoked db/init/01-roles.sql \
+  'REVOKE TEMPORARY ON DATABASE diff FROM PUBLIC;' \
+  'SELECT 1;' \
+  tests/test_roles.py::test_diff_reader_has_no_temporary_privilege_on_the_database \
+  "assert reader.execute(\"SELECT has_database_privilege('diff_reader', 'diff', 'TEMPORARY')\").fetchone() == (False,)"
+
+db_control superuser-password-readable-in-dev compose.yaml \
+  '    working_dir: /workspace
+    environment:
+      TZ: UTC' \
+  '    working_dir: /workspace
+    environment:
+      TZ: UTC
+      POSTGRES_PASSWORD: leaked' \
+  tests/test_credentials.py::test_the_environment_holds_no_password_and_no_superuser_setting \
+  'assert "PASSWORD" not in name.upper() or name == "PGPASSFILE", name'
+
+db_control login-roles-reach-any-database db/init/00-hba.sh \
+  'host    diff  diff_reader     all       scram-sha-256' \
+  'host    all   diff_reader     all       scram-sha-256' \
+  tests/test_roles.py::test_a_login_role_reaches_only_the_diff_database \
+  'with pytest.raises(psycopg.OperationalError):'
+
+# The guards
+clone_control stray-tracked-file-passes tests/infra/test_tracked_files.sh \
+  '|\.pyc$|' \
+  '|' \
+  'FAIL: a lone .pyc fails' \
+  bash tests/infra/test_tracked_files.sh
+
+clone_control readme-exit-code-differs README.md \
+  'python scripts/load_fixtures.py --list # exit 0' \
+  'python scripts/load_fixtures.py --list # exit 1' \
+  'FAIL: command 1 exits 0, the README documents 1' \
+  bash scripts/check_readme.sh
+
+clone_control readme-command-cannot-run README.md \
+  'python scripts/load_fixtures.py --list # exit 0' \
+  'python scripts/load_fixtures_gone.py --list # exit 0' \
+  'FAIL: command 1 exits' \
+  bash scripts/check_readme.sh
+
+control dirty-tree-accepted scripts/check_compose.py \
+  '    if host.get("git_dirty") is not False:' \
+  '    if False:' \
+  tests/infra/test_check_compose.py::test_a_dirty_working_tree_fails \
+  'assert "FAIL dirty_tree: the working tree is not clean" in result.stdout, result.stdout' \
+  "${compose_env[@]}"
+
+control evidence-accepts-a-dirty-tree scripts/evidence.py \
+  '    if host.get("git_dirty") is not False:' \
+  '    if False:' \
+  tests/infra/test_evidence.py::test_header_refuses_a_dirty_working_tree \
+  'assert result.returncode == 1 and "the working tree is not clean" in result.stderr'
+
+# The work runs inside the checked stack: the second check is part of the script
+clone_control check-stack-skips-the-second-check scripts/check_stack.sh \
+  '    check "$facts-after"' \
+  '    true' \
+  'FAIL: unexpected sequence' \
+  bash tests/infra/test_check_stack.sh
+
+# Another project's postgres container is another runner
+clone_control exclusive-ignores-postgres scripts/run_exclusive.sh \
+  '($3 == "dev" || $3 == "postgres")' \
+  '($3 == "dev")' \
+  'FAIL: expected exit 3, got 0' \
+  bash tests/infra/test_run_exclusive.sh
+
+[ "$failures" -eq 0 ] || { echo "m1_controls: $failures control(s) did not fail as required" >&2; exit 1; }
+echo "m1_controls: passed (every mutation failed its guarding test at the assertion under test)"
