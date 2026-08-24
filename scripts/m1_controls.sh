@@ -185,7 +185,7 @@ db_control login-roles-reach-any-database db/init/00-hba.sh \
   'host    diff  diff_reader     all       scram-sha-256' \
   'host    all   diff_reader     all       scram-sha-256' \
   tests/test_roles.py::test_a_login_role_reaches_only_the_diff_database \
-  'with pytest.raises(psycopg.OperationalError):'
+  'with pytest.raises(psycopg.OperationalError) as caught:'
 
 # The guards
 clone_control stray-tracked-file-passes tests/infra/test_tracked_files.sh \
