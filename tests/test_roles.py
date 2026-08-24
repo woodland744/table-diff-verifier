@@ -4,6 +4,8 @@
 exactly and from a READ WRITE transaction: PostgreSQL lets any role begin one, so a read-only default alone could hide a
 missing privilege check (it would answer 25006 instead). `default_transaction_read_only` is defence in depth only."""
 
+from pathlib import Path
+
 import psycopg
 import pytest
 from psycopg import errors
@@ -114,8 +116,11 @@ def test_the_bootstrap_superuser_cannot_log_in_over_the_network():
 
 
 def test_a_login_role_reaches_only_the_diff_database():
-    with pytest.raises(psycopg.OperationalError):
-        psycopg.connect(user="diff_reader", dbname="postgres", connect_timeout=15)
+    """With its own correct password, so that only pg_hba.conf can be what refuses it."""
+    password = Path("/secrets/diff_reader.pw").read_text("ascii")
+    with pytest.raises(psycopg.OperationalError) as caught:
+        psycopg.connect(user="diff_reader", dbname="postgres", password=password, passfile="/nonexistent", connect_timeout=15)
+    assert "pg_hba.conf" in str(caught.value)
 
 
 def test_a_connection_with_pgpassword_unset_authenticates_through_the_tmpfs_passfile(reader):

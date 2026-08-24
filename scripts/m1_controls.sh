@@ -71,8 +71,8 @@ control stack-not-required scripts/check_compose.py \
 control no-network-service-allowed scripts/check_compose.py \
   '    if name in NO_NETWORK_SERVICES and (svc.get("network_mode") != "none" or svc.get("networks")):' \
   '    if False:' \
-  tests/infra/test_check_compose.py::test_live_config_passes \
-  'assert f"negative {reason}: failed as expected" in result.stdout' \
+  "tests/infra/test_check_compose.py::test_violation_fails_with_its_reason[no_network_service-change]" \
+  'assert f"FAIL {reason}:" in result.stdout' \
   "${compose_env[@]}"
 
 control fact-negative-vacuous scripts/check_compose.py \
@@ -151,12 +151,11 @@ control streaming-conversion-changed scripts/convert_streaming.py \
   "${compose_env[@]}"
 
 # The loader: a value that does not read back as written is refused
-control read-back-compares-nothing scripts/load_fixtures.py \
+db_control read-back-compares-nothing scripts/load_fixtures.py \
   '            if all(same(f, e, c) for (f, e), c in zip(decoded, candidate)):' \
   '            if True:' \
   tests/test_fixtures.py::test_the_read_back_notices_a_value_that_was_changed_after_loading \
-  'with pytest.raises(load_fixtures.FixtureError) as caught:' \
-  "${compose_env[@]}"
+  'with pytest.raises(load_fixtures.FixtureError) as caught:'
 
 # The database: rights, read through a real stack started from the mutated clone (each control starts its own fresh one)
 db_control diff-reader-granted-insert db/init/01-roles.sql \

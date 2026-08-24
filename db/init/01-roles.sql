@@ -8,7 +8,7 @@ CREATE ROLE fixture_loader LOGIN PASSWORD :'loader_password' NOSUPERUSER NOCREAT
 CREATE ROLE diff_reader LOGIN PASSWORD :'reader_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
 
 -- Nothing is granted to PUBLIC: no role connects, creates temporary objects or creates in `public` unless named here.
-REVOKE ALL ON DATABASE diff FROM PUBLIC;
+REVOKE CONNECT ON DATABASE diff FROM PUBLIC;
 REVOKE TEMPORARY ON DATABASE diff FROM PUBLIC;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE diff TO fixture_loader, diff_reader;
