@@ -7,6 +7,8 @@ name the file, line and code point, never the line's text. Ported from streaming
 import unicodedata
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parents[1]
 # Ignored by .gitignore or not part of the repo's text.
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "dist", "build", ".venv"}
@@ -58,6 +60,8 @@ def test_no_text_file_contains_invisible_characters():
 
 
 def test_the_committed_evidence_is_scanned_and_scratch_is_not():
+    if not (REPO / "docs" / "evidence" / "m1.md").exists():
+        pytest.skip("no milestone evidence is committed yet")
     scanned = {str(rel) for rel, _ in text_files(REPO)}
     assert "docs/evidence/raw/m1/m1-header.json" in scanned
     assert "docs/evidence/m1.md" in scanned

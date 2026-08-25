@@ -196,7 +196,7 @@ def check_service_isolation(fail, name, svc, repo_root):
 
 
 def check_pinned_mounts(fail, name, svc, repo_root):
-    """KTD2, KTD18: the service mounts exactly its pinned set, each a bind with the pinned access."""
+    """KTD2: the service mounts exactly its pinned set, each a bind with the pinned access."""
     pinned = PINNED_MOUNTS[name]
     mounts = svc.get("volumes") or []
     found = {(relative_to_repo(m.get("source", ""), repo_root) if m.get("type") == "bind" else m.get("source", ""),

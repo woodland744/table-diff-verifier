@@ -3,8 +3,8 @@
 The supported types are the allowlist of KTD7 (what the engine compares); the unsupported ones are declared so that a case can
 show them not being compared. A fixture value is JSON: integers as numbers, exact decimals as strings, floats as numbers or as
 the tagged object {"float": "NaN" | "Infinity" | "-Infinity" | "-0"}, bytea as {"hex": "00ff"}, a timestamp without an offset,
-a timestamptz with one, everything else as a string or boolean. NULL is JSON null. Used by scripts/gen_matrix.py (the matrix
-generator) and scripts/load_fixtures.py (the loader), so both read one list."""
+a timestamptz with one, everything else as a string or boolean. NULL is JSON null. Used by scripts/load_fixtures.py (the
+loader) and by tests/test_fixtures.py, which checks that the matrix generator covers exactly this list."""
 
 import re
 

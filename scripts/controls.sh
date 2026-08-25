@@ -101,7 +101,7 @@ clone_control() {
 }
 
 # committed_control NAME FILE OLD NEW EXPECTED_TEXT CMD...: like clone_control, but the mutation is committed in
-# the clone first, so a test that itself clones HEAD (test_manifest_drift.sh) sees it; the clone is reset after.
+# the clone first, so a test that itself clones HEAD (a drift test) sees it; the clone is reset after.
 committed_control() {
   local name=$1 file=$2 old=$3 new=$4 expected=$5 status hit=no head
   shift 5

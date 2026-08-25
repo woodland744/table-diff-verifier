@@ -27,7 +27,7 @@ check "documented exit codes pass" pass $'text\n$ exit 0 # exit 0\n$ exit 3 # ex
 check "indented commands (a Markdown code block) are run too" fail $'    $ true # exit 0\n    $ true # exit 1'
 check "a wrong documented code fails" fail $'$ exit 3 # exit 1'
 check "a command with no documented code fails" fail $'$ true'
-check "a README with no command fails" fail $'no commands here\n    contract-impact x # exit 0'
+check "a README with no command fails" fail $'no commands here\n    table-diff x # exit 0'
 check "a command that does not exist fails" fail $'$ no-such-command-xyz # exit 0'
 check "one wrong command among right ones fails" fail $'$ true # exit 0\n$ false # exit 0'
 [ "$failures" -eq 0 ] || exit 1

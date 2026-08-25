@@ -14,9 +14,6 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 CASES = REPO / "fixtures" / "cases"
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fixture_types  # noqa: E402
-
 F = lambda text: {"float": text}  # noqa: E731
 H = lambda text: {"hex": text}  # noqa: E731
 

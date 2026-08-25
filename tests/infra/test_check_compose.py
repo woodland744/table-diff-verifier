@@ -710,7 +710,7 @@ def test_interactive_and_run_project_names_pass(tmp_path, name):
 
 
 def test_the_oracle_mounts_only_its_scripts_expectations_and_cases_read_only():
-    """KTD18: no repo mount and nothing of src/; every mount read-only; the oracle image target."""
+    """KTD10: no repo mount and nothing of src/; every mount read-only; the oracle image target."""
     oracle = VALID["services"]["oracle"]
     mounts = {(os.path.relpath(m["source"], ROOT), m["target"]) for m in oracle["volumes"]}
     assert mounts == check_compose.ORACLE_MOUNTS == {
