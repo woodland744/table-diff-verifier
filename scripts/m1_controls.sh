@@ -61,6 +61,13 @@ control tree-label-not-compared scripts/check_compose.py \
   'assert "FAIL stale_image_tree: dev runs an image whose jobs.tree label is not HEAD'"'"'s tree hash" in result.stdout' \
   "${compose_env[@]}"
 
+control upstream-image-judged-by-tree-label scripts/check_compose.py \
+  '        if service not in built:' \
+  '        if False:' \
+  tests/infra/test_check_compose.py::test_the_upstream_database_image_is_not_judged_by_a_tree_label_but_a_built_image_is \
+  'assert result.returncode == 0, result.stdout' \
+  "${compose_env[@]}"
+
 control stack-not-required scripts/check_compose.py \
   '        if len(ours.get(service, [])) != 1:' \
   '        if False:' \

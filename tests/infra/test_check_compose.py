@@ -612,6 +612,20 @@ def test_an_image_not_built_from_heads_tree_fails(tmp_path, label):
     assert "FAIL stale_image_tree: oracle" not in result.stdout
 
 
+def test_the_upstream_database_image_is_not_judged_by_a_tree_label_but_a_built_image_is(tmp_path):
+    containers, procs = running(SERVICES)
+    images = images_of(containers)
+    postgres = next(i for c, i in zip(containers, images) if c["Config"]["Labels"]["com.docker.compose.service"] == "postgres")
+    del postgres["Config"]["Labels"]["jobs.tree"]
+    result = run(write_facts(tmp_path, VALID, containers, procs, images=images))
+    assert result.returncode == 0, result.stdout
+    images = images_of(containers)
+    images[0]["Config"]["Labels"]["jobs.tree"] = "0" * 40
+    (tmp_path / "again").mkdir()
+    result = run(write_facts(tmp_path / "again", VALID, containers, procs, images=images))
+    assert result.returncode == 1 and "FAIL stale_image_tree: dev runs an image" in result.stdout
+
+
 def test_a_dirty_working_tree_fails(tmp_path):
     """The code is bind-mounted, so an image labelled with HEAD's tree says nothing about a dirty tree."""
     facts = write_facts(tmp_path, VALID)

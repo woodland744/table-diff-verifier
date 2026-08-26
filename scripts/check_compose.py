@@ -332,7 +332,10 @@ def check_stack(fail, config, containers, baseline, images, host):
                 fail("container_replaced", f"{service} was recorded at stack start and is no longer running")
             elif service not in baseline and running:
                 fail("container_replaced", f"{service} runs but the stack start did not record it")
+    built = {name for name, svc in config.get("services", {}).items() if "build" in svc}
     for service, running in sorted(ours.items()):
+        if service not in built:
+            continue   # the database runs the pinned upstream image, which carries no jobs.tree label
         for c in running:
             labels = (images.get(c["Image"]) or {}).get("Config", {}).get("Labels") or {}
             if labels.get("jobs.tree") != host.get("git_tree"):
