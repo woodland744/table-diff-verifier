@@ -15,6 +15,7 @@ fail() { echo "FAIL: $*" >&2; failures=$((failures + 1)); }
 pass() { echo "ok: $*"; }
 
 untracked="$raw/r2-selftest-untracked.tmp"
+mkdir -p "$repo/$raw"   # a fresh clone has no raw directory before its first evidence
 tmpdoc=$(mktemp)
 cleanup() { rm -f -- "$tmpdoc" "$repo/$untracked"; }
 trap cleanup EXIT
