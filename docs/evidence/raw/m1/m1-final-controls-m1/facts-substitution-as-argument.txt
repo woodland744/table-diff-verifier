@@ -1,0 +1,9 @@
+FAIL: docker_facts.sh recorded facts after git status failed (exit 0)
+ok: control: docker_facts.sh succeeds
+ok: run_exclusive.sh stops at a failing docker ps
+ok: control: run_exclusive.sh runs the command
+ok: run_project.sh down refuses at a failing docker ps
+ok: control: run_project.sh down tears down its own project
+ok: teardown_project stops at a failing docker stop
+ok: control: teardown_project stops the one-off and runs down
+test_errexit: 1 failure(s)
