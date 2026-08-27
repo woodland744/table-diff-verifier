@@ -240,5 +240,18 @@ clone_control exclusive-ignores-postgres scripts/run_exclusive.sh \
   'FAIL: expected exit 3, got 0' \
   bash tests/infra/test_run_exclusive.sh
 
+# The evidence: statuses are pinned, and every cited raw file is tracked
+control evidence-row-flipped docs/evidence/m1.md \
+  '| 2 | Every compose negative control is rejected for its own reason on the running stack in total | **passed** |' \
+  '| 2 | Every compose negative control is rejected for its own reason on the running stack in total | **failed** |' \
+  tests/test_evidence_m1.py::test_every_row_of_the_exit_check_table_has_its_pinned_status \
+  'assert mismatches(DOC.read_bytes().decode("utf-8"), EXPECTED) == []' "${compose_env[@]}"
+
+clone_control evidence-cites-an-untracked-file docs/evidence/m1.md \
+  '`m1-stack-facts-baseline.txt`' \
+  '`m1-stack-facts-baseline-gone.txt`' \
+  'FAIL: docs/evidence/m1.md cites a raw file that is not tracked' \
+  bash tests/infra/test_evidence_files.sh
+
 [ "$failures" -eq 0 ] || { echo "m1_controls: $failures control(s) did not fail as required" >&2; exit 1; }
 echo "m1_controls: passed (every mutation failed its guarding test at the assertion under test)"

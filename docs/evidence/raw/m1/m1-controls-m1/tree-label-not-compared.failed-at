@@ -1,0 +1,1 @@
+>       assert "FAIL stale_image_tree: dev runs an image whose jobs.tree label is not HEAD's tree hash" in result.stdout
