@@ -33,6 +33,11 @@ def probe_schema():
         connection.execute(f"CREATE SCHEMA {name}")
         connection.execute(f"CREATE TABLE {name}.t (id integer PRIMARY KEY, v text)")
         connection.execute(f"INSERT INTO {name}.t VALUES (1, 'one')")
+        # a function that writes with its owner's rights: EXECUTE on it must not default to PUBLIC (decision 0003)
+        connection.execute(f"CREATE FUNCTION {name}.definer_write() RETURNS void LANGUAGE sql SECURITY DEFINER "
+                           f"AS $$ INSERT INTO {name}.t VALUES (99, 'definer') $$")
+        connection.execute(f"CREATE PROCEDURE {name}.definer_procedure() LANGUAGE sql SECURITY DEFINER "
+                           f"AS $$ INSERT INTO {name}.t VALUES (98, 'procedure') $$")
     yield name
     with connect("fixture_loader") as connection:
         connection.execute(f"DROP SCHEMA IF EXISTS {name} CASCADE")

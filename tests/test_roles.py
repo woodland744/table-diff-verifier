@@ -26,9 +26,25 @@ def refused(connection, statement):
     return caught.value.sqlstate
 
 
+def alter(connection, statement):
+    """A role may change its own defaults (and password); PostgreSQL needs a READ WRITE transaction to do it here."""
+    connection.execute("BEGIN READ WRITE")
+    connection.execute(statement)
+    connection.execute("COMMIT")
+
+
 def test_a_fresh_diff_reader_session_is_read_only_by_default(reader):
     assert reader.execute("SHOW default_transaction_read_only").fetchone() == ("on",)
     assert reader.execute("SELECT current_user").fetchone() == ("diff_reader",)
+
+
+# The large-object functions that create, change or remove data (decision 0003). EXECUTE on them is revoked from PUBLIC, and
+# the test below enumerates pg_proc so that a new lo_* function in a later PostgreSQL is a failure to classify, not a gap.
+LARGE_OBJECT_WRITERS = {"lo_create": "0", "lo_creat": "-1", "lo_from_bytea": "0, 'x'::bytea", "lo_put": "0, 0, 'x'::bytea",
+                        "lo_unlink": "0", "lo_truncate": "0, 0", "lo_truncate64": "0, 0::bigint", "lowrite": "0, 'x'::bytea",
+                        "lo_import": "'/etc/hostname'", "lo_export": "0, '/tmp/x'"}
+# lo_* functions that do not write (reading, positioning, closing; lo_open needs the object's own rights to write)
+LARGE_OBJECT_READERS = {"lo_close", "lo_get", "lo_lseek", "lo_lseek64", "lo_open", "lo_tell", "lo_tell64", "loread"}
 
 
 @pytest.mark.parametrize("statement", [
@@ -40,6 +56,10 @@ def test_a_fresh_diff_reader_session_is_read_only_by_default(reader):
     "CREATE TABLE public.fresh (x integer)",
     "CREATE TEMP TABLE scratch (x integer)",
     "CREATE SCHEMA mine",
+    "SELECT roles_probe.definer_write()",
+    "CALL roles_probe.definer_procedure()",
+    *[f"SELECT {name}({args})" for name, args in sorted(LARGE_OBJECT_WRITERS.items())],
+    "SELECT pg_logical_emit_message(true, 'x', 'y'::text)",
 ])
 def test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501(reader, probe_schema, statement):
     assert refused(reader, statement) == INSUFFICIENT_PRIVILEGE
@@ -111,8 +131,10 @@ def test_no_role_logs_in_with_an_empty_or_a_wrong_password(role):
 
 
 def test_the_bootstrap_superuser_cannot_log_in_over_the_network():
-    with pytest.raises(psycopg.OperationalError):
+    """Refused by pg_hba.conf itself, so no password, not even the right one, would help."""
+    with pytest.raises(psycopg.OperationalError) as caught:
         psycopg.connect(user="postgres", password="postgres", passfile="/nonexistent", connect_timeout=15)
+    assert "pg_hba.conf" in str(caught.value)
 
 
 def test_a_login_role_reaches_only_the_diff_database():
@@ -128,3 +150,54 @@ def test_a_connection_with_pgpassword_unset_authenticates_through_the_tmpfs_pass
 
     assert "PGPASSWORD" not in os.environ and os.environ["PGPASSFILE"].startswith("/run/pgpass/")
     assert reader.execute("SELECT 1").fetchone() == (1,)
+
+
+def test_every_large_object_function_of_this_postgresql_is_classified_and_the_writers_are_closed(reader):
+    found = reader.execute("SELECT proname, has_function_privilege('diff_reader', p.oid, 'EXECUTE') FROM pg_proc p "
+                           "JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'pg_catalog' "
+                           "AND (proname ~ '^lo_' OR proname IN ('loread', 'lowrite'))").fetchall()
+    names = {name for name, _ in found}
+    assert names == set(LARGE_OBJECT_WRITERS) | LARGE_OBJECT_READERS, sorted(names ^ (set(LARGE_OBJECT_WRITERS) | LARGE_OBJECT_READERS))
+    assert {name for name, can in found if can and name in LARGE_OBJECT_WRITERS} == set()
+    assert {name for name, can in found if not can and name in LARGE_OBJECT_READERS} == set()
+
+
+def test_a_function_fixture_loader_creates_later_is_not_executable_by_public_or_diff_reader(loader, reader, probe_schema):
+    loader.execute("CREATE FUNCTION roles_probe.fresh_function() RETURNS integer LANGUAGE sql AS 'SELECT 1'")
+    try:
+        assert reader.execute("SELECT has_function_privilege('diff_reader', 'roles_probe.fresh_function()', 'EXECUTE')").fetchone() == (False,)
+        acl = reader.execute("SELECT proacl::text FROM pg_proc WHERE oid = 'roles_probe.fresh_function()'::regprocedure").fetchone()[0]
+        assert acl == "{fixture_loader=X/fixture_loader}"      # no "=X/" entry for PUBLIC
+    finally:
+        loader.execute("DROP FUNCTION roles_probe.fresh_function()")
+
+
+def test_what_remains_executable_is_exactly_what_decision_0003_lists_as_residual(reader):
+    """Not data writes: advisory locks, NOTIFY and session settings. Pinned so that a change to the residual is visible."""
+    assert reader.execute("SELECT pg_notify('c', 'x') IS NOT NULL").fetchone() is not None
+    assert reader.execute("SELECT pg_try_advisory_lock(1)").fetchone() == (True,)
+    assert reader.execute("SELECT set_config('application_name', 'probe', false)").fetchone() == ("probe",)
+    extensions = [row[0] for row in reader.execute("SELECT extname FROM pg_extension ORDER BY 1").fetchall()]
+    assert extensions == ["plpgsql"]
+
+
+def test_the_refusals_hold_after_the_role_resets_its_own_defaults(reader, probe_schema):
+    """A role may ALTER ROLE itself (its defaults and its password): defaults are a start, privileges are the guarantee."""
+    names = ("default_transaction_read_only", "statement_timeout", "lock_timeout", "idle_in_transaction_session_timeout")
+    before = {n: reader.execute(f"SHOW {n}").fetchone()[0] for n in names}
+    try:
+        alter(reader, "ALTER ROLE diff_reader SET default_transaction_read_only = off")
+        alter(reader, "ALTER ROLE diff_reader SET statement_timeout = 0")
+        with connect("diff_reader") as fresh:
+            assert fresh.execute("SHOW default_transaction_read_only").fetchone() == ("off",)
+            assert fresh.execute("SHOW statement_timeout").fetchone() == ("0",)
+            for statement in ("INSERT INTO roles_probe.t VALUES (2, 'two')", "SELECT lo_create(0)", "SELECT roles_probe.definer_write()",
+                              "CREATE TEMP TABLE scratch (x integer)"):
+                assert refused(fresh, statement) == INSUFFICIENT_PRIVILEGE, statement
+    finally:
+        for name, value in before.items():
+            alter(reader, f"ALTER ROLE diff_reader SET {name} = '{value}'")
+
+
+def test_the_database_is_ready_with_both_roles_when_it_answers_over_tcp(reader):
+    assert reader.execute("SELECT count(*) FROM pg_roles WHERE rolname IN ('diff_reader', 'fixture_loader')").fetchone() == (2,)

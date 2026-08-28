@@ -325,6 +325,12 @@ table-diff-verifier/
 | Identifier handling lets SQL through | Only `sql.Identifier`/`sql.Literal` composition, a grep test for string-built SQL, and adversarial-name cases in the matrix |
 | M1 grows past contract-impact-analyzer's M1 | Infrastructure is adapted, not rebuilt (KTD3); cuts go to Scope Boundaries |
 
+### Follow-ups from the M1 review
+
+- **M3, command path:** `table-diff` connects as `diff_reader` only, from a runtime passfile holding that one entry (today's `dev` passfile also holds `fixture_loader`'s, which the tests need).
+- **M3, README security notes:** keys are shown by default (already required); a role can `ALTER ROLE` itself, including its password, so the role's defaults are not the guarantee (decision 0003, items 10-13); advisory locks and `NOTIFY` are side effects, not data writes.
+- **M2, engine:** sets its own session settings and its own READ ONLY, repeatable-read transaction every run, and never relies on the role's defaults; a test shows it with the role's defaults changed.
+
 ### Deferred to Implementation
 
 - The exact psycopg version and its hash (resolved in M1, recorded in decision 0001).

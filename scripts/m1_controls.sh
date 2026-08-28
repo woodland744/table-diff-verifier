@@ -177,7 +177,7 @@ db_control temporary-not-revoked db/init/01-roles.sql \
   tests/test_roles.py::test_diff_reader_has_no_temporary_privilege_on_the_database \
   "assert reader.execute(\"SELECT has_database_privilege('diff_reader', 'diff', 'TEMPORARY')\").fetchone() == (False,)"
 
-db_control superuser-password-readable-in-dev compose.yaml \
+db_control superuser-password-variable-in-dev compose.yaml \
   '    working_dir: /workspace
     environment:
       TZ: UTC' \
@@ -187,6 +187,68 @@ db_control superuser-password-readable-in-dev compose.yaml \
       POSTGRES_PASSWORD: leaked' \
   tests/test_credentials.py::test_the_environment_holds_no_password_and_no_superuser_setting \
   'assert "PASSWORD" not in name.upper() or name == "PGPASSFILE", name'
+
+db_control large-object-writers-open db/init/01-roles.sql \
+  'REVOKE EXECUTE ON FUNCTION lo_create(oid), lo_creat(integer), lo_from_bytea(oid, bytea), lo_put(oid, bigint, bytea),
+  lo_unlink(oid), lo_truncate(integer, integer), lo_truncate64(integer, bigint), lowrite(integer, bytea) FROM PUBLIC;' \
+  'SELECT 1;' \
+  tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501 \
+  'with pytest.raises(psycopg.Error) as caught:'
+
+db_control new-functions-executable-by-public db/init/01-roles.sql \
+  'ALTER DEFAULT PRIVILEGES FOR ROLE fixture_loader REVOKE EXECUTE ON ROUTINES FROM PUBLIC;' \
+  'SELECT 1;' \
+  tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501 \
+  'with pytest.raises(psycopg.Error) as caught:'
+
+db_control wal-message-writer-open db/init/01-roles.sql \
+  'REVOKE EXECUTE ON FUNCTION pg_logical_emit_message(boolean, text, text, boolean),
+  pg_logical_emit_message(boolean, text, bytea, boolean) FROM PUBLIC;' \
+  'SELECT 1;' \
+  tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501 \
+  'with pytest.raises(psycopg.Error) as caught:'
+
+control healthcheck-over-the-socket compose.yaml \
+  '"pg_isready", "-h", "127.0.0.1",' \
+  '"pg_isready",' \
+  tests/infra/test_check_compose.py::test_the_postgres_healthcheck_probes_tcp_so_it_cannot_pass_during_the_images_socket_only_init \
+  'assert test[:4] == ["CMD", "pg_isready", "-h", "127.0.0.1"], test' \
+  "${compose_env[@]}"
+
+control live-secrets-rule-keyed-on-the-path scripts/check_compose.py \
+  '        if mount.get("Type") == "volume" and volume_key(mount, name) == "secrets":' \
+  '        if mount.get("Type") == "volume" and mount.get("Destination") == "/secrets":' \
+  tests/infra/test_check_compose.py::test_a_service_that_may_not_see_the_secrets_volume_fails_wherever_it_mounts_it \
+  'assert result.returncode == 1 and f"FAIL secrets_mounts: container {LIVE}-oracle-1 mounts the secrets volume outside its rights" in result.stdout' \
+  "${compose_env[@]}"
+
+db_control data-volume-mounted-in-dev compose.yaml \
+  '      - .:/workspace
+      - secrets:/secrets:ro' \
+  '      - .:/workspace
+      - secrets:/secrets:ro
+      - pgdata:/pgdata:ro' \
+  tests/test_credentials.py::test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs \
+  'assert not any("pgdata" in line for line in lines)'
+
+db_control password-shaped-text-in-the-tree README.md \
+  '    $ make down # exit 0' \
+  '    $ make down # exit 0 tdvpw'"_"'0123456789abcdef0123456789abcdef0123456789abcdef' \
+  tests/test_credentials.py::test_no_file_of_the_repo_tree_holds_anything_of_the_shape_of_a_login_password \
+  'assert [str(p.relative_to(REPO)) for p in repo_files() if shape.search(p.read_bytes())] == []'
+
+control duplicate-matrix-cases scripts/gen_matrix.py \
+  '    changed = [rows[0]] + [[row[0], 99] for row in rows[1:]]' \
+  '    changed = rows' \
+  tests/test_fixtures.py::test_no_two_matrix_cases_hold_the_same_data \
+  'assert content not in seen, (relative, seen[content])' \
+  "${compose_env[@]}"
+
+clone_control readme-make-down-fails README.md \
+  '    $ make down # exit 0' \
+  '    $ make down # exit 1' \
+  'FAIL: command 2 exits 0, the README documents 1' \
+  bash scripts/check_readme.sh
 
 db_control login-roles-reach-any-database db/init/00-hba.sh \
   'host    diff  diff_reader     all       scram-sha-256' \

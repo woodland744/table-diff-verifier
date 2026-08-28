@@ -54,7 +54,7 @@ def test_the_matrix_crosses_every_supported_type_with_every_kind_that_applies():
     value_kinds = ["identical", "value-changed", "null-to-value", "value-to-null", "null-on-both-sides", "column-added",
                    "column-removed", "column-excluded", "column-order-changed"]
     key_kinds = ["key-only-before", "key-only-after", "key-duplicate-before", "key-duplicate-after", "key-duplicate-both",
-                 "key-duplicate-before-single-after", "key-null-key-before", "key-null-key-after"]
+                 "key-duplicate-before-and-another-key-changed", "key-null-key-before", "key-null-key-after"]
     for t in declared:
         for kind in value_kinds + key_kinds:
             assert f"matrix-{gen_matrix.slug(t)}-{kind}" in names, (t, kind)
@@ -62,6 +62,16 @@ def test_the_matrix_crosses_every_supported_type_with_every_kind_that_applies():
     assert {n for n in names if n.startswith("matrix-unsupported-")} == {
         f"matrix-unsupported-{gen_matrix.slug(t)}" for t in gen_matrix.UNSUPPORTED_SAMPLES}
     assert set(gen_matrix.UNSUPPORTED_SAMPLES) == fixture_types.UNSUPPORTED
+
+
+def test_no_two_matrix_cases_hold_the_same_data():
+    seen = {}
+    for relative, data in gen_matrix.generate().items():
+        case = json.loads(data)
+        content = json.dumps({k: case[k] for k in ("before", "after", "key", "exclude")}, sort_keys=True)
+        assert content not in seen, (relative, seen[content])
+        seen[content] = relative
+    assert len(seen) == 312
 
 
 def test_the_matrix_regenerates_byte_identical_and_a_changed_type_list_is_drift(monkeypatch):

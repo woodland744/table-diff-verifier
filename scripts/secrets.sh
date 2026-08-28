@@ -11,8 +11,9 @@ for role in fixture_loader diff_reader; do
     echo "secrets: $role: present, kept"
     continue
   fi
-  password=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
-  [ "${#password}" -eq 64 ] || { echo "secrets: could not draw random bytes" >&2; exit 1; }
+  # a recognisable shape (tdvpw_ and 48 hex digits) so that a committed log can be scanned for a leaked password
+  password="tdvpw_$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+  [ "${#password}" -eq 54 ] || { echo "secrets: could not draw random bytes" >&2; exit 1; }
   # noclobber: an existing (empty) file is an error, never overwritten
   ( set -C; printf '%s' "$password" > "$file" )
   echo "secrets: $role: generated"

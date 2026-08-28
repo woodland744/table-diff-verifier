@@ -7,7 +7,7 @@
    phase file. Every case file is canonical (sorted keys, ASCII) except the hand-written ones, which may hold UTF-8 names.
 2. **Matrix coverage.** Every supported type (16) is crossed with 9 value and schema kinds (identical, changed, NULL to value,
    value to NULL, NULL on both sides, column added, removed, excluded, reordered) and 8 key kinds (only before, only after,
-   duplicate before, after, on both sides, before with a single row after, NULL key before and after); a boolean key has two
+   duplicate before, after, on both sides, and before with another key's value changed in the after relation (the second half of AE2: the duplicated key is withheld, the other change still counts), NULL key before and after; the plan's "duplicated before with a single row after" is `duplicate-before` itself, and a test requires that no two matrix cases hold the same data); a boolean key has two
    values, so its key cases use two keys. Retypes: 9 comparable pairs, each with an equal and a changed variant, and 15
    incomparable pairs; one case per unsupported type (json, jsonb, interval, timetz, int4[], int4range, point). Enums and
    domains are hand-written (`hand-enum-and-domain-not-compared`, built by the loader from a `types` declaration).

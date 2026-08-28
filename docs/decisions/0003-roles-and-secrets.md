@@ -35,3 +35,46 @@ Decisions taken in M1 where the plan left room, or where this implementation dif
    that no password is in the repo tree) and `tests/infra/test_credentials.sh` (the live view from `oracle` and `postgres`, and
    that no password value or `POSTGRES_PASSWORD` is in any `docker inspect`, the compose config or the postgres log, each with a
    control that a planted leak is seen).
+
+## Review round: what the `diff_reader` guarantee is, and is not
+
+The first version of this decision and of `tests/test_roles.py` treated eight refused statements as the whole write surface.
+The M1 review showed two paths it missed, both open to any role from a READ WRITE transaction: large-object creation
+(`lo_create`, `lo_from_bytea`) and any function `fixture_loader` creates (EXECUTE on a new function goes to PUBLIC by
+default, so a `SECURITY DEFINER` function writes with its owner's rights). Item 6 above ("refused every write") was
+therefore wrong as stated; it is corrected here.
+
+10. **The guarantee.** `diff_reader` cannot create, change or remove any table, row, schema, function, procedure, large
+    object, role or database object, whatever transaction mode it uses, because it holds no privilege to and EXECUTE is closed
+    on everything that would write on its behalf. It is proved from a READ WRITE transaction over TCP, with SQLSTATE 42501.
+11. **What closes the function paths** (`db/init/01-roles.sql`):
+    - `ALTER DEFAULT PRIVILEGES FOR ROLE fixture_loader REVOKE EXECUTE ON ROUTINES FROM PUBLIC`, so every function and
+      procedure the loader creates later is closed to PUBLIC (a loader that wants one open grants it by name; that is the
+      owner's decision and visible in the ACL);
+    - `REVOKE EXECUTE ... FROM PUBLIC` on the large-object writers `lo_create`, `lo_creat`, `lo_from_bytea`, `lo_put`,
+      `lo_unlink`, `lo_truncate`, `lo_truncate64` and `lowrite`; `lo_import` and `lo_export` are already superuser-only in
+      PostgreSQL; the readers (`loread`, `lo_get`, `lo_open`, `lo_close`, `lo_lseek`, `lo_lseek64`, `lo_tell`, `lo_tell64`)
+      stay open, and `lo_open` for writing needs the object's own rights;
+    - `pg_logical_emit_message` (it writes a WAL message; two overloads) is closed too.
+    `tests/test_roles.py` enumerates `pg_proc` for every `lo_*` function, `loread` and `lowrite`, and fails unless each is
+    classified as writer (closed) or reader (open): a function a later PostgreSQL adds is a failure to classify, not a gap.
+12. **Residual, stated honestly.** `diff_reader` can still: take advisory locks, send `NOTIFY` (`pg_notify`), change its own
+    session settings (`set_config`), cancel or terminate its own role's sessions, read through `COPY ... TO STDOUT`, and
+    use `nextval`/`setval` only on sequences it holds privileges on (it holds none: refused with 42501). None of these changes
+    stored data; they are side effects, not data writes, and the claim is "cannot change data or objects", not "cannot do
+    anything". No extension is installed (the test pins `plpgsql` as the only one), so no `dblink`-style escape exists. A
+    function owned by another role stays closed to PUBLIC only through the default-privilege rule above, which covers
+    `fixture_loader` (the only other role); a future role that creates functions needs its own `ALTER DEFAULT PRIVILEGES`.
+13. **Role defaults are not a guarantee.** A role can `ALTER ROLE` itself: its `statement_timeout`,
+    `default_transaction_read_only`, its other settings and its password (a known property of PostgreSQL; no GRANT prevents
+    it). Items 7 above sets starting values, and nothing may depend on them: the engine sets its own session settings and its
+    own READ ONLY, repeatable-read transaction every run (KTD5, M2), and
+    `test_the_refusals_hold_after_the_role_resets_its_own_defaults` shows the privilege refusals hold with the defaults gone.
+    The self-password-change belongs in the README's security notes (M3), recorded in the plan's follow-ups.
+14. **Healthcheck.** `pg_isready` probes `127.0.0.1`: the image's temporary init server listens on the socket only, so the
+    service cannot be healthy before `01-roles.sql` has run. A unit test pins the `-h 127.0.0.1`, and a control removes it.
+15. **Password shape.** Login passwords are `tdvpw_` and 48 hex digits, so that a committed log can be searched for the shape
+    of a leaked password without knowing a run's value (passwords are per run). `tests/test_credentials.py` scans the whole
+    tree, evidence included, for the shape and for this run's two values.
+16. **Passfile content.** `dev`'s passfile holds both login roles (the loader and the reader). The M3 command path must
+    connect with `diff_reader` only, from a passfile that holds only its entry; recorded as an M3 requirement in the plan.

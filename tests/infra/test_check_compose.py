@@ -366,6 +366,7 @@ def test_the_required_negatives_are_the_rendered_overlays():
         ("secrets_mounts", lambda cfg: next(m for m in cfg["services"]["dev"]["volumes"] if m["target"] == "/secrets")
          .update(read_only=False)),
         ("secrets_mounts", add_volume("oracle", "secrets", "/secrets", "volume")),
+        ("secrets_mounts", add_volume("oracle", "secrets", "/elsewhere", "volume")),
         ("secrets_mounts", lambda cfg: cfg["services"]["secrets"]["volumes"].append(
             {"type": "volume", "source": "pgdata", "target": "/var/lib/postgresql"})),
         ("user_mismatch", svc("postgres", user=f"{HOST['uid']}:{HOST['gid']}")),
@@ -532,6 +533,7 @@ def host_config(**changes):
         ("docker_socket", lambda c: c["Mounts"].append(
             {"Type": "bind", "Source": "/var/run/docker.sock", "Destination": "/var/run/docker.sock"})),
         ("bind_outside_repo", lambda c: c["Mounts"].append({"Type": "bind", "Source": "/home", "Destination": "/h"})),
+        ("secrets_mounts", lambda c: next(m for m in c["Mounts"] if m.get("Name", "").endswith("_secrets")).update(RW=True)),
         ("port_published", host_config(PortBindings={"8081/tcp": [{"HostIp": "127.0.0.1", "HostPort": "18081"}]})),
         ("container_restarted", lambda c: c.update(RestartCount=1)),
         ("uncapped_running", host_config(NanoCpus=0)),
@@ -624,6 +626,19 @@ def test_the_upstream_database_image_is_not_judged_by_a_tree_label_but_a_built_i
     (tmp_path / "again").mkdir()
     result = run(write_facts(tmp_path / "again", VALID, containers, procs, images=images))
     assert result.returncode == 1 and "FAIL stale_image_tree: dev runs an image" in result.stdout
+
+
+def test_a_service_that_may_not_see_the_secrets_volume_fails_wherever_it_mounts_it(tmp_path):
+    containers, procs = running(SERVICES)
+    oracle = next(c for c in containers if c["Config"]["Labels"]["com.docker.compose.service"] == "oracle")
+    oracle["Mounts"].append({"Type": "volume", "Name": f"{LIVE}_secrets", "Source": "/v/secrets", "Destination": "/somewhere/else", "RW": False})
+    result = run(write_facts(tmp_path, VALID, containers, procs))
+    assert result.returncode == 1 and f"FAIL secrets_mounts: container {LIVE}-oracle-1 mounts the secrets volume outside its rights" in result.stdout
+
+
+def test_the_postgres_healthcheck_probes_tcp_so_it_cannot_pass_during_the_images_socket_only_init():
+    test = VALID["services"]["postgres"]["healthcheck"]["test"]
+    assert test[:4] == ["CMD", "pg_isready", "-h", "127.0.0.1"], test
 
 
 def test_a_dirty_working_tree_fails(tmp_path):

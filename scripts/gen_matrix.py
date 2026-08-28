@@ -112,7 +112,9 @@ def key_cases(declared, values):
     yield make("duplicate-before", ["R3"], rows + [[live[0], 9]], rows)
     yield make("duplicate-after", ["R3"], rows, rows + [[live[0], 9]])
     yield make("duplicate-both", ["R3"], rows + [[live[0], 9]], rows + [[live[0], 8]])
-    yield make("duplicate-before-single-after", ["R3", "R12"], rows + [[live[0], 9]], [rows[0]] + rows[1:])
+    # the duplicated key is withheld, while another key's change is still counted (the second half of AE2)
+    changed = [rows[0]] + [[row[0], 99] for row in rows[1:]]
+    yield make("duplicate-before-and-another-key-changed", ["R3", "R12", "AE2"], rows + [[live[0], 9]], changed)
     yield make("null-key-before", ["R3"], rows + [[None, 7]], rows)
     yield make("null-key-after", ["R3"], rows, rows + [[None, 7]])
 

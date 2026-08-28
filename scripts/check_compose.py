@@ -277,7 +277,7 @@ def check_container_isolation(fail, name, hc, mounts, repo_root, service=None):
     for mount in mounts:
         if mount.get("Type") == "bind" or is_socket(mount.get("Source")):
             check_host_path(fail, f"container {name}", mount.get("Source"), mount.get("Destination"), repo_root)
-        if mount.get("Type") == "volume" and mount.get("Destination") == "/secrets":
+        if mount.get("Type") == "volume" and volume_key(mount, name) == "secrets":
             if service not in SECRETS_READERS | {"secrets"} or (service in SECRETS_READERS and mount.get("RW")):
                 fail("secrets_mounts", f"container {name} mounts the secrets volume outside its rights")
     if service in PINNED_MOUNTS:

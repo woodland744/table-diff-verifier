@@ -81,7 +81,7 @@ services:
       - pgdata:/var/lib/postgresql
       - secrets:/secrets:ro
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "diff"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "diff"]
       interval: 3s
       timeout: 5s
       retries: 30

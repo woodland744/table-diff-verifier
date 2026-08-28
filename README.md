@@ -11,3 +11,7 @@ README grows with them. Everything runs in Docker; the host needs only Docker, C
 compares its exit code with the one written after `# exit`:
 
     $ docker compose run --rm --no-deps dev python scripts/load_fixtures.py --list # exit 0
+    $ make down # exit 0
+
+`docker compose run` leaves the project's network and its secrets volume behind; `make down` removes them (and the database
+volume, if a test run left one).
