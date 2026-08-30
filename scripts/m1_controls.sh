@@ -211,8 +211,8 @@ db_control wal-message-writer-open db/init/01-roles.sql \
 control healthcheck-over-the-socket compose.yaml \
   '"pg_isready", "-h", "127.0.0.1",' \
   '"pg_isready",' \
-  tests/infra/test_check_compose.py::test_the_postgres_healthcheck_probes_tcp_so_it_cannot_pass_during_the_images_socket_only_init \
-  'assert test[:4] == ["CMD", "pg_isready", "-h", "127.0.0.1"], test' \
+  tests/infra/test_check_compose.py::test_the_compose_file_itself_probes_tcp_for_postgres_health \
+  'assert '"'"'["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "diff"]'"'"' in text' \
   "${compose_env[@]}"
 
 control live-secrets-rule-keyed-on-the-path scripts/check_compose.py \

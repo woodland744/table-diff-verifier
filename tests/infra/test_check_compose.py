@@ -641,6 +641,12 @@ def test_the_postgres_healthcheck_probes_tcp_so_it_cannot_pass_during_the_images
     assert test[:4] == ["CMD", "pg_isready", "-h", "127.0.0.1"], test
 
 
+def test_the_compose_file_itself_probes_tcp_for_postgres_health():
+    """Read from the file, not from rendered facts, so that a copy of the repo with its compose file changed is judged."""
+    text = (REPO / "compose.yaml").read_text("utf-8")
+    assert '["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "diff"]' in text
+
+
 def test_a_dirty_working_tree_fails(tmp_path):
     """The code is bind-mounted, so an image labelled with HEAD's tree says nothing about a dirty tree."""
     facts = write_facts(tmp_path, VALID)
