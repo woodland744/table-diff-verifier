@@ -1,0 +1,16 @@
+F
+=================================== FAILURES ===================================
+_________ test_every_row_of_the_exit_check_table_has_its_pinned_status _________
+
+    def test_every_row_of_the_exit_check_table_has_its_pinned_status():
+>       assert mismatches(DOC.read_bytes().decode("utf-8"), EXPECTED) == []
+E       AssertionError: assert [(2, 'passed', 'failed')] == []
+E         
+E         Left contains one more item: (2, 'passed', 'failed')
+E         Use -v to get more diff
+
+tests/test_evidence_m1.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_evidence_m1.py::test_every_row_of_the_exit_check_table_has_its_pinned_status
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.03s

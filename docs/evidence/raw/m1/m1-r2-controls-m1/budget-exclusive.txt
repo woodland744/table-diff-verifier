@@ -1,0 +1,56 @@
+F
+=================================== FAILURES ===================================
+___________ test_other_dc_repo_containers_exactly_at_the_budget_pass ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_other_dc_repo_containers_0')
+
+    def test_other_dc_repo_containers_exactly_at_the_budget_pass(tmp_path):
+        """The budget is inclusive: 3.00 CPUs and 5120 MiB in total pass, one MiB or 0.01 CPU more fails."""
+        containers, procs = running(SERVICES)
+        at = container("dev", project="dc-other-repo", repo="other-repo", cpus=0.8, mib=2560)
+        result = run(write_facts(tmp_path, VALID, containers + [at], procs))
+        assert "running dc total: 3.00 CPUs, 5120 MiB" in result.stdout
+>       assert "FAIL over_budget_running" not in result.stdout, result.stdout
+E       AssertionError: dev: 1.00 CPUs, 1280 MiB
+E         oracle: 0.20 CPUs, 256 MiB
+E         postgres: 1.00 CPUs, 1024 MiB
+E         tools: 2.20 CPUs, 2560 MiB
+E         secrets: 0.10 CPUs, 64 MiB
+E         containers: 3 checked
+E         running dc total: 3.00 CPUs, 5120 MiB
+E         FAIL over_budget_running: dc containers hold 3.00 CPUs and 5120 MiB (budget 3.00 CPUs, 5120 MiB)
+E         negative bind_outside_repo: failed as expected (dev binds /home)
+E         negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])
+E         negative docker_socket: failed as expected (dev mounts /var/run/docker.sock)
+E         negative host_network: failed as expected (dev network_mode: host)
+E         negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+E         negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+E         negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+E         negative privileged: failed as expected (dev privileged: True)
+E         negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+E         negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+E         negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+E         negative unlabelled: failed as expected (service dev)
+E         negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+E         negative container_replaced: failed as expected
+E         negative dirty_tree: failed as expected
+E         negative stack_not_running: failed as expected
+E         negative stale_image_tree: failed as expected
+E         check_compose: failed
+E         
+E       assert 'FAIL over_budget_running' not in 'dev: 1.00 C...se: failed\n'
+E         
+E         'FAIL over_budget_running' is contained here:
+E            5120 MiB
+E           FAIL over_budget_running: dc containers hold 3.00 CPUs and 5120 MiB (budget 3.00 CPUs, 5120 MiB)
+E         ? ++++++++++++++++++++++++
+E           negative bind_outside_repo: failed as expected (dev binds /home)
+E           negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/infra/test_check_compose.py:450: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_other_dc_repo_containers_exactly_at_the_budget_pass
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.24s

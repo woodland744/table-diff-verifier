@@ -1,0 +1,61 @@
+ Volume "dc-table-diff-verifier-run-m1-20261204t152820z-0adf52_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261204t152820z-0adf52_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m1-20261204t152820z-0adf52_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261204t152820z-0adf52_secrets"  Created
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Created
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Created
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Started
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Started
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[INSERT INTO roles_probe.t VALUES (2, 'two')] _
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7cf1771d5a60>
+probe_schema = 'roles_probe'
+statement = "INSERT INTO roles_probe.t VALUES (2, 'two')"
+
+    @pytest.mark.parametrize("statement", [
+        "INSERT INTO roles_probe.t VALUES (2, 'two')",
+        "UPDATE roles_probe.t SET v = 'x'",
+        "DELETE FROM roles_probe.t",
+        "TRUNCATE roles_probe.t",
+        "CREATE TABLE roles_probe.fresh (x integer)",
+        "CREATE TABLE public.fresh (x integer)",
+        "CREATE TEMP TABLE scratch (x integer)",
+        "CREATE SCHEMA mine",
+        "SELECT roles_probe.definer_write()",
+        "CALL roles_probe.definer_procedure()",
+        *[f"SELECT {name}({args})" for name, args in sorted(LARGE_OBJECT_WRITERS.items())],
+        "SELECT pg_logical_emit_message(true, 'x', 'y'::text)",
+    ])
+    def test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501(reader, probe_schema, statement):
+>       assert refused(reader, statement) == INSUFFICIENT_PRIVILEGE
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_roles.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7cf1771d5a60>
+statement = "INSERT INTO roles_probe.t VALUES (2, 'two')"
+
+    def refused(connection, statement):
+        """The SQLSTATE a statement is refused with, from inside an explicit READ WRITE transaction."""
+>       with pytest.raises(psycopg.Error) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE Error
+
+tests/test_roles.py:20: Failed
+=========================== short test summary info ============================
+FAILED tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[INSERT INTO roles_probe.t VALUES (2, 'two')]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.11s

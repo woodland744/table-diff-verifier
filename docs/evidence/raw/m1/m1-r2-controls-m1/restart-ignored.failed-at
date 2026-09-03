@@ -1,0 +1,1 @@
+>       assert f"FAIL container_restarted: {LIVE}-dev-1 restarted 2 time(s); memory.events were reset" in result.stdout, \

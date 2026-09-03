@@ -1,0 +1,30 @@
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Created
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Created
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Started
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Started
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261204t152820z-0adf52-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+___ test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs ____
+
+    def test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs():
+        """No data volume of the database, so the role hashes and the data directory are not readable here either."""
+        lines = Path("/proc/self/mountinfo").read_text("utf-8").splitlines()
+>       assert not any("pgdata" in line for line in lines)
+E       assert not True
+E        +  where True = any(<generator object test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs.<locals>.<genexpr> at 0x78ddf14f4520>)
+
+tests/test_credentials.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_credentials.py::test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.03s
