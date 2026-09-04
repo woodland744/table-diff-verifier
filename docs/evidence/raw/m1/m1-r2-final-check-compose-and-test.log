@@ -1,0 +1,102 @@
+ Network dc-table-diff-verifier-run-test-20261204t153118z-556a7f_default  Creating
+ Network dc-table-diff-verifier-run-test-20261204t153118z-556a7f_default  Created
+ Volume "dc-table-diff-verifier-run-test-20261204t153118z-556a7f_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-test-20261204t153118z-556a7f_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-test-20261204t153118z-556a7f_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-test-20261204t153118z-556a7f_secrets"  Created
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-secrets-1  Created
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-postgres-1  Created
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-secrets-1  Started
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-postgres-1  Started
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-test-20261204t153118z-556a7f-postgres-1  Healthy
+stack baseline:
+dev 2fd0af01b201d8a80ca0571824b15b72e8bd651a020b47b181120b5055973a9e 2026-12-04T15:31:26.01137971Z 0
+oracle 15fb4126dc91476c2105f4aa6d1f18788c3e57d7756c280460b3728f764cfbd9 2026-12-04T15:31:26.28305505Z 0
+postgres 676a708ee4509ec973344c5d43301ad56d155f20b35572b67653dc7ccd0b7a9f 2026-12-04T15:31:20.237742469Z 0
+dev: 1.00 CPUs, 1280 MiB
+oracle: 0.20 CPUs, 256 MiB
+postgres: 1.00 CPUs, 1024 MiB
+tools: 2.20 CPUs, 2560 MiB
+secrets: 0.10 CPUs, 64 MiB
+containers: 3 checked
+running dc total: 2.20 CPUs, 2560 MiB
+negative bind_outside_repo: failed as expected (volume etc binds /etc)
+negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])
+negative docker_socket: failed as expected (dev mounts /var/run/docker.sock)
+negative host_network: failed as expected (dev network_mode: host)
+negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+negative privileged: failed as expected (dev privileged: True)
+negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+negative unlabelled: failed as expected (service dev)
+negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+negative container_replaced: failed as expected
+negative dirty_tree: failed as expected
+negative stack_not_running: failed as expected
+negative stale_image_tree: failed as expected
+check_compose: passed
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace
+configfile: pyproject.toml
+testpaths: tests
+collected 945 items
+
+tests/infra/test_check_compose.py ...................................... [  4%]
+........................................................................ [ 11%]
+..............................................                           [ 16%]
+tests/infra/test_evidence.py .........................                   [ 19%]
+tests/test_credentials.py .......                                        [ 19%]
+tests/test_evidence_m1.py ..                                             [ 20%]
+tests/test_fixtures.py ................................................. [ 25%]
+........................................................................ [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 78%]
+........................................................................ [ 86%]
+....................................................................     [ 93%]
+tests/test_no_line_splitting.py ...................                      [ 95%]
+tests/test_roles.py ........................................             [ 99%]
+tests/test_text_hygiene.py ...                                           [100%]
+
+============================= 945 passed in 28.60s =============================
+dev: 1.00 CPUs, 1280 MiB
+oracle: 0.20 CPUs, 256 MiB
+postgres: 1.00 CPUs, 1024 MiB
+tools: 2.20 CPUs, 2560 MiB
+secrets: 0.10 CPUs, 64 MiB
+containers: 3 checked
+running dc total: 2.20 CPUs, 2560 MiB
+negative bind_outside_repo: failed as expected (volume etc binds /etc)
+negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])
+negative docker_socket: failed as expected (dev mounts /var/run/docker.sock)
+negative host_network: failed as expected (dev network_mode: host)
+negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+negative privileged: failed as expected (dev privileged: True)
+negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+negative unlabelled: failed as expected (service dev)
+negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+negative container_replaced: failed as expected
+negative dirty_tree: failed as expected
+negative stack_not_running: failed as expected
+negative stale_image_tree: failed as expected
+check_compose: passed

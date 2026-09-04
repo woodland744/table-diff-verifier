@@ -1,0 +1,114 @@
+F
+=================================== FAILURES ===================================
+_______ test_violation_fails_with_its_reason[no_network_service-change] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_violation_fails_with_its_0')
+reason = 'no_network_service'
+change = <function svc.<locals>.change at 0x79536fb94860>
+
+    @pytest.mark.parametrize(
+        ("reason", "change"),
+        [
+            ("unlabelled", drop_labels),
+            ("unlabelled", unlabel_network),
+            ("unlabelled", lambda cfg: cfg["services"]["oracle"]["labels"].pop("jobs.repo")),
+            ("privileged", svc("dev", privileged=True)),
+            ("docker_socket", add_volume("dev", "/var/run/docker.sock", "/var/run/docker.sock")),
+            ("docker_socket", add_volume("oracle", "/run/docker.sock", "/s")),
+            ("over_budget", svc("dev", mem_limit=str(5 * 1024 * MIB), memswap_limit=str(5 * 1024 * MIB))),
+            ("over_budget", svc("dev", cpus=2.9)),
+            ("missing_limit", lambda cfg: cfg["services"]["dev"].pop("mem_limit")),
+            ("missing_limit", lambda cfg: cfg["services"]["oracle"].pop("cpus")),
+            ("swap_not_capped", lambda cfg: cfg["services"]["dev"].pop("memswap_limit")),
+            ("swap_not_capped", svc("dev", memswap_limit=str(2 * 1280 * MIB))),
+            ("swap_not_capped", svc("oracle", memswap_limit="-1")),
+            ("user_mismatch", svc("dev", user="0:0")),
+            ("user_mismatch", svc("oracle", user="root")),
+            ("user_mismatch", lambda cfg: cfg["services"]["dev"].pop("user")),
+            ("host_network", svc("dev", network_mode="host")),
+            ("shared_namespace", svc("dev", network_mode="service:oracle")),
+            ("shared_namespace", svc("dev", network_mode="container:abc")),
+            ("host_namespace", svc("dev", pid="host")),
+            ("host_namespace", svc("dev", ipc="host")),
+            ("host_namespace", svc("dev", uts="host")),
+            ("host_namespace", svc("dev", userns_mode="host")),
+            ("host_namespace", svc("dev", cgroup="host")),
+            ("shared_namespace", svc("dev", pid="container:abc")),
+            ("cap_add", svc("dev", cap_add=["NET_ADMIN"])),
+            ("security_opt", svc("dev", security_opt=["seccomp:unconfined"])),
+            ("devices", svc("dev", devices=[{"source": "/dev/sda", "target": "/dev/sda", "permissions": "rwm"}])),
+            ("devices", svc("dev", device_cgroup_rules=["b 8:* rmw"])),
+            ("sysctls", svc("dev", sysctls={"net.ipv4.ip_forward": "1"})),
+            ("cgroup_parent", svc("dev", cgroup_parent="/system.slice")),
+            ("disallowed_key", svc("dev", oom_kill_disable=True)),
+            ("published_port_not_loopback", svc("dev", ports=[{"target": 80, "published": "8080", "protocol": "tcp"}])),
+            ("port_published", svc("dev", ports=[{"target": 80, "published": "8080", "host_ip": "127.0.0.1", "protocol": "tcp"}])),
+            ("bind_outside_repo", add_volume("dev", "/home")),
+            ("bind_outside_repo", add_volume("dev", ROOT + "-sibling")),
+            ("bind_outside_repo", top_level("volumes", "etc", {"driver": "local",
+                                                               "driver_opts": {"type": "none", "o": "bind",
+                                                                               "device": "/etc"}})),
+            ("bind_outside_repo", top_level("volumes", "disk", {"driver": "local",
+                                                                "driver_opts": {"type": "ext4", "device": "/dev/sda1"}})),
+            ("bind_outside_repo", top_level("secrets", "shadow", {"file": "/etc/shadow"})),
+            ("bind_outside_repo", top_level("configs", "passwd", {"file": "/etc/passwd"})),
+            ("docker_socket", top_level("volumes", "sock", {"driver": "local",
+                                                            "driver_opts": {"o": "bind",
+                                                                            "device": "/var/run/docker.sock"}})),
+            ("privileged", lambda cfg: cfg["services"]["dev"]["build"].update(privileged=True)),
+            ("host_network", lambda cfg: cfg["services"]["dev"]["build"].update(network="host")),
+            ("disallowed_key", lambda cfg: cfg["services"]["dev"]["build"].update(ssh=["default"])),
+            ("unpinned_image", oracle_from_an_unpinned_image),
+            ("unknown_service", extra_service),
+            ("missing_service", lambda cfg: cfg["services"].pop("oracle")),
+            ("profile_mismatch", svc("dev", profiles=["core"])),
+            ("profile_mismatch", lambda cfg: cfg["services"]["oracle"].pop("profiles")),
+            ("project_name", lambda cfg: cfg.update(name="other")),
+            ("project_name", lambda cfg: cfg.update(name="dc-table-diff-verifier-run-ci")),
+            ("project_name", lambda cfg: cfg.update(name="dc-table-diff-verifier-run-ci-20261014t000000z-abcdef\n")),
+            ("external_resource", top_level("volumes", "shared", {"name": "someone-elses", "external": True})),
+            ("external_resource", lambda cfg: cfg["networks"]["default"].update(external=True)),
+            ("repo_mount", add_volume("oracle", ROOT, "/repo")),
+            ("repo_mount", add_volume("oracle", ROOT + "/", "/repo")),
+            ("repo_mount", add_volume("oracle", str(Path(ROOT).parent), "/parent")),
+            ("oracle_mounts", add_volume("oracle", f"{ROOT}/src", "/oracle/extra")),
+            ("oracle_mounts", lambda cfg: cfg["services"]["oracle"]["volumes"][0].update(read_only=False)),
+            ("oracle_mounts", lambda cfg: cfg["services"]["oracle"]["volumes"].pop()),
+            ("oracle_mounts", lambda cfg: cfg["services"]["oracle"]["volumes"][1].update(target="/oracle/bin2")),
+            ("oracle_mounts", lambda cfg: cfg["services"]["oracle"]["volumes"][-1].update(source=f"{ROOT}/fixtures")),
+            ("repo_mount", add_volume("postgres", ROOT, "/repo")),
+            ("postgres_mounts", add_volume("postgres", f"{ROOT}/src", "/db/extra")),
+            ("postgres_mounts", lambda cfg: next(m for m in cfg["services"]["postgres"]["volumes"] if m["target"] == "/db/entrypoint.sh")
+             .update(read_only=False)),
+            ("postgres_mounts", lambda cfg: next(m for m in cfg["services"]["postgres"]["volumes"] if m["target"] == "/var/lib/postgresql")
+             .update(read_only=True)),
+            ("postgres_mounts", lambda cfg: cfg["services"]["postgres"]["volumes"].pop()),
+            ("secrets_mounts", lambda cfg: next(m for m in cfg["services"]["postgres"]["volumes"] if m["target"] == "/secrets")
+             .update(read_only=False)),
+            ("secrets_mounts", lambda cfg: next(m for m in cfg["services"]["dev"]["volumes"] if m["target"] == "/secrets")
+             .update(read_only=False)),
+            ("secrets_mounts", add_volume("oracle", "secrets", "/secrets", "volume")),
+            ("secrets_mounts", add_volume("oracle", "secrets", "/elsewhere", "volume")),
+            ("secrets_mounts", lambda cfg: cfg["services"]["secrets"]["volumes"].append(
+                {"type": "volume", "source": "pgdata", "target": "/var/lib/postgresql"})),
+            ("user_mismatch", svc("postgres", user=f"{HOST['uid']}:{HOST['gid']}")),
+            ("no_network_service", svc("secrets", network_mode="bridge")),
+            ("no_network_service", lambda cfg: cfg["services"]["secrets"].pop("network_mode")),
+            ("host_network", svc("secrets", network_mode="host")),
+            ("disallowed_key", svc("dev", network_mode="none")),
+            ("disallowed_key", svc("secrets", network_mode="bridge")),
+            ("shared_namespace", svc("secrets", network_mode="container:abc")),
+        ],
+    )
+    def test_violation_fails_with_its_reason(tmp_path, reason, change):
+        result = run(write_facts(tmp_path, mutated(change)))
+        assert result.returncode == 1
+>       assert f"FAIL {reason}:" in result.stdout
+E       assert 'FAIL no_network_service:' in 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: failed\n'
+E        +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: failed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.O0XnUv/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: failed\n", stderr='').stdout
+
+tests/infra/test_check_compose.py:384: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_violation_fails_with_its_reason[no_network_service-change]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.24s

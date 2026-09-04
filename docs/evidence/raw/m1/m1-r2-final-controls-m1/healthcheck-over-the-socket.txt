@@ -1,0 +1,15 @@
+F
+=================================== FAILURES ===================================
+_________ test_the_compose_file_itself_probes_tcp_for_postgres_health __________
+
+    def test_the_compose_file_itself_probes_tcp_for_postgres_health():
+        """Read from the file, not from rendered facts, so that a copy of the repo with its compose file changed is judged."""
+        text = (REPO / "compose.yaml").read_text("utf-8")
+>       assert '["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "diff"]' in text
+E       assert '["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "diff"]' in 'name: dc-table-diff-verifier\n# The interactive project. CI and other runs override the name with\n# COMPOSE_PROJECT_...umes:\n  secrets:\n    labels: *labels\n  pgdata:\n    labels: *labels\n\nnetworks:\n  default:\n    labels: *labels\n'
+
+tests/infra/test_check_compose.py:647: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_the_compose_file_itself_probes_tcp_for_postgres_health
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.10s
