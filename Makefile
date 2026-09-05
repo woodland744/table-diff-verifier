@@ -26,7 +26,7 @@ HEADER_FACTS ?= $(FACTS)-stack
 REPEAT ?= 20
 
 .PHONY: help build down facts check-compose check-compose-steps test test-steps test-host test-host-steps \
-	stack-work-steps fixtures-check fixtures-check-steps readme-check readme-check-steps controls controls-steps \
+	stack-work-steps oracle-check oracle-check-steps fixtures-check fixtures-check-steps readme-check readme-check-steps controls controls-steps \
 	evidence-header evidence-header-steps ci ci-steps lock vendor pytest pytest-steps py py-steps collect collect-steps
 
 help:
@@ -76,6 +76,12 @@ fixtures-check:
 fixtures-check-steps:
 	$(EXCLUSIVE) fixtures-check -- $(DEV) sh -c 'python scripts/gen_matrix.py --check && python scripts/convert_streaming.py --check'
 
+# The oracle container (KTD10): isolation by content and the mount table, as composed, and the replay of every case.
+oracle-check:
+	$(RUN_PROJECT) oracle oracle-check-steps
+oracle-check-steps:
+	$(EXCLUSIVE) --starts oracle oracle-check -- $(COMPOSE) run --rm --no-deps oracle
+
 # Every command the README shows, run verbatim, each exit code compared with the documented one.
 readme-check:
 	$(RUN_PROJECT) readme readme-check-steps
@@ -101,10 +107,11 @@ ci:
 ci-steps: build
 	$(MAKE) stack-work-steps FACTS=$(FACTS)
 	$(MAKE) test-host-steps
+	$(MAKE) oracle-check-steps
 	$(MAKE) fixtures-check-steps
 	$(MAKE) readme-check-steps
 	$(MAKE) evidence-header-steps FACTS=$(FACTS) STAMP=$(STAMP) HEADER_FACTS=$(FACTS)-stack-after \
-		CHECKS="--check check-compose=passed --check test=passed --check test-host=passed --check fixtures-check=passed --check readme-check=passed"
+		CHECKS="--check check-compose=passed --check test=passed --check test-host=passed --check oracle-check=passed --check fixtures-check=passed --check readme-check=passed"
 
 # The lock, resolved for the image's platform in a capped, labelled one-off of the pinned base image (no dev image
 # needed, so a fresh clone can lock before its first build).

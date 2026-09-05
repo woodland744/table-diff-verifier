@@ -108,7 +108,8 @@ services:
       - secrets:/secrets
 
   # The replay oracle (KTD10): its own scripts, the hand-written expectations and the cases, read-only, nothing else. No
-  # repo mount, no src/, no database and no secret; its image has the standard library only.
+  # repo mount, no src/, no database and no secret; its image has the standard library only. By default it runs its check
+  # (the content walk, the mount table and the replay of every case).
   oracle:
     build:
       context: .
@@ -128,7 +129,7 @@ services:
     working_dir: /oracle
     environment:
       TZ: UTC
-    command: ["python", "-I", "-c", "print('oracle: the replay arrives with M2')"]
+    command: ["python", "-I", "/oracle/bin/check.py"]
     volumes:
       - ./oracle:/oracle/bin:ro
       - ./tests/expected:/oracle/expected:ro

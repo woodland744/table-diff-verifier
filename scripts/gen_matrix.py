@@ -170,6 +170,7 @@ def main(argv):
     for stale in committed():
         if stale not in files:
             (CASES / stale).unlink()
+            (CASES / stale).parent.rmdir()
     for relative, data in files.items():
         path = CASES / relative
         path.parent.mkdir(parents=True, exist_ok=True)
