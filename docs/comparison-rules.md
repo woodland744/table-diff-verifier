@@ -84,7 +84,7 @@ A column is **not compared** (making the result incomplete, R12) when:
   `char(5)`, `float4` to `float8` and `float8` to `numeric` are not (no "close enough" mapping, R8).
 
 A key column must exist on both sides with a supported type (otherwise the run is an input error); a retyped key is accepted
-only within the two comparable classes. An excluded column must exist on at least one side.
+only within the two comparable classes. An excluded column must exist on at least one side and must not be a key column (the key is what pairs the rows).
 
 ## 4. Outcome (R11, R12)
 

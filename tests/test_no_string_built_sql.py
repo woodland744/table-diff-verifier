@@ -27,9 +27,20 @@ def violations(tree):
     return found
 
 
-def test_no_module_of_the_package_builds_sql_from_strings():
+def touches_the_database(tree):
+    return any(isinstance(n, ast.Attribute) and n.attr == "execute" for n in ast.walk(tree))
+
+
+def test_no_module_that_talks_to_the_database_builds_sql_from_strings():
+    """Modules that never call `execute` (the error and the name parser, whose messages are f-strings) are out of scope; a
+    module that does is checked whole."""
+    checked = []
     for path in sorted(SRC.glob("*.py")):
-        assert violations(ast.parse(path.read_text("utf-8"))) == [], path.name
+        tree = ast.parse(path.read_text("utf-8"))
+        if touches_the_database(tree):
+            checked.append(path.name)
+            assert violations(tree) == [], path.name
+    assert checked == ["catalog.py", "compare.py"]
 
 
 def test_the_check_finds_each_form():

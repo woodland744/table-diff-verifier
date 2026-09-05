@@ -110,6 +110,23 @@ def test_off_path_a_duplicate_on_one_side_does_not_withhold_other_keys_of_the_ot
     assert record["rows"]["paired"] == 2 and record["rows"]["only_after"] == 1 and record["rows"]["unchanged"] == 2
 
 
+# --- traps of the rules document, through the engine -------------------------------------------------------------------------------
+
+def test_text_that_differs_only_in_unicode_normalisation_form_or_as_the_empty_string_is_changed():
+    composed, decomposed = "\u00e9", "e\u0301"
+    case = case_of("eng-traps", [[1, composed], [2, ""], [3, "same"], [4, None]], [[1, decomposed], [2, None], [3, "same"], [4, ""]])
+    record = go(case)
+    assert record["changed"] == {"v": 3} and record["examples"]["changed"]["v"] == [["1"], ["2"], ["4"]]
+
+
+def test_uuid_input_case_and_numeric_scale_and_float_zero_signs_are_not_differences():
+    case = make_case("eng-equal", ([("id", INT), ("u", "uuid"), ("n", "numeric"), ("f", "float8")],
+                                   [[1, "ABCDEF00-0000-0000-0000-000000000001", "1.0", {"float": "-0"}]]),
+                     ([("id", INT), ("u", "uuid"), ("n", "numeric"), ("f", "float8")],
+                      [[1, "abcdef00-0000-0000-0000-000000000001", "1.00", 0.0]]), ["id"])
+    assert go(case)["outcome"] == "identical"
+
+
 # --- null keys and NULL values -------------------------------------------------------------------------------------------------
 
 def test_null_keys_on_both_sides_are_counted_listed_and_never_paired_with_each_other():
@@ -137,10 +154,10 @@ def test_a_retyped_key_is_accepted_within_a_comparable_class_and_refused_across_
 
 @pytest.mark.parametrize(("key", "exclude", "role", "code"), [
     ([], (), "key", "empty"), (["id", "id"], (), "key", "duplicate_column"), (["nope"], (), "key", "missing_column"),
-    (["id"], ["nope"], "exclude", "unknown_column"), (["d"], (), "key", "unsupported_type"),
+    (["id"], ["nope"], "exclude", "unknown_column"), (["d"], (), "key", "unsupported_type"), (["id"], ["id"], "exclude", "key_column"),
 ])
 def test_bad_inputs_are_errors_naming_the_role_and_the_rule(key, exclude, role, code):
-    case = make_case("eng-inputs", ([("id", INT), ("d", "jsonb")], [[1, "{}"]]), ([("id", INT), ("d", "jsonb")], [[1, "{}"]]), key, exclude)
+    case = make_case("eng-inputs", ([("id", INT), ("d", "jsonb")], [[1, "{}"]]), ([("id", INT), ("d", "jsonb")], [[1, "{}"]]), ["id"])
     before, after = load(case)
     with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:
         compare.compare(reader, before, after, key, exclude)
@@ -148,7 +165,7 @@ def test_bad_inputs_are_errors_naming_the_role_and_the_rule(key, exclude, role, 
 
 
 def test_a_key_column_on_one_side_only_is_an_error():
-    case = make_case("eng-keyside", ([("id", INT), ("k", INT)], [[1, 1]]), ([("id", INT)], [[1]]), ["k"])
+    case = make_case("eng-keyside", ([("id", INT), ("k", INT)], [[1, 1]]), ([("id", INT)], [[1]]), ["id"])
     before, after = load(case)
     with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:
         compare.compare(reader, before, after, ["k"])

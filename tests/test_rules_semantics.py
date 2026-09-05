@@ -141,8 +141,11 @@ def test_interval_equality_is_not_what_a_reviewer_means(db):
     assert one(db, "SELECT '1 day'::interval = '24 hours'::interval") is True
 
 
-def test_timetz_equality_compares_instants_of_the_day(db):
-    assert one(db, "SELECT '10:00:00+00'::timetz = '11:00:00+01'::timetz") is True
+def test_timetz_breaks_the_tie_between_equal_instants_by_zone_so_it_is_not_a_value_a_reviewer_means(db):
+    """The manual's own surprise: the same moment of the day written in two zones is not equal, and the same wall time in the
+    same zone is. Whichever way a reviewer reads it, the type is refused rather than guessed at."""
+    assert one(db, "SELECT '10:00:00+00'::timetz = '11:00:00+01'::timetz") is False
+    assert one(db, "SELECT '10:00:00+00'::timetz = '10:00:00+00'::timetz") is True
 
 
 def test_an_array_of_nulls_equals_itself_under_equality_but_an_element_wise_view_would_not(db):
