@@ -47,6 +47,9 @@ therefore wrong as stated; it is corrected here.
 10. **The guarantee.** `diff_reader` cannot create, change or remove any table, row, schema, function, procedure, large
     object, role or database object, whatever transaction mode it uses, because it holds no privilege to and EXECUTE is closed
     on everything that would write on its behalf. It is proved from a READ WRITE transaction over TCP, with SQLSTATE 42501.
+    The carve-out is the role's own: it can change its own role's settings and password (item 13) and create default-privilege
+    entries for itself (`ALTER DEFAULT PRIVILEGES`, a row in `pg_default_acl`); neither touches data, another role or an
+    object it does not own.
 11. **What closes the function paths** (`db/init/01-roles.sql`):
     - `ALTER DEFAULT PRIVILEGES FOR ROLE fixture_loader REVOKE EXECUTE ON ROUTINES FROM PUBLIC`, so every function and
       procedure the loader creates later is closed to PUBLIC (a loader that wants one open grants it by name; that is the
@@ -60,6 +63,8 @@ therefore wrong as stated; it is corrected here.
     classified as writer (closed) or reader (open): a function a later PostgreSQL adds is a failure to classify, not a gap.
 12. **Residual, stated honestly.** `diff_reader` can still: take advisory locks, send `NOTIFY` (`pg_notify`), change its own
     session settings (`set_config`), cancel or terminate its own role's sessions, read through `COPY ... TO STDOUT`, and
+    consume transaction IDs (`txid_current()`, or any READ WRITE transaction), take `LOCK ... IN ACCESS SHARE MODE` (every
+    SELECT takes that lock already, and a held one can delay DDL by `fixture_loader`), call `pg_stat_force_next_flush()`, and
     use `nextval`/`setval` only on sequences it holds privileges on (it holds none: refused with 42501). None of these changes
     stored data; they are side effects, not data writes, and the claim is "cannot change data or objects", not "cannot do
     anything". No extension is installed (the test pins `plpgsql` as the only one), so no `dblink`-style escape exists. A
