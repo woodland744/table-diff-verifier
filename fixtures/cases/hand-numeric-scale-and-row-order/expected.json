@@ -1,0 +1,7 @@
+{"case": "hand-numeric-scale-and-row-order", "expected_version": 1, "result": {
+ "outcome": "identical", "exit": 0, "complete": true, "timed_out": false, "key": ["id"], "excluded": [],
+ "schema": {"added": [], "removed": [], "retyped": [], "order_changed": false},
+ "columns": {"key": ["id"], "compared": ["n"], "excluded": [], "one_side": [], "not_compared": []},
+ "rows": {"before": 3, "after": 3, "paired": 3, "only_before": 0, "only_after": 0, "unchanged": 3, "changed": 0, "duplicate_keys": {"before": 0, "after": 0}, "duplicate_rows": {"before": 0, "after": 0}, "withheld_by_other_side": {"before": 0, "after": 0}, "null_key_rows": {"before": 0, "after": 0}},
+ "changed": {"n": 0}, "not_compared": [],
+ "examples": {"only_before": [], "only_after": [], "duplicate_before": [], "duplicate_after": [], "null_key_before": [], "null_key_after": [], "changed": {"n": []}}}}

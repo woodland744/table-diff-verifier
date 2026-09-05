@@ -1,0 +1,8 @@
+{"case": "streaming-retro-correction-dim-property-history", "expected_version": 1, "result": {
+ "outcome": "different", "exit": 1, "complete": true, "timed_out": false, "key": ["natural_key", "revision"], "excluded": [],
+ "schema": {"added": [], "removed": [], "retyped": [], "order_changed": false},
+ "columns": {"key": ["natural_key", "revision"], "compared": ["is_current", "region", "valid_from", "valid_to"], "excluded": [], "one_side": [], "not_compared": []},
+ "rows": {"before": 1, "after": 2, "paired": 1, "only_before": 0, "only_after": 1, "unchanged": 0, "changed": 1, "duplicate_keys": {"before": 0, "after": 0}, "duplicate_rows": {"before": 0, "after": 0}, "withheld_by_other_side": {"before": 0, "after": 0}, "null_key_rows": {"before": 0, "after": 0}},
+ "changed": {"is_current": 1, "region": 0, "valid_from": 0, "valid_to": 1}, "not_compared": [],
+ "examples": {"only_before": [], "only_after": [["P1", "2"]], "duplicate_before": [], "duplicate_after": [], "null_key_before": [],
+              "null_key_after": [], "changed": {"is_current": [["P1", "1"]], "region": [], "valid_from": [], "valid_to": [["P1", "1"]]}}}}
