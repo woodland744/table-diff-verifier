@@ -205,7 +205,7 @@ def outcome_of(different, items):
     return ("different", 1) if different else (("incomplete", 2) if items else ("identical", 0))
 
 
-def record_shell(classes, items, timed_out):
+def record_shell(classes, timed_out):
     return {"timed_out": timed_out, "key": classes.key, "excluded": classes.excluded,
             "schema": {"added": classes.added, "removed": classes.removed, "retyped": classes.retyped, "order_changed": classes.order_changed},
             "columns": {"key": classes.key, "compared": [n for n, _ in classes.compared], "excluded": classes.excluded,
@@ -217,7 +217,7 @@ def timed_out_record(classes):
     items.sort(key=lambda item: (item["code"], item.get("column") or ""))
     different = bool(classes.added or classes.removed or classes.retyped)
     outcome, code = outcome_of(different, items)
-    return {"outcome": outcome, "exit": code, "complete": False, **record_shell(classes, items, True), "rows": None, "changed": None,
+    return {"outcome": outcome, "exit": code, "complete": False, **record_shell(classes, True), "rows": None, "changed": None,
             "not_compared": items, "examples": None}
 
 
@@ -289,7 +289,7 @@ def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXA
         different = bool(classes.added or classes.removed or classes.retyped or counts["only_before"] or counts["only_after"]
                          or any(changed.values()))
         outcome, code = outcome_of(different, items)
-        return {"outcome": outcome, "exit": code, "complete": not items, **record_shell(classes, items, False), "rows": counts,
+        return {"outcome": outcome, "exit": code, "complete": not items, **record_shell(classes, False), "rows": counts,
                 "changed": changed, "not_compared": items, "examples": examples}
     except Timeout:
         if classes is None:

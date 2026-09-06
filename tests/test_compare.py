@@ -2,7 +2,6 @@
 and errors that never carry a value. Cases that live in fixtures are checked against their hand-written expectations in
 test_cases_engine.py; the scenarios here need ad-hoc relations, a second session, a slow view or a changed role."""
 
-import threading
 import time
 
 import psycopg
@@ -293,9 +292,6 @@ def test_the_engines_transaction_is_repeatable_read_and_read_only_and_ends():
     case = case_of("eng-tx", [[1, "a"]], [[1, "a"]])
     before, after = load(case)
     seen = {}
-
-    def spy():
-        pass
 
     with connect("diff_reader") as reader:
         compare.compare(reader, before, after, ["id"], _hooks={"after_catalog": lambda: seen.update(

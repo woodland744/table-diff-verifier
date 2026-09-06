@@ -1,0 +1,173 @@
+#!/usr/bin/env bash
+# M2 mutation controls: each mutation, made in a scratch clone of HEAD, must make its guarding test fail at the assertion
+# under test (scripts/controls.sh). Run it through `make controls M=m2`.
+# Usage: bash scripts/m2_controls.sh FACTS_DIR   (the facts the compose tests read)
+set -euo pipefail
+shopt -s inherit_errexit
+cd "$(dirname "$0")/.."
+facts=${1:?usage: m2_controls.sh FACTS_DIR}
+# shellcheck source=scripts/controls.sh
+source scripts/controls.sh
+controls_setup m2-controls
+compose_env=("TDV_FACTS=/workspace/$facts")
+CE=tests/test_cases_engine.py
+EQUALS='assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]'
+TSVLINE='assert {k: got[k] for k in got} == {k: want[k] for k in got}'
+
+# The engine: each mutation breaks one rule of docs/comparison-rules.md, and the engine's equality with the hand-written
+# expectation (a database stack from the mutated clone) must fail at its own assertion.
+db_control collation-not-forced src/table_diff/compare.py \
+  "return sql.SQL('({l} COLLATE \"C\" IS DISTINCT FROM {r} COLLATE \"C\")').format(l=left, r=right)" \
+  "return sql.SQL('({l} IS DISTINCT FROM {r})').format(l=left, r=right)" \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-text-case-insensitive-collation]" \
+  "$EQUALS"
+
+db_control key-collation-not-forced src/table_diff/compare.py \
+  "            return sql.SQL('{} COLLATE \"C\"').format(column)" \
+  "            return column" \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-text-case-insensitive-keys]" \
+  "$EQUALS"
+
+db_control duplicates-paired src/table_diff/compare.py \
+  "FROM {side} s WHERE n = 1 AND NOT EXISTS (SELECT 1 FROM {dup} d WHERE {match})\")" \
+  "FROM {side} s WHERE NOT EXISTS (SELECT 1 FROM {dup} d WHERE {match})\")" \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before]" \
+  "$TSVLINE"
+
+db_control one-side-duplicate-paired-on-the-other-side src/table_diff/compare.py \
+  ' AND NOT EXISTS (SELECT 1 FROM {dup} d WHERE {match})").format(' \
+  ' AND true").format(' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before]" \
+  "$TSVLINE"
+
+db_control null-keys-paired src/table_diff/compare.py \
+  '        return join([sql.SQL("{} IS NOT NULL").format(sql.Identifier(n)) for n in self.key], " AND ")' \
+  '        return join([sql.SQL("({} IS NOT NULL OR true)").format(sql.Identifier(n)) for n in self.key], " AND ")' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-null-key-before]" \
+  "$TSVLINE"
+
+db_control retype-compared-as-text src/table_diff/rules.py \
+  '        return "numeric"
+    return "text" if fb in TEXT_FAMILIES else "plain"' \
+  '        return "text"
+    return "text" if fb in TEXT_FAMILIES else "plain"' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-retype-int4-to-numeric12_2-equal]" \
+  'raise EngineError("database", "database_error") from None'
+
+db_control values-compared-as-text src/table_diff/compare.py \
+  '        return sql.SQL("({l} IS DISTINCT FROM {r})").format(l=left, r=right)' \
+  '        return sql.SQL("({l}::text IS DISTINCT FROM {r}::text)").format(l=left, r=right)' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-numeric-scale-and-row-order]" \
+  "$EQUALS"
+
+db_control unsupported-type-compared src/table_diff/rules.py \
+  'FAMILIES = {"int2": "integer",' \
+  'FAMILIES = {"jsonb": "plain", "int2": "integer",' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-jsonb-not-compared]" \
+  "$EQUALS"
+
+db_control a-borrowed-type-name-trusted src/table_diff/rules.py \
+  '    if column.type_schema != BUILTIN_SCHEMA or column.type_kind != "b":' \
+  '    if False:' \
+  tests/test_catalog.py::test_a_user_type_that_borrows_a_builtin_name_is_not_the_builtin \
+  'assert column.type_name == "text" and column.type_schema == probe and rules.family_of(column) is None'
+
+db_control join-drops-unpaired-rows src/table_diff/compare.py \
+  'FROM clean_b b FULL OUTER JOIN clean_a a ON {on}' \
+  'FROM clean_b b INNER JOIN clean_a a ON {on}' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-only-before]" \
+  'raise EngineError("engine", "partition_mismatch")'
+
+db_control snapshot-not-repeatable-read src/table_diff/compare.py \
+  'BEGIN = "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"' \
+  'BEGIN = "BEGIN ISOLATION LEVEL READ COMMITTED READ ONLY"' \
+  tests/test_compare.py::test_rows_committed_by_another_session_between_the_engines_statements_are_not_seen \
+  'assert record["rows"]["after"] == 2 and record["rows"]["only_after"] == 0 and record["outcome"] == "identical"'
+
+db_control timeout-treated-as-identical src/table_diff/compare.py \
+  '    items = [{"code": "timed_out"}] + [{"code": code, "column": name} for name, code in classes.not_compared]' \
+  '    items = []' \
+  tests/test_compare.py::test_ae6_a_comparison_over_its_time_limit_is_incomplete_with_the_time_out_reason_and_no_final_counts \
+  'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, True)'
+
+db_control deadline-applied-per-statement src/table_diff/compare.py \
+  '        left = self.deadline - time.monotonic()' \
+  '        left = self.timeout' \
+  tests/test_compare.py::test_the_deadline_is_for_the_whole_run_not_for_each_statement \
+  'assert compare.compare(reader, before, after, ["id"], timeout=1.0)["timed_out"] is True'
+
+db_control key-order-matters src/table_diff/rules.py \
+  '    key = sorted(key)' \
+  '    key = list(key)' \
+  "tests/test_cases_engine.py::test_the_order_the_key_is_declared_in_does_not_change_the_result[hand-composite-key]" \
+  'assert compare.compare(reader, before, after, case["key"], case.get("exclude") or ()) == base'
+
+db_control examples-ordered-by-the-output-name src/table_diff/compare.py \
+  '        return join([sql.SQL("{}::text AS {}").format(ident(prefix, i), ident("t", i)) for i in range(count)])' \
+  '        return join([sql.SQL("{}::text").format(ident(prefix, i)) for i in range(count)])' \
+  tests/test_compare.py::test_twenty_thousand_rows_with_a_known_set_of_differences_are_counted_exactly \
+  'assert record["examples"]["only_before"] == [["19991"], ["19992"]] and record["examples"]["changed"]["v"] == [["1000"], ["2000"]]'
+
+control string-built-sql src/table_diff/compare.py \
+  '            return sql.SQL("{}::numeric").format(column)' \
+  '            return sql.SQL(f"{column.string}::numeric")' \
+  tests/test_no_string_built_sql.py::test_no_module_that_talks_to_the_database_builds_sql_from_strings \
+  'assert violations(tree) == [], path.name' "${compose_env[@]}"
+
+db_control relation-name-in-an-error src/table_diff/catalog.py \
+  '        raise EngineError(role, "relation_not_found")' \
+  '        raise EngineError(role, "relation_not_found" + name)' \
+  tests/test_catalog.py::test_anything_else_is_not_found_without_naming_the_input \
+  'assert (caught.value.role, caught.value.code) == ("before", "relation_not_found") and name not in str(caught.value)'
+
+db_control a-key-can-be-excluded src/table_diff/rules.py \
+  '        if name in key:
+            raise EngineError("exclude", "key_column")' \
+  '        if False:
+            raise EngineError("exclude", "key_column")' \
+  "tests/test_compare.py::test_bad_inputs_are_errors_naming_the_role_and_the_rule[key5-exclude5-exclude-key_column]" \
+  'with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:'
+
+# The replay: each planted rule error must make it disagree with a hand-written expectation
+control replay-ignores-char-padding oracle/replay.py \
+  '        return value.rstrip(" ")
+    return value' \
+  '        return value
+    return value' \
+  tests/test_replay.py::test_the_replay_reproduces_every_hand_written_expectation \
+  'assert (problems, count) == ([], 332)' "${compose_env[@]}"
+
+control replay-nan-unequal oracle/replay.py \
+  '        return ("nan",) if math.isnan(value) else value + 0.0          # -0.0 + 0.0 is 0.0: they are equal' \
+  '        return value' \
+  tests/test_replay.py::test_the_replay_reproduces_every_hand_written_expectation \
+  'assert (problems, count) == ([], 332)' "${compose_env[@]}"
+
+control replay-pairs-duplicates oracle/replay.py \
+  '    bclean = {k: g[0] for k, g in bgroups.items() if len(g) == 1}' \
+  '    bclean = {k: g[0] for k, g in bgroups.items()}' \
+  tests/test_replay.py::test_the_replay_reproduces_every_hand_written_expectation \
+  'assert (problems, count) == ([], 332)' "${compose_env[@]}"
+
+# The expectations: a planted error in a hand-written expected diff must fail the replay and the engine
+control expected-count-changed fixtures/cases/hand-composite-key/expected.json \
+  '"paired": 2, "only_before": 1, "only_after": 1,' \
+  '"paired": 3, "only_before": 1, "only_after": 1,' \
+  tests/test_replay.py::test_the_replay_reproduces_every_hand_written_expectation \
+  'assert (problems, count) == ([], 332)' "${compose_env[@]}"
+
+db_control expected-count-changed-engine fixtures/cases/hand-composite-key/expected.json \
+  '"paired": 2, "only_before": 1, "only_after": 1,' \
+  '"paired": 3, "only_before": 1, "only_after": 1,' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-composite-key]" \
+  "$EQUALS"
+
+# The commit order is controlled by its own test (test_commit_order.sh); here the check itself is disabled
+clone_control commit-order-check-disabled tests/infra/test_commit_order.sh \
+  '      [ -n "$eng" ] || continue   # engine files that do not exist yet cannot be too early' \
+  '      continue' \
+  'FAIL: control: an early engine file was not found' \
+  bash tests/infra/test_commit_order.sh
+
+[ "$failures" -eq 0 ] || { echo "m2_controls: $failures control(s) did not fail as required" >&2; exit 1; }
+echo "m2_controls: passed (every mutation failed its guarding test at the assertion under test)"

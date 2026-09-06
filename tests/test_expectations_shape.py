@@ -6,7 +6,6 @@ line that breaks either is a typing error caught before it can mislead the engin
 
 import csv
 import json
-import subprocess
 import sys
 from pathlib import Path
 

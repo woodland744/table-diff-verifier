@@ -2,7 +2,6 @@
 is planted, in the expectation or in itself."""
 
 import ast
-import copy
 import csv
 import json
 import shutil
