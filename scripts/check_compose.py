@@ -293,6 +293,12 @@ def volume_key(mount, container_name):
     return name.rsplit("_", 1)[-1] if name else mount.get("Source", "")
 
 
+def is_exec_bootstrap(proc):
+    """The root `runc:[2:INIT]` process that docker starts for the instant of every `docker exec` (the postgres healthcheck runs
+    one every few seconds): it sits in the container's cgroup before it drops to the exec user. Only that name is skipped."""
+    return proc["name"].startswith("runc:[") and proc["name"].endswith("INIT]")
+
+
 def read_baseline(facts):
     """{service: (id, started_at, restart_count)} from baseline.txt, or None without one."""
     path = facts / "baseline.txt"
@@ -387,6 +393,8 @@ def check_containers(config, host, containers, processes, images=None, baseline=
             continue
         expected_uid = POSTGRES_UID if service == "postgres" else host["uid"]
         for proc in entry["procs"]:
+            if is_exec_bootstrap(proc):
+                continue
             if proc["uid"] != expected_uid:
                 fail("container_user_mismatch",
                      f"{name} pid {proc['pid']} ({proc['name']}) runs as uid {proc['uid']}, expected {expected_uid}")

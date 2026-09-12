@@ -48,3 +48,8 @@
     ordered by the text of the key until the 20,000-row test showed 10000 before 2000; the aliases are now distinct).
 13. **Controls**: `scripts/m2_controls.sh` (24 mutations: each rule of the engine and the replay, a planted error in an
     expectation, the commit-order check). Database controls start a fresh stack from the mutated clone.
+14. **The compose check ignores docker's exec bootstrap.** The postgres healthcheck is a `docker exec` every few seconds, and for
+    an instant the root `runc:[2:INIT]` process sits in the container's cgroup before it drops to the exec user. A fresh-clone
+    `make ci` once collected its facts in that instant and failed `container_user_mismatch`. `scripts/check_compose.py` now skips
+    exactly processes named `runc:[...INIT]`; any other root process, and a process whose name only resembles that, still fails
+    (a unit test and the control `exec-bootstrap-skipped-by-any-name`).

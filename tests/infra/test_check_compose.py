@@ -695,6 +695,20 @@ def test_process_running_as_another_uid_fails(tmp_path):
     assert f"FAIL container_user_mismatch: {LIVE}-oracle-1 pid 10 (main) runs as uid 0" in result.stdout
 
 
+def test_the_root_bootstrap_process_of_a_docker_exec_is_not_a_container_process_running_as_root(tmp_path):
+    """The postgres healthcheck execs every few seconds; for an instant `runc:[2:INIT]` is root in the cgroup."""
+    containers, procs = running(SERVICES)
+    procs[2]["procs"].append({"pid": 11, "name": "runc:[2:INIT]", "uid": 0, "rss_kb": 1})
+    assert run(write_facts(tmp_path, VALID, containers, procs)).returncode == 0
+    procs[2]["procs"][-1]["name"] = "runc"
+    (tmp_path / "again").mkdir()
+    result = run(write_facts(tmp_path / "again", VALID, containers, procs))
+    assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (runc) runs as uid 0" in result.stdout
+    procs[2]["procs"][-1]["name"] = "runc:[2:INIT]x"
+    (tmp_path / "third").mkdir()
+    assert run(write_facts(tmp_path / "third", VALID, containers, procs)).returncode == 1
+
+
 def test_container_without_process_facts_fails(tmp_path):
     containers, procs = running(SERVICES)
     result = run(write_facts(tmp_path, VALID, containers, procs[1:]))
