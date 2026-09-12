@@ -11,8 +11,8 @@ source scripts/controls.sh
 controls_setup m2-controls
 compose_env=("TDV_FACTS=/workspace/$facts")
 CE=tests/test_cases_engine.py
-EQUALS='assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]'
 TSVLINE='assert {k: got[k] for k in got} == {k: want[k] for k in got}'
+EQUALS='assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]'
 
 # The engine: each mutation breaks one rule of docs/comparison-rules.md, and the engine's equality with the hand-written
 # expectation (a database stack from the mutated clone) must fail at its own assertion. Three mutations (duplicates paired,
@@ -53,6 +53,12 @@ db_control unchanged-miscounted src/table_diff/compare.py \
   '        "unchanged": paired - changed_rows,' \
   '        "unchanged": paired,' \
   "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-value-changed]" \
+  'assert rows["paired"] == rows["unchanged"] + rows["changed"]'
+
+db_control duplicate-key-not-reported src/table_diff/compare.py \
+  '        if counts["duplicate_keys"][side]:' \
+  '        if False:' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before]" \
   "$TSVLINE"
 
 db_control retype-compared-as-text src/table_diff/rules.py \
