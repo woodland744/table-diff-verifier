@@ -15,7 +15,10 @@ EQUALS='assert record == json.loads((CASES / name / "expected.json").read_bytes(
 TSVLINE='assert {k: got[k] for k in got} == {k: want[k] for k in got}'
 
 # The engine: each mutation breaks one rule of docs/comparison-rules.md, and the engine's equality with the hand-written
-# expectation (a database stack from the mutated clone) must fail at its own assertion.
+# expectation (a database stack from the mutated clone) must fail at its own assertion. Three mutations (duplicates paired,
+# a one-side duplicate paired on the other side, null keys paired) make rows of a side fall out of the partition of section 1,
+# and the engine's own structural guard raises before any comparison with an expectation: that guard is the assertion
+# under test for them.
 db_control collation-not-forced src/table_diff/compare.py \
   "return sql.SQL('({l} COLLATE \"C\" IS DISTINCT FROM {r} COLLATE \"C\")').format(l=left, r=right)" \
   "return sql.SQL('({l} IS DISTINCT FROM {r})').format(l=left, r=right)" \
@@ -32,18 +35,24 @@ db_control duplicates-paired src/table_diff/compare.py \
   "FROM {side} s WHERE n = 1 AND NOT EXISTS (SELECT 1 FROM {dup} d WHERE {match})\")" \
   "FROM {side} s WHERE NOT EXISTS (SELECT 1 FROM {dup} d WHERE {match})\")" \
   "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before]" \
-  "$TSVLINE"
+  'raise EngineError("engine", "partition_mismatch")'
 
 db_control one-side-duplicate-paired-on-the-other-side src/table_diff/compare.py \
   ' AND NOT EXISTS (SELECT 1 FROM {dup} d WHERE {match})").format(' \
   ' AND true").format(' \
   "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before]" \
-  "$TSVLINE"
+  'raise EngineError("engine", "partition_mismatch")'
 
 db_control null-keys-paired src/table_diff/compare.py \
   '        return join([sql.SQL("{} IS NOT NULL").format(sql.Identifier(n)) for n in self.key], " AND ")' \
   '        return join([sql.SQL("({} IS NOT NULL OR true)").format(sql.Identifier(n)) for n in self.key], " AND ")' \
   "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-null-key-before]" \
+  'raise EngineError("engine", "partition_mismatch")'
+
+db_control unchanged-miscounted src/table_diff/compare.py \
+  '        "unchanged": paired - changed_rows,' \
+  '        "unchanged": paired,' \
+  "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-value-changed]" \
   "$TSVLINE"
 
 db_control retype-compared-as-text src/table_diff/rules.py \
