@@ -1,0 +1,23 @@
+F
+=================================== FAILURES ===================================
+_ test_the_root_bootstrap_process_of_a_docker_exec_is_not_a_container_process_running_as_root _
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_the_root_bootstrap_proces0')
+
+    def test_the_root_bootstrap_process_of_a_docker_exec_is_not_a_container_process_running_as_root(tmp_path):
+        """The postgres healthcheck execs every few seconds; for an instant `runc:[2:INIT]` is root in the cgroup."""
+        containers, procs = running(SERVICES)
+        procs[2]["procs"].append({"pid": 11, "name": "runc:[2:INIT]", "uid": 0, "rss_kb": 1})
+        assert run(write_facts(tmp_path, VALID, containers, procs)).returncode == 0
+        procs[2]["procs"][-1]["name"] = "runc"
+        (tmp_path / "again").mkdir()
+        result = run(write_facts(tmp_path / "again", VALID, containers, procs))
+>       assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (runc) runs as uid 0" in result.stdout
+E       assert (0 == 1)
+E        +  where 0 = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.aX7PwQ/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n", stderr='').returncode
+
+tests/infra/test_check_compose.py:706: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_the_root_bootstrap_process_of_a_docker_exec_is_not_a_container_process_running_as_root
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.36s

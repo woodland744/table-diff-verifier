@@ -1,0 +1,1 @@
+>       assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (runc) runs as uid 0" in result.stdout

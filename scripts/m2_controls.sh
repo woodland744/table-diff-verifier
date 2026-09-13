@@ -184,5 +184,18 @@ clone_control commit-order-check-disabled tests/infra/test_commit_order.sh \
   'FAIL: control: an early engine file was not found' \
   bash tests/infra/test_commit_order.sh
 
+# The evidence: statuses are pinned, and every tracked raw file is cited
+control evidence-row-flipped docs/evidence/m2.md \
+  '| 2 | The comparison rules, then the expectations, then the replay are committed before any engine file, and the expectations commit touches no `src/` file | **passed** |' \
+  '| 2 | The comparison rules, then the expectations, then the replay are committed before any engine file, and the expectations commit touches no `src/` file | **failed** |' \
+  tests/test_evidence_m2.py::test_every_row_of_the_exit_check_table_has_its_pinned_status \
+  'assert mismatches(DOC.read_bytes().decode("utf-8"), EXPECTED) == []' "${compose_env[@]}"
+
+clone_control evidence-leaves-a-tracked-raw-file-uncited docs/evidence/m2.md \
+  '`m2-commit-order.txt` (first commit' \
+  'm2-commit-order.txt (first commit' \
+  'FAIL: tracked raw files that docs/evidence/m2.md does not cite' \
+  bash tests/infra/test_evidence_files.sh
+
 [ "$failures" -eq 0 ] || { echo "m2_controls: $failures control(s) did not fail as required" >&2; exit 1; }
 echo "m2_controls: passed (every mutation failed its guarding test at the assertion under test)"

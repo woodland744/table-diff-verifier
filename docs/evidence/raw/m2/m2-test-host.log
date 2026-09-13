@@ -1,0 +1,137 @@
+ok: a free run logs its output and counts dev's limits
+ok: the command's exit status is passed through
+ok: a held lock refuses (exit 3), and a forged holder cannot skip it
+ok: a nested call runs under the outer lock
+ok: a running dev or postgres container of another project refuses every start
+ok: a dev container of the wrapper's own project does not refuse, and refuses a wrapper of another project
+ok: an uncapped dc container refuses every start (exit 4)
+ok: the budget is judged on the running total, inclusive at 3.00 CPUs and 5120 MiB
+test_run_exclusive: passed
+ok: docker_facts.sh fails on a failing git status
+ok: control: docker_facts.sh succeeds
+ok: run_exclusive.sh stops at a failing docker ps
+ok: control: run_exclusive.sh runs the command
+ok: run_project.sh down refuses at a failing docker ps
+ok: control: run_project.sh down tears down its own project
+ok: teardown_project stops at a failing docker stop
+ok: control: teardown_project stops the one-off and runs down
+test_errexit: passed
+ok: a running one-off is stopped before down, and a clean project passes
+ok: a network left after down fails the teardown
+test_teardown: passed
+ok: a marked scratch with a free lock is reclaimed
+ok: a marked scratch whose run holds the lock is kept
+ok: unmarked directories are kept
+ok: scratch_create marks and locks its directory
+ok: a reclaim during scratch_create keeps the directory
+ok: scratch_release removes its scratch
+test_scratch: passed
+ok: project dc-table-diff-verifier-run-negctl-20261204t164841z-0b0e24 runs one one-off with its own network
+ok: another token cannot tear dc-table-diff-verifier-run-negctl-20261204t164841z-0b0e24 down, and dc-table-diff-verifier-run-negctl-20261204t164841z-0b0e24 is unchanged
+ok: dc-table-diff-verifier-run-negctl-20261204t164841z-0b0e24 is refused while its owning run is alive
+ok: project dc-table-diff-verifier-run-negctl-20261204t164841z-0b0e24 torn down with its own token
+ok: nothing of dc-table-diff-verifier-run-negctl-20261204t164841z-0b0e24 is left: the running one-off was stopped and its network removed
+ok: the marker of dc-table-diff-verifier-run-negctl-20261204t164841z-0b0e24 is removed with it
+ok: the teardown stopped the one-off first; its proof is logged and printed
+ok: every container and network of dc-table-diff-verifier-run-negctl-20261204t164841z-f4af59 is unchanged
+ok: project dc-table-diff-verifier-run-negctl-20261204t164841z-f4af59 torn down with its own token
+ok: down refuses 'dc-table-diff-verifier 14dfcae8076f037b79e0ddf511a76c71' before any docker call
+ok: down refuses 'some-other-project 14dfcae8076f037b79e0ddf511a76c71' before any docker call
+ok: down refuses 'dc-table-diff-verifier-x 14dfcae8076f037b79e0ddf511a76c71' before any docker call
+ok: down refuses 'dc-table-diff-verifier-run-ci-20260101t000000z-abcdef-x 14dfcae8076f037b79e0ddf511a76c71' before any docker call
+ok: down refuses 'dc-table-diff-verifier-run-ci-20260101t000000z-abcdef not-a-token' before any docker call
+ok: down refuses 'dc-table-diff-verifier-run-ci-20260101t000000z-abcdef 14dfcae8076f037b79e0ddf511a76c710' before any docker call
+ok: a foreign run project (no marker) is refused before any docker call
+ok: a failing run still tears down exactly its own project (dc-table-diff-verifier-run-stub-20261204t164844z-566486)
+ok: an interrupted run tears down its project from the trap and re-raises SIGINT (exit 130)
+ok: down is refused while an orphaned make holds the run's lock, allowed once it exits
+ok: TERM during a long target tears down in 0s and stops make (exit 143)
+ok: a TERM during the teardown is ignored: it finishes and leaves nothing
+ok: a run killed mid-make stops its one-off and leaves nothing of dc-table-diff-verifier-run-kill-20261204t164855z-19dbc4 (exit 143)
+test_run_project: passed
+test_control_targets: passed (70 controls)
+ok: the work runs between two checks and the stack is removed last
+ok: without work there is one check
+ok: failing work fails the script, skips the second check and still removes the stack
+ok: a failing first check skips the work and still removes the stack
+ok: a failing second check fails the script, which still removes the stack
+test_check_stack: passed
+ok: every raw file docs/evidence/m1.md cites is tracked (34 names)
+ok: every tracked raw file under docs/evidence/raw/m1 is cited
+ok: control: a cited file that does not exist fails
+ok: control: a cited file that exists but is untracked fails
+ok: control: a document citing nothing fails
+ok: control: only the uncited tracked file is reported
+ok: control: nothing is reported when everything is cited
+test_evidence_files: passed
+ok: the repository's own history has the expectations before any engine file
+ok: control: expectations, oracle, then engine passes
+ok: control: an engine file committed first is found
+ok: control: an expectations commit that also adds engine code is found
+ok: control: expectations that were never committed fail
+test_commit_order: passed
+ok: the oracle check passes as composed: clean walk, the replay of all 332 cases, the host uid
+ok: src/ mounted under /oracle fails the walk, the mount set and the name layer
+ok: the package mounted into site-packages fails the walk and is importable
+ok: a src/ module renamed inside /oracle fails the walk (the name layer sees nothing)
+ok: a src/ module renamed outside /oracle fails the walk by content alone
+ok: an image file replaced by a src/ module fails the walk by content alone
+ok: a directory that only starts like /sys is walked (only /proc, /sys and /dev themselves are skipped)
+ok: a src/ mount under /dev/shm, which the walk skips, fails the mount table
+ok: a PYTHON* variable the image does not set fails (its name only)
+ok: the check run without -I fails
+test_oracle_isolation: passed
+ok: the real tree is clean
+ok: a synthetic clean tree passes
+ok: a raw file outside raw/m<N>/ fails (found: docs/evidence/raw/m1-controls-20261203T234708Z/x.txt)
+ok: a loose raw log fails (found: docs/evidence/raw/check-compose.log)
+ok: a run lock fails (found: docs/evidence/raw/.run_exclusive.lock)
+ok: a facts directory fails (found: docs/evidence/raw/m3/facts-20261204T0/containers.json)
+ok: bytecode fails (found: src/pkg/__pycache__/a.cpython-312.pyc)
+ok: a lone .pyc fails (found: src/pkg/a.pyc)
+ok: a pytest cache fails (found: .pytest_cache/v/cache/lastfailed)
+ok: a scratch directory fails (found: docs/evidence/raw/m3/scratch.AbC123/x)
+ok: a run-owner marker fails (found: docs/evidence/raw/m3/.run-owner/p)
+ok: a build output fails (found: build/lib/x.py)
+ok: an egg-info fails (found: src/x.egg-info/PKG-INFO)
+ok: a password file fails (found: docs/evidence/raw/m1/diff_reader.pw)
+ok: a passfile fails (found: .pgpass)
+test_tracked_files: passed
+ok: four green runs pass
+ok: a failing third run fails the whole
+test_repeat_pytest: passed
+ok: documented exit codes pass
+ok: indented commands (a Markdown code block) are run too
+ok: a wrong documented code fails
+ok: a command with no documented code fails
+ok: a README with no command fails
+ok: a command that does not exist fails
+ok: one wrong command among right ones fails
+test_check_readme: passed
+ Volume "dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad_secrets"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad_pgdata"  Created
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-secrets-1  Creating
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-secrets-1  Created
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-postgres-1  Creating
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-postgres-1  Created
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-secrets-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-secrets-1  Started
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-postgres-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-postgres-1  Started
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261204t164651z-12d2ad-postgres-1  Healthy
+ok: the oracle sees no secret volume, no PG variable, no passfile
+ok: dev and postgres see exactly the two login passwords
+ok: no password value or POSTGRES_PASSWORD in inspect_all
+ok: no password value or POSTGRES_PASSWORD in config
+ok: no password value or POSTGRES_PASSWORD in pg_log
+ok: control: a login password in an inspect is seen
+ok: control: POSTGRES_PASSWORD in a config is seen
+ok: control: a planted *.pw file in the oracle is found by the probe
+test_credentials: passed

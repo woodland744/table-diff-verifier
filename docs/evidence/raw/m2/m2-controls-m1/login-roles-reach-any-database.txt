@@ -1,0 +1,36 @@
+ Network dc-table-diff-verifier-run-m1-20261204t165455z-5cb807_default  Creating
+ Network dc-table-diff-verifier-run-m1-20261204t165455z-5cb807_default  Created
+ Volume "dc-table-diff-verifier-run-m1-20261204t165455z-5cb807_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261204t165455z-5cb807_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m1-20261204t165455z-5cb807_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261204t165455z-5cb807_secrets"  Created
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-secrets-1  Created
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-postgres-1  Created
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-secrets-1  Started
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-postgres-1  Started
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261204t165455z-5cb807-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_______________ test_a_login_role_reaches_only_the_diff_database _______________
+
+    def test_a_login_role_reaches_only_the_diff_database():
+        """With its own correct password, so that only pg_hba.conf can be what refuses it."""
+        password = Path("/secrets/diff_reader.pw").read_text("ascii")
+>       with pytest.raises(psycopg.OperationalError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE OperationalError
+
+tests/test_roles.py:143: Failed
+=========================== short test summary info ============================
+FAILED tests/test_roles.py::test_a_login_role_reaches_only_the_diff_database
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.05s

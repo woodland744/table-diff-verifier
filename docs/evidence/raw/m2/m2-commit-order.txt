@@ -1,0 +1,31 @@
+# generated at 57954c8858ec808e0b58a50e1cb144a989dc4b1b by: git log --diff-filter=A --reverse --format='%h %s' -- <path>
+== docs/comparison-rules.md
+e0f71f6 docs(m2): the comparison rules, written from the PostgreSQL documentation before any expectation, replay or engine (U4)
+== tests/expected/matrix.tsv
+421fb96 test(m2): hand-written expected diffs for the 312 matrix cases, the 17 hand-written cases and the 3 streaming cases (U4), before any engine code
+== fixtures/cases/hand-composite-key/expected.json
+421fb96 test(m2): hand-written expected diffs for the 312 matrix cases, the 17 hand-written cases and the 3 streaming cases (U4), before any engine code
+== fixtures/cases/streaming-retro-correction-fct-booking/expected.json
+421fb96 test(m2): hand-written expected diffs for the 312 matrix cases, the 17 hand-written cases and the 3 streaming cases (U4), before any engine code
+== oracle/replay.py
+54b53da feat(m2): the isolated replay and the oracle check (U5)
+== oracle/check.py
+54b53da feat(m2): the isolated replay and the oracle check (U5)
+== tests/test_replay.py
+54b53da feat(m2): the isolated replay and the oracle check (U5)
+== tests/test_rules_semantics.py
+834fb3e test(m2): the identifier, catalog, rule-semantics, engine and case tests (U6, U7), before the engine
+== tests/test_compare.py
+834fb3e test(m2): the identifier, catalog, rule-semantics, engine and case tests (U6, U7), before the engine
+== tests/test_cases_engine.py
+834fb3e test(m2): the identifier, catalog, rule-semantics, engine and case tests (U6, U7), before the engine
+== src/table_diff/identifiers.py
+d31fe05 feat(m2): identifiers, catalog, type rules and the comparison engine (U6, U7)
+== src/table_diff/catalog.py
+d31fe05 feat(m2): identifiers, catalog, type rules and the comparison engine (U6, U7)
+== src/table_diff/rules.py
+d31fe05 feat(m2): identifiers, catalog, type rules and the comparison engine (U6, U7)
+== src/table_diff/compare.py
+d31fe05 feat(m2): identifiers, catalog, type rules and the comparison engine (U6, U7)
+== scripts/m2_controls.sh
+3e5cd2e test(m2): the M2 mutation controls; decisions 0005; unused imports removed (ce-simplify-code, inline)

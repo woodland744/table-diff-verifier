@@ -1,0 +1,26 @@
+F
+=================================== FAILURES ===================================
+_ test_an_image_not_built_from_heads_tree_fails[0000000000000000000000000000000000000000] _
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_an_image_not_built_from_h0')
+label = '0000000000000000000000000000000000000000'
+
+    @pytest.mark.parametrize("label", ["0" * 40, None])
+    def test_an_image_not_built_from_heads_tree_fails(tmp_path, label):
+        containers, procs = running(SERVICES)
+        images = images_of(containers)
+        if label is None:
+            del images[0]["Config"]["Labels"]["jobs.tree"]
+        else:
+            images[0]["Config"]["Labels"]["jobs.tree"] = label
+        result = run(write_facts(tmp_path, VALID, containers, procs, images=images))
+        assert result.returncode == 1
+>       assert "FAIL stale_image_tree: dev runs an image whose jobs.tree label is not HEAD's tree hash" in result.stdout
+E       assert "FAIL stale_image_tree: dev runs an image whose jobs.tree label is not HEAD's tree hash" in 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...ailed as expected\nnegative stale_image_tree: NOT rejected for stale_image_tree (got nothing)\ncheck_compose: failed\n'
+E        +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...ailed as expected\nnegative stale_image_tree: NOT rejected for stale_image_tree (got nothing)\ncheck_compose: failed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.aX7PwQ/repo/scripts/check_compos...ected\nnegative stale_image_tree: NOT rejected for stale_image_tree (got nothing)\ncheck_compose: failed\n", stderr='').stdout
+
+tests/infra/test_check_compose.py:613: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_an_image_not_built_from_heads_tree_fails[0000000000000000000000000000000000000000]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.25s

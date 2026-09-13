@@ -1,0 +1,27 @@
+ok: collation-not-forced fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: key-collation-not-forced fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: duplicates-paired fails at: raise EngineError("engine", "partition_mismatch")
+ok: one-side-duplicate-paired-on-the-other-side fails at: raise EngineError("engine", "partition_mismatch")
+ok: null-keys-paired fails at: raise EngineError("engine", "partition_mismatch")
+ok: unchanged-miscounted fails at: assert rows["paired"] == rows["unchanged"] + rows["changed"]
+ok: duplicate-key-not-reported fails at: assert {k: got[k] for k in got} == {k: want[k] for k in got}
+ok: retype-compared-as-text fails at: raise EngineError("database", "database_error") from None
+ok: values-compared-as-text fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: unsupported-type-compared fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: a-borrowed-type-name-trusted fails at: assert column.type_name == "text" and column.type_schema == probe and rules.family_of(column) is None
+ok: join-drops-unpaired-rows fails at: raise EngineError("engine", "partition_mismatch")
+ok: snapshot-not-repeatable-read fails at: assert record["rows"]["after"] == 2 and record["rows"]["only_after"] == 0 and record["outcome"] == "identical"
+ok: timeout-treated-as-identical fails at: assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, True)
+ok: deadline-applied-per-statement fails at: assert compare.compare(reader, before, after, ["id"], timeout=1.0)["timed_out"] is True
+ok: key-order-matters fails at: assert compare.compare(reader, before, after, case["key"], case.get("exclude") or ()) == base
+ok: examples-ordered-by-the-output-name fails at: assert record["examples"]["only_before"] == [["19991"], ["19992"]] and record["examples"]["changed"]["v"] == [["1000"], ["2000"]]
+ok: string-built-sql fails at: assert violations(tree) == [], path.name
+ok: relation-name-in-an-error fails at: assert (caught.value.role, caught.value.code) == ("before", "relation_not_found") and name not in str(caught.value)
+ok: a-key-can-be-excluded fails at: with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:
+ok: replay-ignores-char-padding fails at: assert (problems, count) == ([], 332)
+ok: replay-nan-unequal fails at: assert (problems, count) == ([], 332)
+ok: replay-pairs-duplicates fails at: assert (problems, count) == ([], 332)
+ok: expected-count-changed fails at: assert (problems, count) == ([], 332)
+ok: expected-count-changed-engine fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: commit-order-check-disabled fails at: FAIL: control: an early engine file was not found
+m2_controls: passed (every mutation failed its guarding test at the assertion under test)
