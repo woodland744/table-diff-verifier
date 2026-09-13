@@ -1,0 +1,40 @@
+ Volume "dc-table-diff-verifier-run-m2-20261204t170848z-19282f_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t170848z-19282f_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261204t170848z-19282f_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t170848z-19282f_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_rows_committed_by_another_session_between_the_engines_statements_are_not_seen _
+
+    def test_rows_committed_by_another_session_between_the_engines_statements_are_not_seen():
+        case = case_of("eng-snap", [[1, "a"], [2, "b"]], [[1, "a"], [2, "b"]])
+        before, after = load(case)
+    
+        def writer():
+            with connect("fixture_loader") as other:
+                other.execute(sql.SQL("INSERT INTO {}.{} VALUES (3, 'late')").format(sql.Identifier(after[0]), sql.Identifier(after[1])))
+    
+        with connect("diff_reader") as reader:
+            record = compare.compare(reader, before, after, ["id"], _hooks={"after_catalog": writer})
+>       assert record["rows"]["after"] == 2 and record["rows"]["only_after"] == 0 and record["outcome"] == "identical"
+E       assert (3 == 2)
+
+tests/test_compare.py:260: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_compare.py::test_rows_committed_by_another_session_between_the_engines_statements_are_not_seen
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.18s

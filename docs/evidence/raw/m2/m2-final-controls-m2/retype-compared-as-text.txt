@@ -1,0 +1,90 @@
+ Volume "dc-table-diff-verifier-run-m2-20261204t170848z-19282f_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t170848z-19282f_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261204t170848z-19282f_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t170848z-19282f_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t170848z-19282f-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-retype-int4-to-numeric12_2-equal] _
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7fc0780648f0>
+loaded = True, name = 'matrix-retype-int4-to-numeric12_2-equal'
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_the_engine_equals_the_hand_written_expectation_and_loses_nothing(reader, loaded, name):
+>       record, before, after = engine(reader, name)
+                                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cases_engine.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cases_engine.py:44: in engine
+    return compare.compare(reader, before, after, case["key"], case.get("exclude") or (), **options), before, after
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7fc0780648f0>
+before = ('matrix-retype-int4-to-numeric12_2-equal', 'before')
+after = ('matrix-retype-int4-to-numeric12_2-equal', 'after'), key = ['id']
+exclude = (), max_examples = 20, timeout = 300.0, show_values = False
+_hooks = None
+
+    def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXAMPLES, timeout=DEFAULT_TIMEOUT, show_values=False,
+                _hooks=None):
+        """The diff record of two relations ((schema, name) each) on `key`, read in one snapshot as the connection's role.
+    
+        The connection must be in autocommit mode: the engine begins and ends its own transaction. `exclude` names columns left out
+        of the value comparison, `max_examples` caps each kind of example (0 gives counts only), `timeout` is a deadline in seconds
+        for the whole run, and `show_values` adds the before and after values of changed examples."""
+        if not connection.autocommit:
+            raise EngineError("connection", "autocommit_required")
+        hooks = _hooks or {}
+        session = Session(connection, timeout)
+        classes = None
+        try:
+            session.start()
+            relation_before = catalog.read_relation(connection, before[0], before[1], role="before")
+            relation_after = catalog.read_relation(connection, after[0], after[1], role="after")
+            classes = rules.classify(relation_before, relation_after, list(key), list(exclude))
+            if hooks.get("after_catalog"):
+                hooks["after_catalog"]()
+            plan = Plan(before, after, classes)
+            totals_before = session.run(plan.totals(plan.before))[0]
+            totals_after = session.run(plan.totals(plan.after))[0]
+            counts, changed, examples = read_counts(session, plan, totals_before, totals_after, max_examples, show_values)
+            items = not_compared_items(classes, counts)
+            different = bool(classes.added or classes.removed or classes.retyped or counts["only_before"] or counts["only_after"]
+                             or any(changed.values()))
+            outcome, code = outcome_of(different, items)
+            return {"outcome": outcome, "exit": code, "complete": not items, **record_shell(classes, False), "rows": counts,
+                    "changed": changed, "not_compared": items, "examples": examples}
+        except Timeout:
+            if classes is None:
+                raise EngineError("engine", "timed_out_before_the_schema_was_read") from None
+            session.finish()
+            return timed_out_record(classes)
+        except EngineError:
+            raise
+        except psycopg.errors.InsufficientPrivilege:
+            raise EngineError("database", "permission_denied") from None
+        except psycopg.Error:
+>           raise EngineError("database", "database_error") from None
+E           table_diff.errors.EngineError: database: database_error
+
+src/table_diff/compare.py:304: EngineError
+=========================== short test summary info ============================
+FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-retype-int4-to-numeric12_2-equal]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 1.78s
