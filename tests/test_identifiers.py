@@ -75,3 +75,15 @@ def test_sixty_three_bytes_is_the_longest_name_and_a_multibyte_name_counts_bytes
 
 def test_the_module_exposes_only_the_readers_and_the_error():
     assert {n for n in dir(identifiers) if not n.startswith("_")} >= {"parse_relation", "parse_column", "parse_key", "IdentifierError"}
+
+
+@pytest.mark.parametrize("reader", [parse_column, parse_relation, parse_key])
+@pytest.mark.parametrize("surrogate", [0xDCFF, 0xD800, 0xDFFF])
+def test_a_lone_surrogate_is_a_bad_character_not_an_encoding_error(reader, surrogate):
+    """argv bytes that are not UTF-8 arrive as lone surrogates; they must end as a usage error, never an uncaught exception."""
+    bad = chr(surrogate)
+    texts = {parse_column: [f"a{bad}b", f'"x{bad}"'], parse_relation: [f"a{bad}.b", f's."x{bad}"'], parse_key: [f"a,b{bad}", f'"{bad}"']}[reader]
+    for text in texts:
+        with pytest.raises(IdentifierError) as caught:
+            reader(text)
+        assert caught.value.code == "bad_character"
