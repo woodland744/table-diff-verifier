@@ -237,11 +237,6 @@ def replay(case):
     withheld_before = [k for k in bclean if k in adup]
     withheld_after = [k for k in aclean if k in bdup]
 
-    def differs(name, left, right):
-        family = bmap[name]["family"]
-        return canon(family if family != "integer" or amap[name]["family"] == "integer" else "numeric", left) != \
-            canon(family if family != "integer" or amap[name]["family"] == "integer" else "numeric", right)
-
     changed_keys = {n: [] for n in classes["compared"]}
     changed_rows = 0
     for k in paired:
