@@ -95,8 +95,15 @@ incomparable column, and a time-out.
 - **different** (exit 1): at least one difference. `complete` is false if anything was not compared.
 - **incomplete** (exit 2): no difference found, and something was not compared.
 - **identical** (exit 0): no difference and nothing not compared.
-- A run that stops at its time limit reports what it could not finish as not compared (`timed_out`); counts that were not
-  finished are not presented as final. If a schema difference was already found, the outcome is still **different**.
+- A run that stops at its time limit reports what it could not finish as not compared (`timed_out`, with `complete` false).
+  Counts that were not fully computed are not given: before the counting statement has finished, `rows`, `changed` and
+  `examples` are absent. Once it has finished its counts are exact and are kept, and only what was not obtained (the examples)
+  is absent. A difference that is known outranks the time-out: a schema difference, or counts that show only-before,
+  only-after or changed rows, give **different** (exit 1) with `complete` false; with no difference known the outcome is
+  **incomplete** (exit 2). A run is cut off before its schema is known (the lock on a relation was not obtained in time) is
+  **incomplete** with no schema either.
+- A relation that changed under the run in a way the locks cannot prevent (section 7, `relation_changed`) is handled like a
+  time-out that discarded the counts: its reason is listed, nothing it read is reported, and a schema difference still counts.
 
 "Identical" and every difference are reported only for what was compared.
 
@@ -114,9 +121,40 @@ values of the first rows in key order, up to the cap (default 20; 0 gives none).
 declared, with text under `"C"` and NULLs last. Keys are rendered as PostgreSQL's text output under UTC, ISO dates,
 `extra_float_digits = 1` and hex `bytea` (R14). Values of non-key columns are given only when asked for.
 
-## 7. The snapshot (R4, R13)
+## 7. The snapshot, and every way a read can differ from what a relation holds (R4, R13)
 
 Both relations are read in one `REPEATABLE READ`, `READ ONLY` transaction (13.2.2, "Repeatable Read Isolation Level": every
 statement sees the snapshot of the first, so rows committed meanwhile are invisible), under settings the tool sets itself
-(UTC, ISO, `extra_float_digits = 1`, hex `bytea`), never the role's defaults. The deadline is for the whole run; each
-statement is given the time that remains.
+(UTC, ISO, `extra_float_digits = 1`, hex `bytea`, `row_security = off`, `search_path = pg_catalog, pg_temp`), never the role's
+defaults. The deadline is for the whole run; each statement is given the time that remains.
+
+A snapshot alone is not enough. The manual says so (13.6, "Caveats"): `TRUNCATE` and the table-rewriting forms of `ALTER TABLE`
+are **not MVCC-safe**, so a snapshot taken before such a command commits reads the new, empty or rewritten file as if it were
+the old state. The general point: *what `diff_reader` reads is not always what the relation holds, and the engine could not
+tell.* Everything below is a way that happens; each is **prevented**, **detected** (the result is incomplete, or the run is an
+error) or a **stated limit** (documented for the README, not checked). `complete` is true only when nothing was detected: the
+stated limits are what the tool does not claim.
+
+A **view** is compared as *what the view returns to `diff_reader`*: its definition, its owner's rights and any filtering in it
+are part of its meaning.
+
+| # | The read is narrowed or shifted by | Status | How, and the test |
+|---|---|---|---|
+| 1 | a concurrent `TRUNCATE`, rewriting `ALTER TABLE` or other DDL that is not MVCC-safe, committing after the snapshot | **prevented** | the engine takes `LOCK TABLE ... IN ACCESS SHARE MODE` on both relations, in the transaction, *before* the statement that takes the snapshot; such DDL waits for it or is waited for. `tests/test_consistency.py`: a holder session that truncates and reloads, committing while the engine waits; and one that rolls back |
+| 2 | a rename of a table or column committing between the catalog read and the data read | **prevented** | the catalog is read after the lock, in the snapshot: the rename waits. A column renamed while the engine waits is seen whole (test) |
+| 3 | a relation dropped and recreated under the same name during the run | **prevented** for tables, partitioned tables and views (`DROP` needs the lock the engine holds; a drop committed before it is simply the new relation, test); **detected** for materialized views (below) |
+| 4 | a lock that cannot be had in time | **detected**: `lock_timeout` is what remains of the run's deadline; the result is `incomplete`, `timed_out`, never an error and never identical (test) |
+| 5 | a **materialized view**, which cannot be locked (`LOCK` refuses it, SQLSTATE 42809), and a view over one (the lock on a view does not reach a materialized view) | **detected**: the in-snapshot `relfilenode` and existence of the materialized view, and of every materialized view a view depends on (found through `pg_depend` and the rewrite rules, recursively), is compared after the last data statement with the committed catalog (`pg_relation_filenode`); a refresh or a recreation gives `relation_changed`: incomplete, nothing reported (tests). A view or a materialized view shows the last stored state, not the tables it was built from: **stated limit** (a stale materialized view is compared as stored) |
+| 6 | **row-level security**: rows filtered by a policy, or all rows when it is enabled with no policy | **prevented**: `row_security = off` makes PostgreSQL raise 42501 instead of filtering, whenever a policy would apply to the role (a table, a forced table, a `security_invoker` view over one); the engine reports `row_security`. A partition's own policy is not applied when it is read through its parent (PostgreSQL applies the parent's), so nothing is filtered there (tests for each) |
+| 7 | **column privileges** | **detected**: a column the role may not select is an error, `permission_denied`, not an absent column (test) |
+| 8 | **security barrier and invoker views**, and views that filter | the view's meaning: **stated limit** (a view is compared as what it returns to `diff_reader`, row filters of its own included); a `security_invoker` view over a table with row-level security is refused (6) |
+| 9 | **inheritance**: rows of child tables in a parent's `SELECT` | **stated limit**: the relation is read as `SELECT` reads it, children included, `ONLY` is not used (test); a child added or removed during the run is covered by the lock only for children that exist when it is taken |
+| 10 | **partitions** | **prevented**: the lock on a partitioned table takes its partitions, so a concurrent `TRUNCATE` of one waits (test); a partition attached or detached during the run is not blocked by the lock and is **detected** only as far as it makes two statements disagree (the row partition identity then fails, an error); otherwise the state read is one that existed |
+| 11 | **foreign tables** | **refused**: a foreign table is not a relation kind the tool reads (`relation_not_found`); a view over a foreign table reads remote data outside the snapshot: **stated limit**, untested because no foreign data wrapper is installed |
+| 12 | **temporary tables and a shadowing `search_path`** | **prevented**: every relation is named schema-qualified from the catalog, never resolved through `pg_temp` or the path; the engine's own operators and functions resolve through `search_path = pg_catalog, pg_temp`, so an operator `=` placed in an earlier schema by the role's default cannot redefine equality (test). `diff_reader` has no `TEMPORARY` privilege at all |
+| 13 | **rules and `INSTEAD` rules** | a view is its `SELECT` rule: **stated limit** (8) |
+| 14 | functions, `now()` or randomness inside a view | the caller's concern: **stated limit** |
+| 15 | the run holding a lock that delays someone's DDL | **stated limit**: the shared lock lasts as long as the run, which the deadline bounds |
+
+The relations are locked one after the other, in the order given; a deadlock with a session that locks them in the opposite
+order is broken by PostgreSQL and is reported as a time-out (a lock that could not be had).
