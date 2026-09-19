@@ -30,9 +30,9 @@
    computes every count (the key problems per side, the withheld rows, the pairing and, per compared column, the changed
    count), and examples are separate capped queries. Each is preceded by `set_config('statement_timeout', ...)` with what remains
    of the run's deadline; a cancelled statement or a lock timeout is the deadline.
-8. **A run that times out** reports `timed_out`, `complete` false, `rows`, `changed` and `examples` as `null` (counts that did
-   not finish are not presented as final), and the outcome from what is known: a schema difference found before the data was
-   read is still `different` (exit 1), otherwise `incomplete` (exit 2).
+8. **A run that times out** reports `timed_out` and `complete` false. *Superseded by decision 0006 item 5 (product decision):*
+   counts whose statement had finished are kept, and a known difference outranks the time-out; only counts that were not
+   computed, and examples not obtained, are `null`. A schema difference found before the data was read is still `different`.
 9. **The engine owns its transaction**: the connection must be in autocommit mode (`connection.autocommit_required`), and the
    engine begins `REPEATABLE READ READ ONLY`, sets TimeZone, DateStyle, extra_float_digits, bytea_output, IntervalStyle and its
    own lock and idle timeouts with `set_config(..., true)`, and always rolls back. A test changes every one of the role's

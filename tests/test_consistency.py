@@ -59,7 +59,7 @@ class Engine(threading.Thread):
             self.error = error
 
     def waiting_for_a_lock(self):
-        with connect("fixture_loader") as watcher:
+        with connect("diff_reader") as watcher:          # a role sees the activity of its own role only
             row = watcher.execute("SELECT wait_event_type FROM pg_stat_activity WHERE application_name = %s",
                                   [self.name_in_activity]).fetchone()
         return row is not None and row[0] == "Lock"
@@ -67,6 +67,8 @@ class Engine(threading.Thread):
     def wait_until_blocked(self, seconds=20):
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
+            if not self.is_alive():
+                raise AssertionError(f"the engine ended without waiting: {self.error!r} {self.result!r}")
             if self.waiting_for_a_lock():
                 return
             time.sleep(0.05)
@@ -252,10 +254,11 @@ def rls_pair(loader, policy=None, force=False):
 
 
 def refused_by_row_security(before, after):
-    with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:
-        compare.compare(reader, before, after, ["id"])
+    with connect("diff_reader") as reader:
+        with pytest.raises(EngineError) as caught:
+            compare.compare(reader, before, after, ["id"])
+        assert reader.info.transaction_status.name == "IDLE"
     assert (caught.value.role, caught.value.code) == ("database", "row_security") and SCHEMA not in str(caught.value)
-    assert reader.info.transaction_status.name == "IDLE"
 
 
 def test_row_level_security_with_no_policy_is_refused_not_read_as_an_empty_table(loader):
@@ -309,21 +312,13 @@ def test_an_operator_in_the_roles_search_path_cannot_redefine_equality(loader):
     loader.execute("CREATE OPERATOR shadow.= (LEFTARG = text, RIGHTARG = text, FUNCTION = shadow.always)")
     loader.execute("CREATE OPERATOR shadow.= (LEFTARG = int4, RIGHTARG = int4, FUNCTION = shadow.always_int)")
     loader.execute("GRANT USAGE ON SCHEMA shadow TO diff_reader")
+    loader.execute("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA shadow TO diff_reader")
     try:
-        with connect("diff_reader") as reader:
-            reader.execute("BEGIN READ WRITE")
-            reader.execute("ALTER ROLE diff_reader SET search_path = shadow, pg_catalog")
-            reader.execute("COMMIT")
-        try:
-            with connect("diff_reader") as shadowed:
-                assert shadowed.execute("SELECT 'a'::text = 'b'::text").fetchone() == (True,)          # the trap is live
-                record = compare.compare(shadowed, before, after, ["id"])
-            assert record["changed"] == {"v": 1} and record["rows"]["paired"] == 2
-        finally:
-            with connect("diff_reader") as reader:
-                reader.execute("BEGIN READ WRITE")
-                reader.execute("ALTER ROLE diff_reader RESET search_path")
-                reader.execute("COMMIT")
+        with connect("diff_reader") as shadowed:
+            shadowed.execute("SET search_path = shadow, pg_catalog")
+            assert shadowed.execute("SELECT 'a'::text = 'b'::text").fetchone() == (True,)          # the trap is live
+            record = compare.compare(shadowed, before, after, ["id"])
+        assert record["changed"] == {"v": 1} and record["rows"]["paired"] == 2
     finally:
         loader.execute("DROP SCHEMA shadow CASCADE")
 

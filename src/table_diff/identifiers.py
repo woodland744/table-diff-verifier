@@ -9,6 +9,8 @@ import re
 LIMIT = 63                      # bytes; PostgreSQL would truncate a longer name silently, which would change what is meant
 UNQUOTED = re.compile(r"[A-Za-z_\u0080-\U0010ffff][A-Za-z0-9_$\u0080-\U0010ffff]*(?![\s\S])")
 
+SURROGATE = re.compile("[" + chr(0xD800) + "-" + chr(0xDFFF) + "]")   # argv bytes that are not UTF-8 arrive as these
+
 
 class IdentifierError(Exception):
     """A malformed name: a usage error, naming only the rule."""
@@ -66,6 +68,8 @@ def read_part(text, position, stops):
 def check_nul(text):
     if "\x00" in text:
         raise IdentifierError("nul_character")
+    if SURROGATE.search(text):
+        raise IdentifierError("bad_character")
 
 
 def parse_parts(text, stops="."):

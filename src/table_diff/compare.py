@@ -8,7 +8,11 @@ compared under the "C" collation, integer and numeric columns of different types
 process but counts and capped examples. Every statement is composed with psycopg's sql.Identifier and sql.Literal only.
 
 The result is the diff record of docs/comparison-rules.md. Every error is an EngineError that names a role and a code and
-never a value; a run that ends at its deadline reports `timed_out` and no counts."""
+never a value; a run that ends at its deadline reports `timed_out`, with the counts only when their statement had finished.
+
+Order matters (docs/comparison-rules.md section 7, decision 0006): the relations are locked in ACCESS SHARE mode before the
+statement that takes the snapshot, because TRUNCATE and rewriting ALTER TABLE are not MVCC-safe; row security is off, so a
+policy raises an error instead of filtering rows."""
 
 import time
 
@@ -20,12 +24,21 @@ from table_diff.errors import EngineError
 
 DEFAULT_TIMEOUT = 300.0
 DEFAULT_EXAMPLES = 20
-SETTINGS = {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres"}
+SETTINGS = {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
+            "row_security": "off", "search_path": "pg_catalog, pg_temp"}
 BEGIN = "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
 
 
 class Timeout(Exception):
     """The run's deadline passed or a statement was cancelled by it."""
+
+
+class Changed(Exception):
+    """A relation was replaced under the run in a way the locks do not cover."""
+
+
+def named(kind, side):
+    return "_".join((kind, side))
 
 
 def alias(prefix, index):
@@ -43,10 +56,11 @@ def join(parts, separator=", "):
 class Session:
     """The one transaction of a run, with its deadline."""
 
-    def __init__(self, connection, timeout):
+    def __init__(self, connection, timeout, hooks=None):
         self.connection = connection
         self.deadline = time.monotonic() + timeout
         self.timeout = timeout
+        self.hooks = hooks or {}
 
     def remaining_ms(self):
         left = self.deadline - time.monotonic()
@@ -54,17 +68,34 @@ class Session:
             raise Timeout()
         return max(1, int(left * 1000))
 
-    def start(self):
+    def lock(self, relations):
+        """Begin, and take ACCESS SHARE on every relation before anything takes the snapshot: the first query of a REPEATABLE
+        READ transaction does, and a TRUNCATE or table rewrite that commits after it would be read as an empty or new file.
+        `SET LOCAL` and `LOCK` take no snapshot. The wait is bounded by what remains of the run's deadline."""
         self.connection.execute(BEGIN)
+        if not relations:
+            return
+        try:
+            self.connection.execute(sql.SQL("SET LOCAL lock_timeout = {}").format(sql.Literal("".join((str(self.remaining_ms()), "ms")))))
+            self.connection.execute(sql.SQL("LOCK TABLE {} IN ACCESS SHARE MODE").format(join(relations)))
+        except (psycopg.errors.LockNotAvailable, psycopg.errors.QueryCanceled, psycopg.errors.DeadlockDetected):
+            raise Timeout() from None
+        except (psycopg.errors.UndefinedTable, psycopg.errors.WrongObjectType):
+            raise Changed() from None
+
+    def settings(self):
+        """The engine's own settings; this is the first query, so it takes the snapshot, after the locks."""
         settings = [sql.SQL("set_config({}, {}, true)").format(sql.Literal(name), sql.Literal(value)) for name, value in SETTINGS.items()]
         extra = [sql.SQL("set_config({}, {}, true)").format(sql.Literal("lock_timeout"), sql.Literal("".join((str(min(int(self.timeout) + 1, 10)), "s")))),
                  sql.SQL("set_config({}, {}, true)").format(sql.Literal("idle_in_transaction_session_timeout"),
                                                             sql.Literal("".join((str(int(self.timeout) + 60), "s"))))]
         self.connection.execute(sql.SQL("SELECT {}").format(join(settings + extra)))
 
-    def run(self, statement, params=None):
+    def run(self, statement, params=None, label=None):
         """Execute with the time that remains as this statement's limit; a cancellation is the deadline."""
         milliseconds = self.remaining_ms()
+        if self.hooks.get("statement"):
+            self.hooks["statement"](label)
         try:
             self.connection.execute("SELECT set_config('statement_timeout', %s, true)", [str(milliseconds)])
             return self.connection.execute(statement, params).fetchall()
@@ -173,22 +204,43 @@ class Plan:
     def order(self, prefix, count):
         return join([ident(prefix, i) for i in range(count)])
 
-    def example_query(self, where, prefix, extra=sql.SQL("")):
-        n = len(self.key)
-        return sql.SQL("{with_clause} SELECT {texts}{extra} FROM joined WHERE {where} ORDER BY {order} LIMIT %s").format(
-            with_clause=self.with_clause(), texts=self.texts(prefix, n), extra=extra, where=where, order=self.order(prefix, n))
+    def section(self, seq, kind, column, source, order, texts, values=None):
+        """One kind of example as a numbered, capped branch of the single examples statement."""
+        before_value, after_value = values or (sql.SQL("NULL::text"), sql.SQL("NULL::text"))
+        return sql.SQL("(SELECT * FROM (SELECT {seq}::int AS s, {kind}::text AS kind, {column}::text AS col, {texts}, "
+                       "{vb} AS vb, {va} AS va, row_number() OVER (ORDER BY {order}) AS r FROM {source}) q WHERE r <= %s)").format(
+            seq=sql.Literal(seq), kind=sql.Literal(kind), column=sql.Literal(column) if column is not None else sql.SQL("NULL"),
+            texts=texts, vb=before_value, va=after_value, order=order, source=source)
 
-    def duplicate_query(self, side):
+    def example_statement(self, counts, changed, show_values):
+        """Every kind of example that has rows, from one WITH clause and one pass: [(statement, branch count)] or None."""
         n = len(self.key)
-        return sql.SQL("{with_clause} SELECT {texts} FROM {side} ORDER BY {order} LIMIT %s").format(
-            with_clause=self.with_clause(), texts=self.texts("k", n), side=sql.Identifier(side), order=self.order("k", n))
+        sections = []
 
-    def null_query(self, relation):
-        n = len(self.key)
-        selects = join([sql.SQL("{} AS {}").format(self.key_expr(i), ident("s", i)) for i in range(n)])
-        order = join([sql.SQL("{} NULLS LAST").format(ident("s", i)) for i in range(n)])
-        return sql.SQL("SELECT {texts} FROM (SELECT DISTINCT {selects} FROM {relation} WHERE {nulls}) d ORDER BY {order} LIMIT %s").format(
-            texts=self.texts("s", n), selects=selects, relation=relation, nulls=self.any_null(), order=order)
+        def add(kind, column, source, order, texts, values=None):
+            sections.append(self.section(len(sections), kind, column, source, order, texts, values))
+
+        for side, other, prefix in (("before", "ak", "bk"), ("after", "bk", "ak")):
+            if counts[named("only", side)]:
+                add(named("only", side), None, sql.SQL("joined WHERE {} IS NULL").format(ident(other, 0)), self.order(prefix, n), self.texts(prefix, n))
+        for side, dup in (("before", "dup_b"), ("after", "dup_a")):
+            if counts["duplicate_keys"][side]:
+                add(named("duplicate", side), None, sql.Identifier(dup), self.order("k", n), self.texts("k", n))
+        for side, relation in (("before", self.before), ("after", self.after)):
+            if counts["null_key_rows"][side]:
+                selects = join([sql.SQL("{} AS {}").format(self.key_expr(i), ident("s", i)) for i in range(n)])
+                source = sql.SQL("(SELECT DISTINCT {selects} FROM {relation} WHERE {nulls}) d").format(selects=selects, relation=relation, nulls=self.any_null())
+                order = join([sql.SQL("{} NULLS LAST").format(ident("s", i)) for i in range(n)])
+                add(named("null_key", side), None, source, order, self.texts("s", n))
+        for i, (name, _) in enumerate(self.compared):
+            if changed[name]:
+                source = sql.SQL("joined WHERE {both} AND {d}").format(both=self.both(), d=self.differs(i))
+                values = (sql.SQL("{}::text").format(ident("bc", i)), sql.SQL("{}::text").format(ident("ac", i))) if show_values else None
+                add("changed", name, source, self.order("bk", n), self.texts("bk", n), values)
+        if not sections:
+            return None
+        statement = sql.SQL("{with_clause} {branches} ORDER BY s, r").format(with_clause=self.with_clause(), branches=join(sections, " UNION ALL "))
+        return statement, len(sections)
 
 
 def not_compared_items(classes, counts):
@@ -198,7 +250,11 @@ def not_compared_items(classes, counts):
             items.append({"code": "null_key", "side": side})
         if counts["duplicate_keys"][side]:
             items.append({"code": "duplicate_key", "side": side})
-    return sorted(items, key=lambda item: (item["code"], item.get("column") or item["side"]))
+    return sort_items(items)
+
+
+def sort_items(items):
+    return sorted(items, key=lambda item: (item["code"], item.get("column") or item.get("side") or ""))
 
 
 def outcome_of(different, items):
@@ -212,18 +268,33 @@ def record_shell(classes, timed_out):
                         "one_side": classes.one_side, "not_compared": [n for n, _ in classes.not_compared]}}
 
 
-def timed_out_record(classes):
-    items = [{"code": "timed_out"}] + [{"code": code, "column": name} for name, code in classes.not_compared]
-    items.sort(key=lambda item: (item["code"], item.get("column") or ""))
+def unfinished_record(classes, codes, timed_out):
+    """A run whose counts cannot be given: the reasons, what the schema showed if it was read, and nothing the data would say."""
+    items = [{"code": code} for code in codes]
+    if classes is None:
+        shell = {"timed_out": timed_out, "key": None, "excluded": None, "schema": None, "columns": None}
+        return {"outcome": "incomplete", "exit": 2, "complete": False, **shell, "rows": None, "changed": None,
+                "not_compared": sort_items(items), "examples": None}
+    items += [{"code": code, "column": name} for name, code in classes.not_compared]
     different = bool(classes.added or classes.removed or classes.retyped)
     outcome, code = outcome_of(different, items)
-    return {"outcome": outcome, "exit": code, "complete": False, **record_shell(classes, True), "rows": None, "changed": None,
-            "not_compared": items, "examples": None}
+    return {"outcome": outcome, "exit": code, "complete": False, **record_shell(classes, timed_out), "rows": None, "changed": None,
+            "not_compared": sort_items(items), "examples": None}
 
 
-def read_counts(session, plan, totals_before, totals_after, cap, show_values):
-    key_count = len(plan.key)
-    row = session.run(plan.counts())[0]
+def final_record(classes, counts, changed, examples, timed_out):
+    """The counts are exact; `examples` is None when the deadline ended the run before they were read (docs section 4)."""
+    items = not_compared_items(classes, counts)
+    if timed_out:
+        items = sort_items(items + [{"code": "timed_out"}])
+    different = bool(classes.added or classes.removed or classes.retyped or counts["only_before"] or counts["only_after"] or any(changed.values()))
+    outcome, code = outcome_of(different, items)
+    return {"outcome": outcome, "exit": code, "complete": not items, **record_shell(classes, timed_out), "rows": counts,
+            "changed": changed, "not_compared": items, "examples": examples}
+
+
+def read_counts(session, plan, totals_before, totals_after):
+    row = session.run(plan.counts(), label="counts")[0]
     dup_keys_b, dup_keys_a, dup_rows_b, dup_rows_a, held_b, held_a, paired, only_b, only_a, changed_rows, *per_column = row
     counts = {
         "before": totals_before[0], "after": totals_after[0], "paired": paired, "only_before": only_b, "only_after": only_a,
@@ -236,30 +307,62 @@ def read_counts(session, plan, totals_before, totals_after, cap, show_values):
                    + counts["null_key_rows"][side])
         if classes != counts[side]:
             raise EngineError("engine", "partition_mismatch")
-    changed = {name: per_column[i] for i, (name, _) in enumerate(plan.compared)}
+    return counts, {name: per_column[i] for i, (name, _) in enumerate(plan.compared)}
+
+
+def read_examples(session, plan, counts, changed, cap, show_values):
     examples = {"only_before": [], "only_after": [], "duplicate_before": [], "duplicate_after": [], "null_key_before": [],
                 "null_key_after": [], "changed": {name: [] for name in changed}}
     values = {}
-    if cap > 0:
-        listing = lambda query: [list(r) for r in session.run(query, [cap])]  # noqa: E731
-        examples["only_before"] = listing(plan.example_query(sql.SQL("{} IS NULL").format(ident("ak", 0)), "bk"))
-        examples["only_after"] = listing(plan.example_query(sql.SQL("{} IS NULL").format(ident("bk", 0)), "ak"))
-        examples["duplicate_before"] = listing(plan.duplicate_query("dup_b"))
-        examples["duplicate_after"] = listing(plan.duplicate_query("dup_a"))
-        examples["null_key_before"] = listing(plan.null_query(plan.before)) if totals_before[1] else []
-        examples["null_key_after"] = listing(plan.null_query(plan.after)) if totals_after[1] else []
-        for i, (name, _) in enumerate(plan.compared):
-            if not changed[name]:
-                continue
-            where = sql.SQL("{both} AND {d}").format(both=plan.both(), d=plan.differs(i))
-            extra = sql.SQL(", {}::text, {}::text").format(ident("bc", i), ident("ac", i)) if show_values else sql.SQL("")
-            rows = session.run(plan.example_query(where, "bk", extra), [cap])
-            examples["changed"][name] = [list(r[:key_count]) for r in rows]
-            if show_values:
-                values[name] = [{"key": list(r[:key_count]), "before": r[key_count], "after": r[key_count + 1]} for r in rows]
+    built = plan.example_statement(counts, changed, show_values) if cap > 0 else None
+    if built:
+        statement, branches = built
+        key_count = len(plan.key)
+        for row in session.run(statement, [cap] * branches, label="examples"):
+            kind, column, key = row[1], row[2], list(row[3:3 + key_count])
+            if kind == "changed":
+                examples["changed"][column].append(key)
+                if show_values:
+                    values.setdefault(column, []).append({"key": key, "before": row[3 + key_count], "after": row[4 + key_count]})
+            else:
+                examples[kind].append(key)
     if show_values:
         examples["changed_values"] = values
-    return counts, changed, examples
+    return examples
+
+
+def execute(session, connection, before, after, key, exclude, cap, show_values, hooks):
+    """The transaction: (record, watched materialized views). Raises Timeout/Changed only before the schema is known."""
+    classes = counts = None
+    watched = []
+    try:
+        probed = []
+        for role, name in (("before", before), ("after", after)):
+            found = catalog.probe(connection, name[0], name[1])
+            if found is None:
+                raise EngineError(role, "relation_not_found")
+            probed.append(found)
+        session.lock([sql.Identifier(*name) for name, (_, kind) in zip((before, after), probed) if kind != "m"])
+        session.settings()
+        relation_before = catalog.read_relation(connection, before[0], before[1], role="before")
+        relation_after = catalog.read_relation(connection, after[0], after[1], role="after")
+        watched = sorted(set(catalog.matviews_under(connection, relation_before.oid) + catalog.matviews_under(connection, relation_after.oid)))
+        classes = rules.classify(relation_before, relation_after, list(key), list(exclude))
+        if hooks.get("after_catalog"):
+            hooks["after_catalog"]()
+        plan = Plan(before, after, classes)
+        totals_before = session.run(plan.totals(plan.before), label="totals")[0]
+        totals_after = session.run(plan.totals(plan.after), label="totals")[0]
+        counts, changed = read_counts(session, plan, totals_before, totals_after)
+        try:
+            examples = read_examples(session, plan, counts, changed, cap, show_values)
+        except Timeout:
+            return final_record(classes, counts, changed, None, True), classes, watched
+        return final_record(classes, counts, changed, examples, False), classes, watched
+    except Timeout:
+        return unfinished_record(classes, ["timed_out"], True), classes, watched
+    except Changed:
+        return unfinished_record(classes, ["relation_changed"], False), classes, watched
 
 
 def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXAMPLES, timeout=DEFAULT_TIMEOUT, show_values=False,
@@ -272,34 +375,18 @@ def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXA
     if not connection.autocommit:
         raise EngineError("connection", "autocommit_required")
     hooks = _hooks or {}
-    session = Session(connection, timeout)
-    classes = None
+    session = Session(connection, timeout, hooks)
     try:
-        session.start()
-        relation_before = catalog.read_relation(connection, before[0], before[1], role="before")
-        relation_after = catalog.read_relation(connection, after[0], after[1], role="after")
-        classes = rules.classify(relation_before, relation_after, list(key), list(exclude))
-        if hooks.get("after_catalog"):
-            hooks["after_catalog"]()
-        plan = Plan(before, after, classes)
-        totals_before = session.run(plan.totals(plan.before))[0]
-        totals_after = session.run(plan.totals(plan.after))[0]
-        counts, changed, examples = read_counts(session, plan, totals_before, totals_after, max_examples, show_values)
-        items = not_compared_items(classes, counts)
-        different = bool(classes.added or classes.removed or classes.retyped or counts["only_before"] or counts["only_after"]
-                         or any(changed.values()))
-        outcome, code = outcome_of(different, items)
-        return {"outcome": outcome, "exit": code, "complete": not items, **record_shell(classes, False), "rows": counts,
-                "changed": changed, "not_compared": items, "examples": examples}
-    except Timeout:
-        if classes is None:
-            raise EngineError("engine", "timed_out_before_the_schema_was_read") from None
+        record, classes, watched = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
         session.finish()
-        return timed_out_record(classes)
+        if record["rows"] is not None and catalog.matviews_changed(connection, watched):
+            record = unfinished_record(classes, ["relation_changed"] + (["timed_out"] if record["timed_out"] else []), record["timed_out"])
+        return record
     except EngineError:
         raise
-    except psycopg.errors.InsufficientPrivilege:
-        raise EngineError("database", "permission_denied") from None
+    except psycopg.errors.InsufficientPrivilege as error:
+        # PostgreSQL gives row-level security and a missing privilege the same SQLSTATE; only the message tells them apart
+        raise EngineError("database", "row_security" if "row-level security" in (error.diag.message_primary or "") else "permission_denied") from None
     except psycopg.Error:
         raise EngineError("database", "database_error") from None
     finally:
