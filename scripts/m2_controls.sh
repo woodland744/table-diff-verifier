@@ -119,8 +119,8 @@ db_control key-order-matters src/table_diff/rules.py \
   "tests/test_cases_engine.py::test_the_order_the_key_is_declared_in_does_not_change_the_result[hand-composite-key]" \
   'assert compare.compare(reader, before, after, case["key"], case.get("exclude") or ()) == base'
 
-db_control examples-ordered-by-the-output-name src/table_diff/compare.py \
-  '        return join([sql.SQL("{}::text AS {}").format(ident(prefix, i), ident("t", i)) for i in range(count)])' \
+db_control examples-ordered-by-text-not-by-key src/table_diff/compare.py \
+  '        return join([ident(prefix, i) for i in range(count)])' \
   '        return join([sql.SQL("{}::text").format(ident(prefix, i)) for i in range(count)])' \
   tests/test_compare.py::test_twenty_thousand_rows_with_a_known_set_of_differences_are_counted_exactly \
   'assert record["examples"]["only_before"] == [["19991"], ["19992"]] and record["examples"]["changed"]["v"] == [["1000"], ["2000"]]'
@@ -148,10 +148,11 @@ db_control a-key-can-be-excluded src/table_diff/rules.py \
 # Review round 2 (decision 0006): what diff_reader reads is not always what the relation holds
 SNAP='assert (record["outcome"], record["complete"], record["rows"]["before"]'
 db_control snapshot-taken-before-the-locks src/table_diff/compare.py \
-  '        session.lock([sql.Identifier(*name) for name, (_, kind) in zip((before, after), probed) if kind != "m"])
-        session.settings()' \
-  '        session.settings()
-        session.lock([sql.Identifier(*name) for name, (_, kind) in zip((before, after), probed) if kind != "m"])' \
+  '        self.connection.execute(BEGIN)
+        if not relations:' \
+  '        self.connection.execute(BEGIN)
+        self.connection.execute("SELECT 1")
+        if not relations:' \
   tests/test_consistency.py::test_a_truncate_and_reload_that_commits_while_the_engine_waits_is_seen_as_the_state_it_made \
   "$SNAP"
 
