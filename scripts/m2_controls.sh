@@ -56,8 +56,10 @@ db_control unchanged-miscounted src/table_diff/compare.py \
   'assert rows["paired"] == rows["unchanged"] + rows["changed"]'
 
 db_control duplicate-key-not-reported src/table_diff/compare.py \
-  '        if counts["duplicate_keys"][side]:' \
-  '        if False:' \
+  '        if counts["duplicate_keys"][side]:
+            items.append({"code": "duplicate_key", "side": side})' \
+  '        if False:
+            items.append({"code": "duplicate_key", "side": side})' \
   "$CE::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before]" \
   "$TSVLINE"
 
