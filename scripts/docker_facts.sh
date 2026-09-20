@@ -78,6 +78,15 @@ fi
 # shellcheck disable=SC2086
 docker inspect $ids > "$out/containers.json"
 
+# Field 22 of /proc/<pid>/stat (after the parenthesised name): when the process started; empty when it is gone.
+start_time() {
+  local stat rest
+  stat=$(cat "/proc/$1/stat" 2>/dev/null) || return 0
+  rest=${stat##*) }
+  set -- $rest
+  echo "${20:-}"
+}
+
 # Every process in each container's cgroup, read from the host /proc: the uid the kernel
 # reports and its resident memory, plus the kernel-enforced limits and memory.events
 # (max = the limit was hit, oom/oom_kill = the OOM killer ran). A pid that is gone by the time
@@ -93,7 +102,15 @@ for id in $ids; do
     uid=$(printf '%s\n' "$status" | awk '/^Uid:/ {print $2}')
     rss=$(printf '%s\n' "$status" | awk '/^VmRSS:/ {print $2}')
     [ -n "$uid" ] || continue
-    procs+="${procs:+, }{\"pid\": $pid, \"name\": $(json_str "$name"), \"uid\": $uid, \"rss_kb\": ${rss:-0}}"
+    # The exec bootstrap lasts milliseconds: the same process (same start time) 200 ms later is a container process that
+    # named itself, not the bootstrap, and `persisted` says so. Every other process is read once.
+    persisted=false
+    if [ "$name" = "runc:[2:INIT]" ]; then
+      first=$(start_time "$pid")
+      sleep 0.2
+      [ -n "$first" ] && [ "$(start_time "$pid")" = "$first" ] && persisted=true
+    fi
+    procs+="${procs:+, }{\"pid\": $pid, \"name\": $(json_str "$name"), \"uid\": $uid, \"rss_kb\": ${rss:-0}, \"persisted\": $persisted}"
   done < "$cg/cgroup.procs"
   events=$(awk '$1 == "max" || $1 == "oom" || $1 == "oom_kill" {printf "%s\"%s\": %s", (n++ ? ", " : ""), $1, $2}' "$cg/memory.events")
   memory_max=$(cat "$cg/memory.max")

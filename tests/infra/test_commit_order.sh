@@ -4,7 +4,9 @@
 # ancestor of (and different from) the commit that first adds any engine file under src/table_diff/, and the
 # expectations commit touches no src/ file. Controls, in synthetic repositories: the right order passes; an engine
 # file committed first fails; an expectations commit that also adds engine code fails; a repository whose
-# expectations were never committed fails (an empty answer must not pass). Pure bash and git, on the host.
+# expectations were never committed fails (an empty answer must not pass). Every later edit of those files (from the first
+# engine commit on) must be named in tests/infra/commit_order_allowlist.txt with a reason, one `<sha> <reason>` line each; an
+# unlisted edit, an entry that names no such edit, and an entry without a reason fail. Pure bash and git, on the host.
 set -euo pipefail
 shopt -s inherit_errexit
 
@@ -53,6 +55,38 @@ order_problems() {  # order_problems REPO: one line per problem, nothing when th
   done <<< "$cases"
 }
 
+edit_paths=("${EXPECTATIONS[@]}" 'tests/expected/*' ':(glob)fixtures/cases/*/expected.json')
+
+later_edits() {  # later_edits REPO ALLOWLIST: problems with edits of the expectations from the first engine commit on
+  local dir=$1 allow=$2 first="" eng path commit short listed sha reason edited=""
+  for path in "${ENGINE[@]}"; do
+    eng=$(first_commit "$dir" "$path")
+    [ -n "$eng" ] || continue
+    if [ -z "$first" ] || git -C "$dir" merge-base --is-ancestor "$eng" "$first"; then first=$eng; fi
+  done
+  [ -n "$first" ] || return 0
+  while read -r commit; do
+    [ -n "$commit" ] || continue
+    git -C "$dir" merge-base --is-ancestor "$first" "$commit" || continue
+    short=${commit:0:9}
+    edited+="$commit "
+    listed=no
+    if [ -f "$allow" ]; then
+      while read -r sha reason; do
+        [ -n "$sha" ] && [ "${#sha}" -ge 7 ] && [ "${commit#"$sha"}" != "$commit" ] && listed=yes
+      done < "$allow"
+    fi
+    [ "$listed" = yes ] || echo "commit $short edits $(git -C "$dir" diff-tree --no-commit-id --name-only -r "$commit" -- "${edit_paths[@]}" | tr '\n' ' ')after the engine and is not in the allowlist"
+  done < <(git -C "$dir" log --format=%H -- "${edit_paths[@]}")
+  if [ -f "$allow" ]; then
+    while read -r sha reason; do
+      [ -n "$sha" ] || continue
+      [ -n "$reason" ] || echo "allowlist entry $sha has no reason"
+      case " $edited" in *" $sha"*) ;; *) echo "allowlist entry $sha names no edit of the expectations after the engine" ;; esac
+    done < "$allow"
+  fi
+}
+
 mkrepo() {  # mkrepo NAME: an empty repository with a committer
   local dir="$work/$1"
   git init -q "$dir"
@@ -74,6 +108,10 @@ put() {  # put DIR MESSAGE PATH...: commit these files
 problems=$(order_problems "$repo")
 if [ -z "$problems" ]; then pass "the repository's own history has the expectations before any engine file"
 else fail "the repository's order: $problems"; fi
+
+problems=$(later_edits "$repo" "$repo/tests/infra/commit_order_allowlist.txt")
+if [ -z "$problems" ]; then pass "every edit of the expectations after the engine is in the allowlist, with a reason"
+else fail "later edits: $problems"; fi
 
 good=$(mkrepo good)
 put "$good" expectations docs/comparison-rules.md tests/expected/matrix.tsv fixtures/cases/a/expected.json
@@ -101,6 +139,27 @@ put "$none" unrelated README.md
 problems=$(order_problems "$none")
 case "$problems" in *"was never committed"*) pass "control: expectations that were never committed fail" ;;
   *) fail "control: missing expectations were not found: $problems" ;; esac
+
+# later edits, in synthetic repositories
+echo "later edit" >> "$good/tests/expected/matrix.tsv"
+git -C "$good" commit -q -am "edit after the engine"
+edit=$(git -C "$good" rev-parse HEAD)
+printf '%s\n' "${edit:0:12} a reason" > "$work/allow-good"
+: > "$work/allow-none"
+problems=$(later_edits "$good" "$work/allow-good")
+[ -z "$problems" ] && pass "control: an edit named in the allowlist passes" || fail "control: a listed edit failed: $problems"
+problems=$(later_edits "$good" "$work/allow-none")
+case "$problems" in *"edits tests/expected/matrix.tsv after the engine and is not in the allowlist"*) pass "control: an unlisted edit of matrix.tsv after the engine is found" ;;
+  *) fail "control: an unlisted edit was not found: $problems" ;; esac
+printf '%s\n' "${edit:0:12}" > "$work/allow-bare"
+problems=$(later_edits "$good" "$work/allow-bare")
+case "$problems" in *"has no reason"*) pass "control: an entry without a reason is found" ;; *) fail "control: a bare entry was not found: $problems" ;; esac
+printf '%s\n' "${edit:0:12} a reason" "0123456789ab a reason for nothing" > "$work/allow-stale"
+problems=$(later_edits "$good" "$work/allow-stale")
+case "$problems" in *"names no edit of the expectations after the engine"*) pass "control: an entry that names no edit is found" ;; *) fail "control: a stale entry was not found: $problems" ;; esac
+printf '%s\n' "${edit:0:6} too short a prefix" > "$work/allow-short"
+problems=$(later_edits "$good" "$work/allow-short")
+case "$problems" in *"is not in the allowlist"*) pass "control: a prefix shorter than seven characters names nothing" ;; *) fail "control: a short prefix was accepted: $problems" ;; esac
 
 [ "$failures" -eq 0 ] || { echo "test_commit_order: $failures failure(s)" >&2; exit 1; }
 echo "test_commit_order: passed"

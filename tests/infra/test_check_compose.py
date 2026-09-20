@@ -695,18 +695,44 @@ def test_process_running_as_another_uid_fails(tmp_path):
     assert f"FAIL container_user_mismatch: {LIVE}-oracle-1 pid 10 (main) runs as uid 0" in result.stdout
 
 
+def bootstrap(**changes):
+    return {"pid": 11, "name": "runc:[2:INIT]", "uid": 0, "rss_kb": 1, "persisted": False, **changes}
+
+
+def verdict(tmp_path, label, procs):
+    directory = tmp_path / label
+    directory.mkdir()
+    containers, _ = running(SERVICES)
+    return run(write_facts(directory, VALID, containers, procs))
+
+
 def test_the_root_bootstrap_process_of_a_docker_exec_is_not_a_container_process_running_as_root(tmp_path):
     """The postgres healthcheck execs every few seconds; for an instant `runc:[2:INIT]` is root in the cgroup."""
     containers, procs = running(SERVICES)
-    procs[2]["procs"].append({"pid": 11, "name": "runc:[2:INIT]", "uid": 0, "rss_kb": 1})
+    procs[2]["procs"].append(bootstrap())
     assert run(write_facts(tmp_path, VALID, containers, procs)).returncode == 0
-    procs[2]["procs"][-1]["name"] = "runc"
-    (tmp_path / "again").mkdir()
-    result = run(write_facts(tmp_path / "again", VALID, containers, procs))
-    assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (runc) runs as uid 0" in result.stdout
-    procs[2]["procs"][-1]["name"] = "runc:[2:INIT]x"
-    (tmp_path / "third").mkdir()
-    assert run(write_facts(tmp_path / "third", VALID, containers, procs)).returncode == 1
+
+
+def test_a_process_that_only_carries_the_bootstrap_name_is_a_root_process(tmp_path):
+    """A container process can rename itself; only the exact name that is gone 200 ms later is the bootstrap."""
+    containers, procs = running(SERVICES)
+    for label, changes in (("other-name", {"name": "runc"}), ("suffix", {"name": "runc:[2:INIT]x"}), ("prefix", {"name": "xrunc:[2:INIT]"}),
+                           ("other-number", {"name": "runc:[3:INIT]"}), ("still-there", {"persisted": True}), ("never-reread", {"persisted": None})):
+        procs[2]["procs"].append(bootstrap(**changes))
+        result = verdict(tmp_path, label, procs)
+        assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (" in result.stdout, (label, result.stdout)
+        procs[2]["procs"].pop()
+    procs[2]["procs"].append({key: value for key, value in bootstrap().items() if key != "persisted"})
+    result = verdict(tmp_path, "no-key", procs)
+    assert result.returncode == 1 and "pid 11 (runc:[2:INIT]) runs as uid 0" in result.stdout
+
+
+def test_a_container_whose_every_process_is_set_aside_has_nothing_checked_and_fails(tmp_path):
+    containers, procs = running(SERVICES)
+    procs[1]["procs"] = [bootstrap()]
+    result = run(write_facts(tmp_path, VALID, containers, procs))
+    assert result.returncode == 1
+    assert f"FAIL container_user_mismatch: {LIVE}-oracle-1 has no process left to check once the exec bootstrap is set aside" in result.stdout
 
 
 def test_container_without_process_facts_fails(tmp_path):

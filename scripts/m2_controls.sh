@@ -100,7 +100,7 @@ db_control snapshot-not-repeatable-read src/table_diff/compare.py \
   'assert record["rows"]["after"] == 2 and record["rows"]["only_after"] == 0 and record["outcome"] == "identical"'
 
 db_control timeout-treated-as-identical src/table_diff/compare.py \
-  '    items = [{"code": "timed_out"}] + [{"code": code, "column": name} for name, code in classes.not_compared]' \
+  '    items = [{"code": code} for code in codes]' \
   '    items = []' \
   tests/test_compare.py::test_ae6_a_comparison_over_its_time_limit_is_incomplete_with_the_time_out_reason_and_no_final_counts \
   'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, True)'
@@ -142,6 +142,82 @@ db_control a-key-can-be-excluded src/table_diff/rules.py \
             raise EngineError("exclude", "key_column")' \
   "tests/test_compare.py::test_bad_inputs_are_errors_naming_the_role_and_the_rule[key5-exclude5-exclude-key_column]" \
   'with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:'
+
+# Review round 2 (decision 0006): what diff_reader reads is not always what the relation holds
+SNAP='assert (record["outcome"], record["complete"], record["rows"]["before"]'
+db_control snapshot-taken-before-the-locks src/table_diff/compare.py \
+  '        session.lock([sql.Identifier(*name) for name, (_, kind) in zip((before, after), probed) if kind != "m"])
+        session.settings()' \
+  '        session.settings()
+        session.lock([sql.Identifier(*name) for name, (_, kind) in zip((before, after), probed) if kind != "m"])' \
+  tests/test_consistency.py::test_a_truncate_and_reload_that_commits_while_the_engine_waits_is_seen_as_the_state_it_made \
+  "$SNAP"
+
+db_control lock-wait-not-bounded-by-the-deadline src/table_diff/compare.py \
+  '"".join((str(self.remaining_ms()), "ms"))' \
+  '"600000ms"' \
+  tests/test_consistency.py::test_a_lock_that_is_not_released_before_the_deadline_is_a_time_out_not_an_error_and_never_identical \
+  'assert not self.is_alive()'
+
+db_control materialized-view-not-watched src/table_diff/compare.py \
+  '        if record["rows"] is not None and catalog.matviews_changed(connection, watched):' \
+  '        if False:' \
+  "tests/test_consistency.py::test_a_materialized_view_refreshed_during_the_run_is_detected_and_nothing_is_reported_as_final[vm]" \
+  'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, False)'
+
+db_control row-security-left-on src/table_diff/compare.py \
+  '"row_security": "off",' \
+  '"row_security": "on",' \
+  tests/test_consistency.py::test_a_select_policy_that_hides_rows_is_refused_not_read_as_a_smaller_table \
+  'with pytest.raises(EngineError) as caught:'
+
+db_control row-security-error-reported-as-a-privilege src/table_diff/compare.py \
+  '"row-level security" in (error.diag.message_primary or "")' \
+  '"nothing like it" in (error.diag.message_primary or "")' \
+  tests/test_consistency.py::test_forced_row_level_security_is_refused_too \
+  'assert (caught.value.role, caught.value.code) == ("database", "row_security")'
+
+db_control search-path-left-to-the-role src/table_diff/compare.py \
+  '"search_path": "pg_catalog, pg_temp"}' \
+  '"application_name": "tdv"}' \
+  tests/test_consistency.py::test_an_operator_in_the_roles_search_path_cannot_redefine_equality \
+  'record = compare.compare(shadowed, before, after, ["id"])'
+
+db_control counts-dropped-when-the-examples-time-out src/table_diff/compare.py \
+  '            return final_record(classes, counts, changed, None, True), classes, watched' \
+  '            return unfinished_record(classes, ["timed_out"], True), classes, watched' \
+  tests/test_consistency.py::test_counts_that_already_prove_a_difference_survive_a_time_out_in_the_examples \
+  'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)'
+
+db_control examples-read-by-more-than-one-statement src/table_diff/compare.py \
+  '        for row in session.run(statement, [cap] * branches, label="examples"):' \
+  '        for row in session.run(statement, [cap] * branches, label="examples") + session.run(statement, [cap] * branches, label="examples"):' \
+  tests/test_consistency.py::test_the_examples_of_every_kind_come_from_one_statement_and_nothing_is_run_for_a_kind_with_no_rows \
+  'assert labels == ["totals", "totals", "counts", "examples"]'
+
+db_control surrogate-reaches-the-parser src/table_diff/identifiers.py \
+  '    if SURROGATE.search(text):' \
+  '    if False:' \
+  "tests/test_identifiers.py::test_a_lone_surrogate_is_a_bad_character_not_an_encoding_error[56575-parse_column]" \
+  'reader(text)'
+
+control bootstrap-name-alone-is-trusted scripts/check_compose.py \
+  '    return proc["name"] == "runc:[2:INIT]" and proc.get("persisted") is False' \
+  '    return proc["name"] == "runc:[2:INIT]"' \
+  tests/infra/test_check_compose.py::test_a_process_that_only_carries_the_bootstrap_name_is_a_root_process \
+  'assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (" in result.stdout' "${compose_env[@]}"
+
+control nothing-checked-when-every-process-is-set-aside scripts/check_compose.py \
+  '        if not checked:' \
+  '        if False:' \
+  tests/infra/test_check_compose.py::test_a_container_whose_every_process_is_set_aside_has_nothing_checked_and_fails \
+  'assert result.returncode == 1' "${compose_env[@]}"
+
+clone_control later-edit-not-checked tests/infra/test_commit_order.sh \
+  '    [ "$listed" = yes ] || echo "commit $short edits' \
+  '    [ "$listed" = yes ] || true "commit $short edits' \
+  'FAIL: control: an unlisted edit was not found' \
+  bash tests/infra/test_commit_order.sh
 
 # The replay: each planted rule error must make it disagree with a hand-written expectation
 control replay-ignores-char-padding oracle/replay.py \

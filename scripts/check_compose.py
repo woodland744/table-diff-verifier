@@ -295,8 +295,10 @@ def volume_key(mount, container_name):
 
 def is_exec_bootstrap(proc):
     """The root `runc:[2:INIT]` process that docker starts for the instant of every `docker exec` (the postgres healthcheck runs
-    one every few seconds): it sits in the container's cgroup before it drops to the exec user. Only that name is skipped."""
-    return proc["name"].startswith("runc:[") and proc["name"].endswith("INIT]")
+    one every few seconds). A process names itself (`/proc/self/comm`), so the name alone proves nothing: it is the bootstrap
+    only when the facts re-read the same process 200 ms later and found it gone (`persisted` false). A missing or true
+    `persisted` is not the bootstrap."""
+    return proc["name"] == "runc:[2:INIT]" and proc.get("persisted") is False
 
 
 def read_baseline(facts):
@@ -392,12 +394,16 @@ def check_containers(config, host, containers, processes, images=None, baseline=
             fail("container_user_mismatch", f"{name} has no process facts")
             continue
         expected_uid = POSTGRES_UID if service == "postgres" else host["uid"]
+        checked = 0
         for proc in entry["procs"]:
             if is_exec_bootstrap(proc):
                 continue
+            checked += 1
             if proc["uid"] != expected_uid:
                 fail("container_user_mismatch",
                      f"{name} pid {proc['pid']} ({proc['name']}) runs as uid {proc['uid']}, expected {expected_uid}")
+        if not checked:
+            fail("container_user_mismatch", f"{name} has no process left to check once the exec bootstrap is set aside")
         events = entry.get("memory_events")
         if not events:
             fail("memory_limit_hit", f"{name} has no memory.events")
