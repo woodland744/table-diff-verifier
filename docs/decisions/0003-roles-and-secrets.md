@@ -23,7 +23,9 @@ Decisions taken in M1 where the plan left room, or where this implementation dif
    RLS bypass. Nothing is granted to PUBLIC on the database (CONNECT and TEMPORARY are revoked in separate statements, so
    each has its own control); `fixture_loader` has CONNECT and CREATE on the database (to create one schema per case) and
    nothing on `public`; default privileges for `fixture_loader` give `diff_reader` USAGE on its schemas and SELECT on its
-   tables. `diff_reader` has no CREATE or TEMPORARY anywhere.
+   tables. `diff_reader` has no CREATE or TEMPORARY anywhere. *Corrected in M2 round 2 (decision 0006): "no RLS bypass" does
+   not make a read complete, it makes it silent: a table with row-level security would show `diff_reader` fewer rows without
+   an error. The engine therefore sets `row_security = off`, and PostgreSQL raises an error where a policy would filter.*
 7. **Settings** (`db/init/02-settings.sql`), applied as the superuser: `diff_reader` and `fixture_loader` get
    `statement_timeout` 15 min, `lock_timeout` 10 s and `idle_in_transaction_session_timeout` 5 min; `diff_reader` also gets
    `default_transaction_read_only = on`, as defence in depth only (the role tests begin a READ WRITE transaction to prove the
