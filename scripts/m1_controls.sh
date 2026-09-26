@@ -71,8 +71,8 @@ control upstream-image-judged-by-tree-label scripts/check_compose.py \
 control exec-bootstrap-skipped-by-any-name scripts/check_compose.py \
   '    return proc["name"] == "runc:[2:INIT]" and proc.get("persisted") is False' \
   '    return True' \
-  tests/infra/test_check_compose.py::test_the_root_bootstrap_process_of_a_docker_exec_is_not_a_container_process_running_as_root \
-  'assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (runc) runs as uid 0" in result.stdout' \
+  tests/infra/test_check_compose.py::test_a_process_that_only_carries_the_bootstrap_name_is_a_root_process \
+  'assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (" in result.stdout' \
   "${compose_env[@]}"
 
 control stack-not-required scripts/check_compose.py \
