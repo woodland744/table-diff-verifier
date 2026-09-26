@@ -222,6 +222,12 @@ clone_control later-edit-not-checked tests/infra/test_commit_order.sh \
   'FAIL: control: an unlisted edit was not found' \
   bash tests/infra/test_commit_order.sh
 
+control rules-row-reclassified docs/comparison-rules.md \
+  '**prevented**: `row_security = off` makes PostgreSQL raise 42501' \
+  '**stated limit**: `row_security = off` makes PostgreSQL raise 42501' \
+  tests/test_rules_section7.py::test_every_row_of_section_7_has_its_pinned_status_and_names_a_test_when_it_claims_a_check \
+  'assert problems(DOC.read_bytes().decode("utf-8"), EXPECTED) == ([], [])'
+
 # The replay: each planted rule error must make it disagree with a hand-written expectation
 control replay-ignores-char-padding oracle/replay.py \
   '        return value.rstrip(" ")

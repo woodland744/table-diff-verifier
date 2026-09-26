@@ -138,10 +138,10 @@ stated limits are what the tool does not claim.
 A **view** is compared as *what the view returns to `diff_reader`*: its definition, its owner's rights and any filtering in it
 are part of its meaning.
 
-| # | The read is narrowed or shifted by | Status | How, and the test |
-|---|---|---|---|
-| 1 | a concurrent `TRUNCATE`, rewriting `ALTER TABLE` or other DDL that is not MVCC-safe, committing after the snapshot | **prevented** | the engine takes `LOCK TABLE ... IN ACCESS SHARE MODE` on both relations, in the transaction, *before* the statement that takes the snapshot; such DDL waits for it or is waited for. `tests/test_consistency.py`: a holder session that truncates and reloads, committing while the engine waits; and one that rolls back |
-| 2 | a rename of a table or column committing between the catalog read and the data read | **prevented** | the catalog is read after the lock, in the snapshot: the rename waits. A column renamed while the engine waits is seen whole (test) |
+| # | The read is narrowed or shifted by | Status, how, and the test |
+|---|---|---|
+| 1 | a concurrent `TRUNCATE`, rewriting `ALTER TABLE` or other DDL that is not MVCC-safe, committing after the snapshot | **prevented**: the engine takes `LOCK TABLE ... IN ACCESS SHARE MODE` on both relations, in the transaction, *before* the statement that takes the snapshot; such DDL waits for it or is waited for. `tests/test_consistency.py`: a holder session that truncates and reloads, committing while the engine waits; and one that rolls back |
+| 2 | a rename of a table or column committing between the catalog read and the data read | **prevented**: the catalog is read after the lock, in the snapshot: the rename waits. A column renamed while the engine waits is seen whole (test) |
 | 3 | a relation dropped and recreated under the same name during the run | **prevented** for tables, partitioned tables and views (`DROP` needs the lock the engine holds; a drop committed before it is simply the new relation, test); **detected** for materialized views (below) |
 | 4 | a lock that cannot be had in time | **detected**: `lock_timeout` is what remains of the run's deadline; the result is `incomplete`, `timed_out`, never an error and never identical (test) |
 | 5 | a **materialized view**, which cannot be locked (`LOCK` refuses it, SQLSTATE 42809), and a view over one (the lock on a view does not reach a materialized view) | **detected**: the in-snapshot `relfilenode` and existence of the materialized view, and of every materialized view a view depends on (found through `pg_depend` and the rewrite rules, recursively), is compared after the last data statement with the committed catalog (`pg_relation_filenode`); a refresh or a recreation gives `relation_changed`: incomplete, nothing reported (tests). A view or a materialized view shows the last stored state, not the tables it was built from: **stated limit** (a stale materialized view is compared as stored) |
