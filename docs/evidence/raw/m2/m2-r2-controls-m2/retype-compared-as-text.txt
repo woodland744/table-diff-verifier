@@ -1,0 +1,74 @@
+ Volume "dc-table-diff-verifier-run-m2-20261204t185230z-7e0203_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t185230z-7e0203_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261204t185230z-7e0203_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t185230z-7e0203_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t185230z-7e0203-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-retype-int4-to-numeric12_2-equal] _
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7f393f34ccb0>
+loaded = True, name = 'matrix-retype-int4-to-numeric12_2-equal'
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_the_engine_equals_the_hand_written_expectation_and_loses_nothing(reader, loaded, name):
+>       record, before, after = engine(reader, name)
+                                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cases_engine.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cases_engine.py:44: in engine
+    return compare.compare(reader, before, after, case["key"], case.get("exclude") or (), **options), before, after
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7f393f34ccb0>
+before = ('matrix-retype-int4-to-numeric12_2-equal', 'before')
+after = ('matrix-retype-int4-to-numeric12_2-equal', 'after'), key = ['id']
+exclude = (), max_examples = 20, timeout = 300.0, show_values = False
+_hooks = None
+
+    def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXAMPLES, timeout=DEFAULT_TIMEOUT, show_values=False,
+                _hooks=None):
+        """The diff record of two relations ((schema, name) each) on `key`, read in one snapshot as the connection's role.
+    
+        The connection must be in autocommit mode: the engine begins and ends its own transaction. `exclude` names columns left out
+        of the value comparison, `max_examples` caps each kind of example (0 gives counts only), `timeout` is a deadline in seconds
+        for the whole run, and `show_values` adds the before and after values of changed examples."""
+        if not connection.autocommit:
+            raise EngineError("connection", "autocommit_required")
+        hooks = _hooks or {}
+        session = Session(connection, timeout, hooks)
+        try:
+            record, classes, watched = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
+            session.finish()
+            if record["rows"] is not None and catalog.matviews_changed(connection, watched):
+                record = unfinished_record(classes, ["relation_changed"] + (["timed_out"] if record["timed_out"] else []), record["timed_out"])
+            return record
+        except EngineError:
+            raise
+        except psycopg.errors.InsufficientPrivilege as error:
+            # PostgreSQL gives row-level security and a missing privilege the same SQLSTATE; only the message tells them apart
+            raise EngineError("database", "row_security" if "row-level security" in (error.diag.message_primary or "") else "permission_denied") from None
+        except psycopg.Error:
+>           raise EngineError("database", "database_error") from None
+E           table_diff.errors.EngineError: database: database_error
+
+src/table_diff/compare.py:391: EngineError
+=========================== short test summary info ============================
+FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-retype-int4-to-numeric12_2-equal]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 3.09s

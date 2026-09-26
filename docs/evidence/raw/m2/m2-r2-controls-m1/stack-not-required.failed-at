@@ -1,0 +1,1 @@
+>           assert f"FAIL stack_not_running: {service}: 0 running container(s), expected 1" in result.stdout

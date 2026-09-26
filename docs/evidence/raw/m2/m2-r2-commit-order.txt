@@ -1,0 +1,20 @@
+# generated at eee35d6dbf8328f24621f31de36c22be0307d2a7 by: git log --reverse --format='%h %s' 232e9e8..eee35d6, then the allowlist read by tests/infra/test_commit_order.sh (it passed in m2-r2-test-host.log)
+60bc7d7 test(m2-r2): the ways a read can be narrowed or shifted, each forced without timing (red until the fixes)
+170bf98 docs(m2-r2): the rules document lists every way a read can be narrowed or shifted, and keeps exact counts across a time-out
+20b8f18 fix(m2-r2): lock before the snapshot, row security off, counts kept across a time-out, one examples statement
+2f18030 refactor(m2-r2): remove the dead differs() from the replay (P3-5)
+f264385 fix(m2-r2): the exec bootstrap needs its exact name and to be gone 200 ms later; later edits of the expectations need a listed reason (P3-1, P3-4)
+46965a6 test(m2-r2): a control target that the examples statement made ambiguous
+ee63137 test(m2-r2): two controls re-aimed at the new code (the snapshot is taken by a query after BEGIN; examples are ordered by the key, not by its text)
+d23c5b4 docs(m2-r2): correct the earlier snapshot and RLS claims in place (decision 0003 item 6, plan KTD5)
+5a9b89a test(m2-r2): the M1 exec-bootstrap control points at the rewritten test
+24a666c docs(m2-r2): rules section 7 says foreign tables are refused by construction and not exercised, and why
+beae414 test(m2-r2): section 7 of the rules document is a pinned table (status per row, a test named for every check), with a control
+eee35d6 test(m2-r2): the allowlist names the two later edits of the rules document
+
+== commits that edit the expectations after the first engine commit (tests/infra/commit_order_allowlist.txt)
+d31fe05 The engine commit also edited docs/comparison-rules.md (one sentence on excluded key columns) and decision 12's 
+170bf98 M2 review round 2: section 7 lists every way a read is narrowed or shifted, and section 4 keeps counts that prov
+2f180305d Removal of the dead differs() from the replay (M2 review P3-5): behaviour-preserving, the 332-case replay and 
+24a666cc7 Rules section 7, foreign-table row: says the tool refuses them by construction and why no test exercises it (w
+beae41402 Rules section 7 table normalised to three columns so every row carries a status the new pin test reads (format
