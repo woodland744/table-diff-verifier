@@ -55,7 +55,7 @@ order_problems() {  # order_problems REPO: one line per problem, nothing when th
   done <<< "$cases"
 }
 
-edit_paths=("${EXPECTATIONS[@]}" 'tests/expected/*' ':(glob)fixtures/cases/*/expected.json')
+edit_paths=("${EXPECTATIONS[@]}" 'tests/expected/*' ':(glob)fixtures/cases/*/expected.json' ':(glob)fixtures/cases/*/case.json')
 
 later_edits() {  # later_edits REPO ALLOWLIST: problems with edits of the expectations from the first engine commit on
   local dir=$1 allow=$2 first="" eng path commit short listed sha reason edited=""
@@ -151,6 +151,12 @@ problems=$(later_edits "$good" "$work/allow-good")
 problems=$(later_edits "$good" "$work/allow-none")
 case "$problems" in *"edits tests/expected/matrix.tsv after the engine and is not in the allowlist"*) pass "control: an unlisted edit of matrix.tsv after the engine is found" ;;
   *) fail "control: an unlisted edit was not found: $problems" ;; esac
+mkdir -p "$good/fixtures/cases/a" && echo changed >> "$good/fixtures/cases/a/case.json"
+git -C "$good" add -- fixtures/cases/a/case.json && git -C "$good" commit -q -m "case data edited after the engine"
+problems=$(later_edits "$good" "$work/allow-good")
+case "$problems" in *"edits fixtures/cases/a/case.json after the engine and is not in the allowlist"*) pass "control: an unlisted edit of case.json after the engine is found" ;;
+  *) fail "control: an unlisted edit of case.json after the engine was not found: $problems" ;; esac
+git -C "$good" reset -q --hard HEAD~1
 printf '%s\n' "${edit:0:12}" > "$work/allow-bare"
 problems=$(later_edits "$good" "$work/allow-bare")
 case "$problems" in *"has no reason"*) pass "control: an entry without a reason is found" ;; *) fail "control: a bare entry was not found: $problems" ;; esac

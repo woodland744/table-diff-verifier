@@ -8,7 +8,7 @@ Status: accepted (M2 fix round). Rules: `docs/comparison-rules.md` section 7.
    `SET LOCAL` and `LOCK` take no snapshot (manual, "LOCK": run it before any query in RR). The catalog read happens after
    the settings, inside the snapshot, under the lock. A lock that cannot be had before the deadline (or a deadlock) is
    `incomplete` with `timed_out`, never an error and never identical; schema and rows are then `null`.
-2. **Materialized views: detect, do not refuse.** `LOCK` refuses them (42809) and does not reach one through a view. Refusing
+2. **Materialized views: detect, do not refuse.** *Superseded by decision 0007 (the read closure covers them).* `LOCK` refuses them (42809) and does not reach one through a view. Refusing
    would remove a relation kind R-level requirements include. Instead the transaction reads, from the catalog in the snapshot,
    the `relfilenode` of every materialized view the relation is or reads through (`pg_rewrite`/`pg_depend`, recursive); after
    the data statements and the end of the transaction the committed `relfilenode` is read again. A refresh (non-concurrent),

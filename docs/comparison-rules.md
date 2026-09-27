@@ -104,6 +104,9 @@ incomparable column, and a time-out.
   **incomplete** with no schema either.
 - A relation that changed under the run in a way the locks cannot prevent (section 7, `relation_changed`) is handled like a
   time-out that discarded the counts: its reason is listed, nothing it read is reported, and a schema difference still counts.
+- A relation whose read depends on something the tool cannot see through (section 7, `opaque_dependency`, with the side and a
+  class: `function`, `operator`, `volatile_function`, `reading_function`, `relkind_<k>`) is not read at all: the reason is
+  listed per side and class, no count is given, and a schema difference still counts.
 
 "Identical" and every difference are reported only for what was compared.
 
@@ -121,40 +124,79 @@ values of the first rows in key order, up to the cap (default 20; 0 gives none).
 declared, with text under `"C"` and NULLs last. Keys are rendered as PostgreSQL's text output under UTC, ISO dates,
 `extra_float_digits = 1` and hex `bytea` (R14). Values of non-key columns are given only when asked for.
 
-## 7. The snapshot, and every way a read can differ from what a relation holds (R4, R13)
+## 7. The snapshot and the read closure: every way a read can differ from what a relation holds (R4, R13)
 
-Both relations are read in one `REPEATABLE READ`, `READ ONLY` transaction (13.2.2, "Repeatable Read Isolation Level": every
-statement sees the snapshot of the first, so rows committed meanwhile are invisible), under settings the tool sets itself
-(UTC, ISO, `extra_float_digits = 1`, hex `bytea`, `row_security = off`, `search_path = pg_catalog, pg_temp`), never the role's
-defaults. The deadline is for the whole run; each statement is given the time that remains.
+Both relations are read in one `REPEATABLE READ`, `READ ONLY` transaction (13.2.2: every statement sees the snapshot of the
+first, so rows committed meanwhile are invisible), under settings the tool sets itself (UTC, ISO, `extra_float_digits = 1`, hex
+`bytea`, `row_security = off`, `search_path = pg_catalog, pg_temp`), never the role's defaults. The deadline is for the whole run;
+each statement is given the time that remains.
 
-A snapshot alone is not enough. The manual says so (13.6, "Caveats"): `TRUNCATE` and the table-rewriting forms of `ALTER TABLE`
-are **not MVCC-safe**, so a snapshot taken before such a command commits reads the new, empty or rewritten file as if it were
-the old state. The general point: *what `diff_reader` reads is not always what the relation holds, and the engine could not
-tell.* Everything below is a way that happens; each is **prevented**, **detected** (the result is incomplete, or the run is an
-error) or a **stated limit** (documented for the README, not checked). `complete` is true only when nothing was detected: the
-stated limits are what the tool does not claim.
+A snapshot alone is not enough. `TRUNCATE` and the table-rewriting forms of `ALTER TABLE` are **not MVCC-safe** (13.6, "Caveats"):
+a snapshot taken before they commit reads the new file as if it were the old state. `ALTER TABLE ... ATTACH PARTITION` and
+`... INHERIT` take only `SHARE UPDATE EXCLUSIVE` on the parent, which does not conflict with the shared lock the engine holds, so
+a child can appear under a parent the engine is reading. And what a *view* reads is not what its own name says. The general
+point: *what `diff_reader` reads is not always what the relation holds, and the engine could not tell.* One rule closes the class
+(decision 0007):
 
-A **view** is compared as *what the view returns to `diff_reader`*: its definition, its owner's rights and any filtering in it
-are part of its meaning.
+1. **The read closure.** In the snapshot, for each side: the relation; for a view, every relation its rewrite rule reads,
+   recursively; for every table in the set, its `pg_inherits` children (partitions and inheritance), recursively; a materialized
+   view is a leaf (its stored rows are what is read). Each member is fingerprinted: oid, schema and name, kind, `relfilenode`, a
+   hash of the stored rule, and the set of its children.
+2. **Opaque dependencies.** If the closure holds anything the tool cannot see through, the run is **incomplete**
+   (`opaque_dependency`): a function or operator outside `pg_catalog` called by a view, a builtin function that is volatile
+   (`random()`, `nextval`, `clock_timestamp`) or reads other relations or files (`query_to_xml`, `pg_read_file`, ...), and a
+   member of a kind the tool does not read (foreign table, sequence, composite type). Ordinary builtins, casts, aggregates,
+   joins and `now()` (stable: constant inside the transaction) are transparent. Default expressions, generated columns,
+   triggers and constraints do not affect the stored values a read returns and are not part of the closure.
+3. **Lock what can be locked.** `LOCK TABLE ... IN ACCESS SHARE MODE` on both relations before the statement that takes the
+   snapshot. It reaches views' base relations and children. The engine then **reads `pg_locks`** and requires an
+   `AccessShareLock` of its own on every member that can be locked; a member that is missing is locked by name and checked
+   again, and one that still is not makes the run `relation_changed`. A materialized view cannot be locked by `LOCK` (42809); it
+   is locked by a `SELECT ... LIMIT 0` by name, and `pg_locks` shows whether the lock landed on the relation that was
+   fingerprinted: a name renamed to another relation since the snapshot locks that other one, and the run is `relation_changed`.
+4. **Bind by identity.** The data statements name the two relations by name. That is sufficient because, once the locks are
+   held and verified by oid, a rename of a held relation waits for the run; for a materialized view the verification above is
+   the identity proof. Views reach their members by oid through the rule.
+5. **Validate afterwards.** After the data statements and the end of the transaction, from the committed catalog (a new
+   statement, a new snapshot), the two names are resolved again and the closure of each recorded oid is recomputed. Anything
+   different from what was recorded (oid, name, kind, file, rule hash, child set) is `relation_changed`: incomplete, nothing it
+   read is reported. One check covers ATTACH, DETACH, INHERIT, NO INHERIT, a rename swap, a drop and recreation, a materialized
+   view refresh, a view redefinition and what has not been thought of. It is conservative: a change committed after the locks
+   are released and before the check is also reported.
+6. **Why this covers every path.** A read of a member differs from the state at the snapshot only if (a) rows changed: ordinary
+   `INSERT`/`UPDATE`/`DELETE` is MVCC-safe and the snapshot handles it; (b) its file changed (`TRUNCATE`, rewrite, refresh):
+   needs `ACCESS EXCLUSIVE`, which waits for a held lock, and for the one member that cannot be locked until it is locked the
+   fingerprint differs; (c) its definition, name, identity or child set changed: renames, `CREATE OR REPLACE VIEW`, drop and
+   recreation need `ACCESS EXCLUSIVE` too, `ATTACH`/`INHERIT` do not, and the child set is in the fingerprint; (d) the read goes
+   through something the closure does not contain: opaque, so the run is incomplete; or (e) the role sees a subset: row
+   security (an error) and privileges (an error). A change committed before the snapshot is simply the state read. Every path is
+   prevented, detected or opaque; what is left is stated below, and none of it can give *identical and complete* for relations
+   that differ.
 
-| # | The read is narrowed or shifted by | Status, how, and the test |
+A **view** is compared as *what the view returns to `diff_reader`*: its definition, its owner's rights and any filtering in it are
+part of its meaning.
+
+Status per way a read can be narrowed or shifted. A row names the tests that prove it as `tests/<file>.py::<test>`;
+`tests/test_rules_section7.py` pins every row's classification, requires every named test to exist, and requires every row that
+claims a check (prevented, detected, incomplete) to name one.
+
+| # | The read is narrowed or shifted by | Status, how, and the tests |
 |---|---|---|
-| 1 | a concurrent `TRUNCATE`, rewriting `ALTER TABLE` or other DDL that is not MVCC-safe, committing after the snapshot | **prevented**: the engine takes `LOCK TABLE ... IN ACCESS SHARE MODE` on both relations, in the transaction, *before* the statement that takes the snapshot; such DDL waits for it or is waited for. `tests/test_consistency.py`: a holder session that truncates and reloads, committing while the engine waits; and one that rolls back |
-| 2 | a rename of a table or column committing between the catalog read and the data read | **prevented**: the catalog is read after the lock, in the snapshot: the rename waits. A column renamed while the engine waits is seen whole (test) |
-| 3 | a relation dropped and recreated under the same name during the run | **prevented** for tables, partitioned tables and views (`DROP` needs the lock the engine holds; a drop committed before it is simply the new relation, test); **detected** for materialized views (below) |
-| 4 | a lock that cannot be had in time | **detected**: `lock_timeout` is what remains of the run's deadline; the result is `incomplete`, `timed_out`, never an error and never identical (test) |
-| 5 | a **materialized view**, which cannot be locked (`LOCK` refuses it, SQLSTATE 42809), and a view over one (the lock on a view does not reach a materialized view) | **detected**: the in-snapshot `relfilenode` and existence of the materialized view, and of every materialized view a view depends on (found through `pg_depend` and the rewrite rules, recursively), is compared after the last data statement with the committed catalog (`pg_relation_filenode`); a refresh or a recreation gives `relation_changed`: incomplete, nothing reported (tests). A view or a materialized view shows the last stored state, not the tables it was built from: **stated limit** (a stale materialized view is compared as stored) |
-| 6 | **row-level security**: rows filtered by a policy, or all rows when it is enabled with no policy | **prevented**: `row_security = off` makes PostgreSQL raise 42501 instead of filtering, whenever a policy would apply to the role (a table, a forced table, a `security_invoker` view over one); the engine reports `row_security`. A partition's own policy is not applied when it is read through its parent (PostgreSQL applies the parent's), so nothing is filtered there (tests for each) |
-| 7 | **column privileges** | **detected**: a column the role may not select is an error, `permission_denied`, not an absent column (test) |
-| 8 | **security barrier and invoker views**, and views that filter | the view's meaning: **stated limit** (a view is compared as what it returns to `diff_reader`, row filters of its own included); a `security_invoker` view over a table with row-level security is refused (6) |
-| 9 | **inheritance**: rows of child tables in a parent's `SELECT` | **stated limit**: the relation is read as `SELECT` reads it, children included, `ONLY` is not used (test); a child added or removed during the run is covered by the lock only for children that exist when it is taken |
-| 10 | **partitions** | **prevented**: the lock on a partitioned table takes its partitions, so a concurrent `TRUNCATE` of one waits (test); a partition attached or detached during the run is not blocked by the lock and is **detected** only as far as it makes two statements disagree (the row partition identity then fails, an error); otherwise the state read is one that existed |
-| 11 | **foreign tables** | **refused by construction**: the tool reads relation kinds `r`, `v`, `m` and `p` only, so a foreign table is `relation_not_found`; not exercised, because creating a foreign table needs a foreign data wrapper and `CREATE EXTENSION`, which `fixture_loader` may not do (superuser only). A view over a foreign table reads remote data outside the snapshot: **stated limit** |
-| 12 | **temporary tables and a shadowing `search_path`** | **prevented**: every relation is named schema-qualified from the catalog, never resolved through `pg_temp` or the path; the engine's own operators and functions resolve through `search_path = pg_catalog, pg_temp`, so an operator `=` placed in an earlier schema by the role's default cannot redefine equality (test). `diff_reader` has no `TEMPORARY` privilege at all |
-| 13 | **rules and `INSTEAD` rules** | a view is its `SELECT` rule: **stated limit** (8) |
-| 14 | functions, `now()` or randomness inside a view | the caller's concern: **stated limit** |
-| 15 | the run holding a lock that delays someone's DDL | **stated limit**: the shared lock lasts as long as the run, which the deadline bounds |
+| 1 | `TRUNCATE`, a table rewrite, a rename, a drop and recreation, a view redefinition, `DETACH` or `NO INHERIT` on a member of the closure that can be locked | **prevented**: the member is locked before the snapshot and `pg_locks` proves it; the statement waits for the run. `tests/test_consistency.py::test_a_truncate_and_reload_that_commits_while_the_engine_waits_is_seen_as_the_state_it_made`, `tests/test_consistency.py::test_a_column_rename_that_commits_while_the_engine_waits_is_seen_whole_not_half_seen`, `tests/test_consistency.py::test_a_relation_dropped_and_recreated_while_the_engine_waits_is_the_new_relation_whole`, `tests/test_consistency.py::test_a_view_is_protected_through_its_base_tables`, `tests/test_consistency.py::test_a_partitioned_table_and_an_inheritance_parent_are_locked_with_their_children`, `tests/test_closure.py::test_every_member_of_the_closure_is_locked_when_the_data_statements_start`, `tests/test_closure.py::test_ddl_that_could_change_what_the_engine_reads_waits_until_the_engine_is_done` |
+| 2 | a lock that cannot be had in time, or a deadlock on the locks | **detected**: `lock_timeout` is what remains of the run's deadline; the result is `incomplete`, `timed_out`, never an error and never identical. `tests/test_consistency.py::test_a_lock_that_is_not_released_before_the_deadline_is_a_time_out_not_an_error_and_never_identical` (the deadlock mapping is in code, not exercised) |
+| 3 | `ATTACH PARTITION` or `INHERIT` committed after the snapshot (`SHARE UPDATE EXCLUSIVE` on the parent, the new child unlocked), at any depth, under a view too | **detected**: the child set of every table in the closure is in the fingerprint; `relation_changed`. `tests/test_closure.py::test_a_partition_attached_after_the_snapshot_is_detected_not_read_as_a_mixed_state`, `tests/test_closure.py::test_an_inheritance_child_added_after_the_snapshot_is_detected`, `tests/test_closure.py::test_a_partition_of_a_partition_attached_after_the_snapshot_is_detected`, `tests/test_closure.py::test_a_view_over_a_partitioned_table_sees_a_partition_attached_after_the_snapshot`, `tests/test_closure.py::test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change`, `tests/test_closure.py::test_validation_compares_the_names_again_and_the_whole_closure` |
+| 4 | a **materialized view**, which `LOCK` refuses (42809) and a view's lock does not reach: refreshed, renamed away with another relation renamed into its name, dropped and recreated | **prevented** once locked by name with its identity read back from `pg_locks`; **detected** for what happened before that, by the fingerprint (`relfilenode`, oid, name). `tests/test_consistency.py::test_a_materialized_view_refreshed_during_the_run_is_detected_and_nothing_is_reported_as_final`, `tests/test_consistency.py::test_a_materialized_view_dropped_and_recreated_during_the_run_is_detected`, `tests/test_closure.py::test_a_materialized_view_renamed_away_and_another_relation_renamed_into_its_name_is_detected`, `tests/test_closure.py::test_a_view_over_a_materialized_view_that_is_swapped_the_same_way_is_detected` |
+| 5 | a materialized view that is not refreshed | **stated limit**: it is compared as it is stored; its source tables are not read. `tests/test_consistency.py::test_a_materialized_view_nobody_touches_is_compared_normally_and_its_staleness_is_what_it_stores` |
+| 6 | **row-level security**: rows filtered by a policy, or all rows when it is enabled with no policy | **prevented**: `row_security = off` makes PostgreSQL raise 42501 instead of filtering (tables, `FORCE`, `security_invoker` views); the engine tells it from a missing privilege by `relrowsecurity` in the catalog, not by the message. `tests/test_consistency.py::test_row_level_security_with_no_policy_is_refused_not_read_as_an_empty_table`, `tests/test_consistency.py::test_a_select_policy_that_hides_rows_is_refused_not_read_as_a_smaller_table`, `tests/test_consistency.py::test_forced_row_level_security_is_refused_too`, `tests/test_consistency.py::test_a_security_invoker_view_over_a_table_with_row_level_security_is_refused`, `tests/test_consistency.py::test_a_partition_with_its_own_policy_is_not_filtered_through_its_parent`, `tests/test_closure.py::test_row_security_is_recognised_from_the_catalog` |
+| 7 | **column privileges** | **detected**: a column the role may not select is an error, `permission_denied`, not an absent column. `tests/test_consistency.py::test_a_missing_column_privilege_is_a_permission_error_naming_nothing` |
+| 8 | **security barrier and invoker views**, views that filter, `SELECT` rules | **stated limit**: a view is compared as what it returns to `diff_reader`; what it hides is part of its meaning, so two views that return the same rows are the same relation to this tool |
+| 9 | a view that calls a function or operator outside `pg_catalog`, a volatile or file- or relation-reading builtin, or reads a member of a kind the tool does not read | **incomplete**: `opaque_dependency` per side and class, nothing is read. `tests/test_closure.py::test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate`, `tests/test_closure.py::test_a_volatile_builtin_in_a_view_is_opaque_and_a_view_with_ordinary_builtins_is_not`, `tests/test_closure.py::test_ordinary_relations_stay_complete` |
+| 10 | **foreign tables** | **refused by construction**: as an input the kind is not read (`relation_not_found`); under a view it is an opaque `relkind_f` member. Not exercised: creating one needs a foreign data wrapper and `CREATE EXTENSION`, which `fixture_loader` may not do |
+| 11 | **temporary tables and a shadowing `search_path`** | **prevented**: relations are always schema-qualified from the catalog and the engine's own operators resolve through `pg_catalog, pg_temp`; `diff_reader` has no `TEMPORARY` privilege. `tests/test_consistency.py::test_an_operator_in_the_roles_search_path_cannot_redefine_equality` |
+| 12 | rows inserted, updated or deleted by other sessions during the run | **prevented**: the snapshot. `tests/test_compare.py::test_rows_committed_by_another_session_between_the_engines_statements_are_not_seen` |
+| 13 | `REFRESH MATERIALIZED VIEW CONCURRENTLY` | **reasoned**: it changes the rows with ordinary MVCC-safe DML and keeps the file, so the snapshot reads the old contents whole. Not exercised: it needs `TEMPORARY`, which `fixture_loader` does not have |
+| 14 | column defaults, generated columns, triggers, constraints, policies of a table in the closure | **reasoned**: they act on writes (or on a read only through row security, row 6); a stored value is read as stored |
+| 15 | the run's own shared lock delaying someone else's DDL, and a change committed between the release of the locks and the validation | **stated limit**: the lock lasts as long as the run, which the deadline bounds; the validation is conservative and may report a change that came just after the run |
 
 The relations are locked one after the other, in the order given; a deadlock with a session that locks them in the opposite
-order is broken by PostgreSQL and is reported as a time-out (a lock that could not be had).
+order is broken by PostgreSQL and is reported as a time-out.
