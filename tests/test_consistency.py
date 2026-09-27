@@ -352,10 +352,14 @@ def pair_again(loader):
 
 # --- a time-out after the counts are known keeps them (P3-2) ------------------------------------------------------------------------------
 
+def slow_statements(label):
+    time.sleep(0.6)        # a sleeping view would be volatile, hence opaque (decision 0007): the time is spent before each statement
+
+
 def slow_pair(loader, different=True):
     loader.execute(f"CREATE TABLE {SCHEMA}.base (id int, v text)")
     loader.execute(f"INSERT INTO {SCHEMA}.base VALUES (1, 'x')")
-    loader.execute(f"CREATE VIEW {SCHEMA}.slow AS SELECT id + (pg_sleep(0.6) IS NOT NULL)::int * 0 AS id, v FROM {SCHEMA}.base")
+    loader.execute(f"CREATE VIEW {SCHEMA}.slow AS SELECT id, v FROM {SCHEMA}.base")
     loader.execute(f"CREATE TABLE {SCHEMA}.other (id int, v text)")
     loader.execute(f"INSERT INTO {SCHEMA}.other VALUES ({2 if different else 1}, 'x')")
     return (SCHEMA, "slow"), (SCHEMA, "other")
@@ -364,7 +368,7 @@ def slow_pair(loader, different=True):
 def test_counts_that_already_prove_a_difference_survive_a_time_out_in_the_examples(loader):
     before, after = slow_pair(loader)
     with connect("diff_reader") as reader:
-        record = compare.compare(reader, before, after, ["id"], timeout=1.5)
+        record = compare.compare(reader, before, after, ["id"], timeout=1.5, _hooks={"statement": slow_statements})
     assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)
     assert (record["rows"]["only_before"], record["rows"]["only_after"], record["rows"]["paired"]) == (1, 1, 0)
     assert record["examples"] is None and {"code": "timed_out"} in record["not_compared"]
@@ -374,7 +378,7 @@ def test_counts_that_already_prove_a_difference_survive_a_time_out_in_the_exampl
 def test_without_a_difference_the_counts_finish_and_the_run_is_whole_or_it_is_incomplete_with_no_counts(loader):
     before, after = slow_pair(loader, different=False)
     with connect("diff_reader") as reader:
-        whole = compare.compare(reader, before, after, ["id"], timeout=60)
-        cut = compare.compare(reader, before, after, ["id"], timeout=1.0)
+        whole = compare.compare(reader, before, after, ["id"], timeout=60, _hooks={"statement": slow_statements})
+        cut = compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})
     assert (whole["outcome"], whole["complete"], whole["timed_out"]) == ("identical", True, False)
     assert (cut["outcome"], cut["exit"], cut["timed_out"], cut["rows"]) == ("incomplete", 2, True, None)

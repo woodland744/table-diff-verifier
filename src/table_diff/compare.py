@@ -61,6 +61,7 @@ class Session:
         self.deadline = time.monotonic() + timeout
         self.timeout = timeout
         self.hooks = hooks or {}
+        self.oids = []          # the closure's relations once known: what an error may be about
 
     def remaining_ms(self):
         left = self.deadline - time.monotonic()
@@ -91,10 +92,37 @@ class Session:
                                                             sql.Literal("".join((str(int(self.timeout) + 60), "s"))))]
         self.connection.execute(sql.SQL("SELECT {}").format(join(settings + extra)))
 
+    def hold(self, members):
+        """Make sure this transaction holds ACCESS SHARE on every member of the closure that can be locked, and prove it from
+        pg_locks. The first LOCK reached what it reaches (views, children); what it did not reach is locked by name now, and
+        whether the lock landed on the relation that was fingerprinted is read back from pg_locks: a name that was renamed to
+        another relation after the snapshot locks that other relation, which is not the one wanted. A materialized view cannot
+        be locked by LOCK, so it is read with LIMIT 0, which takes the same lock."""
+        wanted = [m for m in members if m.kind in ("r", "p", "v", "m")]
+        for attempt in (0, 1):
+            held = catalog.held_locks(self.connection)
+            missing = [m for m in wanted if m.oid not in held]
+            if not missing:
+                return
+            if attempt == 1:
+                raise Changed()
+            for member in missing:
+                name = sql.Identifier(member.schema, member.name)
+                try:
+                    self.connection.execute("SELECT set_config('lock_timeout', %s, true)", ["".join((str(self.remaining_ms()), "ms"))])
+                    if member.kind == "m":
+                        self.connection.execute(sql.SQL("SELECT 1 FROM {} LIMIT 0").format(name))
+                    else:
+                        self.connection.execute(sql.SQL("LOCK TABLE {} IN ACCESS SHARE MODE").format(name))
+                except (psycopg.errors.LockNotAvailable, psycopg.errors.QueryCanceled, psycopg.errors.DeadlockDetected):
+                    raise Timeout() from None
+                except (psycopg.errors.UndefinedTable, psycopg.errors.WrongObjectType):
+                    raise Changed() from None
+
     def run(self, statement, params=None, label=None):
         """Execute with the time that remains as this statement's limit; a cancellation is the deadline."""
         milliseconds = self.remaining_ms()
-        if self.hooks.get("statement"):
+        if label is not None and self.hooks.get("statement"):
             self.hooks["statement"](label)
         try:
             self.connection.execute("SELECT set_config('statement_timeout', %s, true)", [str(milliseconds)])
@@ -254,7 +282,7 @@ def not_compared_items(classes, counts):
 
 
 def sort_items(items):
-    return sorted(items, key=lambda item: (item["code"], item.get("column") or item.get("side") or ""))
+    return sorted(items, key=lambda item: (item["code"], item.get("column") or item.get("side") or "", item.get("class") or ""))
 
 
 def outcome_of(different, items):
@@ -268,9 +296,10 @@ def record_shell(classes, timed_out):
                         "one_side": classes.one_side, "not_compared": [n for n, _ in classes.not_compared]}}
 
 
-def unfinished_record(classes, codes, timed_out):
-    """A run whose counts cannot be given: the reasons, what the schema showed if it was read, and nothing the data would say."""
-    items = [{"code": code} for code in codes]
+def unfinished_record(classes, reasons, timed_out):
+    """A run whose counts cannot be given: the reasons (codes, or items with more than a code), what the schema showed if it
+    was read, and nothing the data would say."""
+    items = [reason if isinstance(reason, dict) else {"code": reason} for reason in reasons]
     if classes is None:
         shell = {"timed_out": timed_out, "key": None, "excluded": None, "schema": None, "columns": None}
         return {"outcome": "incomplete", "exit": 2, "complete": False, **shell, "rows": None, "changed": None,
@@ -332,9 +361,9 @@ def read_examples(session, plan, counts, changed, cap, show_values):
 
 
 def execute(session, connection, before, after, key, exclude, cap, show_values, hooks):
-    """The transaction: (record, watched materialized views). Raises Timeout/Changed only before the schema is known."""
+    """The transaction: (record, classes, the relations as read). Raises Timeout/Changed only before the schema is known."""
     classes = counts = None
-    watched = []
+    relations = []
     try:
         probed = []
         for role, name in (("before", before), ("after", after)):
@@ -346,10 +375,20 @@ def execute(session, connection, before, after, key, exclude, cap, show_values, 
         session.settings()
         relation_before = catalog.read_relation(connection, before[0], before[1], role="before")
         relation_after = catalog.read_relation(connection, after[0], after[1], role="after")
-        watched = sorted(set(catalog.matviews_under(connection, relation_before.oid) + catalog.matviews_under(connection, relation_after.oid)))
+        relations = [relation_before, relation_after]
+        for relation in relations:
+            relation.closure = catalog.read_closure(connection, relation.oid)
+        session.oids = [m.oid for relation in relations for m in relation.closure.members]
         classes = rules.classify(relation_before, relation_after, list(key), list(exclude))
         if hooks.get("after_catalog"):
             hooks["after_catalog"]()
+        opaque = [{"code": "opaque_dependency", "side": side, "class": kind}
+                  for side, relation in (("before", relation_before), ("after", relation_after)) for kind in relation.closure.opaque]
+        if opaque:
+            return unfinished_record(classes, opaque, False), classes, relations
+        session.hold(relation_before.closure.members + relation_after.closure.members)
+        if hooks.get("after_lock"):
+            hooks["after_lock"]()
         plan = Plan(before, after, classes)
         totals_before = session.run(plan.totals(plan.before), label="totals")[0]
         totals_after = session.run(plan.totals(plan.after), label="totals")[0]
@@ -357,12 +396,12 @@ def execute(session, connection, before, after, key, exclude, cap, show_values, 
         try:
             examples = read_examples(session, plan, counts, changed, cap, show_values)
         except Timeout:
-            return final_record(classes, counts, changed, None, True), classes, watched
-        return final_record(classes, counts, changed, examples, False), classes, watched
+            return final_record(classes, counts, changed, None, True), classes, relations
+        return final_record(classes, counts, changed, examples, False), classes, relations
     except Timeout:
-        return unfinished_record(classes, ["timed_out"], True), classes, watched
+        return unfinished_record(classes, ["timed_out"], True), classes, relations
     except Changed:
-        return unfinished_record(classes, ["relation_changed"], False), classes, watched
+        return unfinished_record(classes, ["relation_changed"], False), classes, relations
 
 
 def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXAMPLES, timeout=DEFAULT_TIMEOUT, show_values=False,
@@ -377,16 +416,18 @@ def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXA
     hooks = _hooks or {}
     session = Session(connection, timeout, hooks)
     try:
-        record, classes, watched = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
+        record, classes, relations = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
         session.finish()
-        if record["rows"] is not None and catalog.matviews_changed(connection, watched):
+        # the whole closure again, from the committed catalog: anything that changed under the run, whatever it was
+        if record["rows"] is not None and not catalog.unchanged(connection, relations):
             record = unfinished_record(classes, ["relation_changed"] + (["timed_out"] if record["timed_out"] else []), record["timed_out"])
         return record
     except EngineError:
         raise
-    except psycopg.errors.InsufficientPrivilege as error:
-        # PostgreSQL gives row-level security and a missing privilege the same SQLSTATE; only the message tells them apart
-        raise EngineError("database", "row_security" if "row-level security" in (error.diag.message_primary or "") else "permission_denied") from None
+    except psycopg.errors.InsufficientPrivilege:
+        # PostgreSQL gives row-level security and a missing privilege the same SQLSTATE: the catalog tells them apart
+        session.finish()
+        raise EngineError("database", "row_security" if catalog.has_row_security(connection, session.oids) else "permission_denied") from None
     except psycopg.Error:
         raise EngineError("database", "database_error") from None
     finally:

@@ -313,15 +313,21 @@ def test_the_session_time_zone_of_the_connection_does_not_change_the_result():
 
 # --- the deadline -------------------------------------------------------------------------------------------------------------------
 
+def slow_statements(label):
+    """A hook that makes every engine statement take 0.6 s more: a view that sleeps would be volatile, and a volatile view is
+    opaque (decision 0007), so the time is spent here, before each data statement."""
+    time.sleep(0.6)
+
+
 def slow_relations(rows=1, extra_column=False):
-    """`before` is a view that sleeps 0.6 s in every scan: each statement fits a 1 s deadline, two together do not."""
+    """`before` is a view of `base`; with the `statement` hook each statement fits a 1 s deadline and two together do not."""
     with connect("fixture_loader") as loader:
         loader.execute("DROP SCHEMA IF EXISTS eng_slow CASCADE")
         loader.execute("CREATE SCHEMA eng_slow")
         loader.execute("CREATE TABLE eng_slow.base (id int4, v text)")
         loader.execute("INSERT INTO eng_slow.base SELECT g, 'x' FROM generate_series(1, %s) g", [rows])
         extra = ", 1 AS extra" if extra_column else ""
-        loader.execute(f"CREATE VIEW eng_slow.before_v AS SELECT id + (pg_sleep(0.6) IS NOT NULL)::int * 0 AS id, v{extra} FROM eng_slow.base")
+        loader.execute(f"CREATE VIEW eng_slow.before_v AS SELECT id, v{extra} FROM eng_slow.base")
     return ("eng_slow", "before_v"), ("eng_slow", "base")
 
 
@@ -336,7 +342,7 @@ def test_ae6_a_comparison_over_its_time_limit_is_incomplete_with_the_time_out_re
     before, after = slow
     started = time.monotonic()
     with connect("diff_reader") as reader:
-        record = compare.compare(reader, before, after, ["id"], timeout=1.0)
+        record = compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})
     assert time.monotonic() - started < 5
     assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, True)
     assert {"code": "timed_out"} in record["not_compared"]
@@ -347,15 +353,15 @@ def test_the_deadline_is_for_the_whole_run_not_for_each_statement(slow):
     """Each statement alone takes about 0.6 s and fits 1 s; a deadline reset at every statement would let the run finish."""
     before, after = slow
     with connect("diff_reader") as reader:
-        assert compare.compare(reader, before, after, ["id"], timeout=60.0)["timed_out"] is False
-        assert compare.compare(reader, before, after, ["id"], timeout=1.0)["timed_out"] is True
+        assert compare.compare(reader, before, after, ["id"], timeout=60.0, _hooks={"statement": slow_statements})["timed_out"] is False
+        assert compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})["timed_out"] is True
 
 
 def test_a_known_schema_difference_outranks_the_time_out_in_the_exit_code():
     before, after = slow_relations(extra_column=True)
     try:
         with connect("diff_reader") as reader:
-            record = compare.compare(reader, before, after, ["id"], timeout=1.0)
+            record = compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})
         assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)
         assert record["schema"]["removed"] == ["extra"]
     finally:
@@ -363,10 +369,23 @@ def test_a_known_schema_difference_outranks_the_time_out_in_the_exit_code():
             loader.execute("DROP SCHEMA IF EXISTS eng_slow CASCADE")
 
 
+def test_a_statement_that_is_still_running_when_the_deadline_comes_is_cancelled(slow):
+    """The statement itself, not only the gap between statements: a view that needs minutes (built-ins only, so it is not opaque)."""
+    before, after = slow
+    with connect("fixture_loader") as loader:
+        loader.execute("CREATE VIEW eng_slow.heavy AS SELECT id, v FROM eng_slow.base WHERE (SELECT count(*) FROM generate_series(1, 2000000000)) > 0")
+    started = time.monotonic()
+    with connect("diff_reader") as reader:
+        record = compare.compare(reader, ("eng_slow", "heavy"), after, ["id"], timeout=1.5)
+        assert reader.info.transaction_status.name == "IDLE"
+    assert time.monotonic() - started < 8
+    assert (record["outcome"], record["exit"], record["timed_out"], record["rows"]) == ("incomplete", 2, True, None)
+
+
 def test_a_relation_that_runs_out_of_time_does_not_leave_the_connection_in_a_transaction(slow):
     before, after = slow
     with connect("diff_reader") as reader:
-        compare.compare(reader, before, after, ["id"], timeout=1.0)
+        compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})
         assert reader.info.transaction_status.name == "IDLE" and reader.execute("SELECT 1").fetchone() == (1,)
 
 

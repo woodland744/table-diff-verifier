@@ -206,7 +206,7 @@ def test_a_volatile_builtin_in_a_view_is_opaque_and_a_view_with_ordinary_builtin
             "CREATE VIEW closure.vn AS SELECT t.id, lower(coalesce(t.v, '')) AS v, count(*) OVER () AS n, now()::date AS d, t.id::text AS s "
             "FROM closure.t t JOIN closure.same s ON s.id = t.id")
     record = run("vr", "same")
-    assert (record["outcome"], record["complete"]) == ("incomplete", False)
+    assert (record["outcome"], record["complete"], record["rows"]) == ("different", False, None)      # the extra column r is a schema difference
     assert record["not_compared"] == [opaque("before", "volatile_function")]
     ordinary = run("vn", "same")
     assert ordinary["not_compared"] == [] and ordinary["complete"] is True and ordinary["outcome"] == "different"   # n, d and s exist on one side only
