@@ -157,13 +157,13 @@ db_control snapshot-taken-before-the-locks src/table_diff/compare.py \
   "$SNAP"
 
 db_control lock-wait-not-bounded-by-the-deadline src/table_diff/compare.py \
-  '"".join((str(self.remaining_ms()), "ms"))' \
-  '"600000ms"' \
+  'sql.Literal("".join((str(self.remaining_ms()), "ms")))' \
+  'sql.Literal("600000ms")' \
   tests/test_consistency.py::test_a_lock_that_is_not_released_before_the_deadline_is_a_time_out_not_an_error_and_never_identical \
   'assert not self.is_alive()'
 
-db_control materialized-view-not-watched src/table_diff/compare.py \
-  '        if record["rows"] is not None and catalog.matviews_changed(connection, watched):' \
+db_control post-run-validation-skipped src/table_diff/compare.py \
+  '        if record["rows"] is not None and not catalog.unchanged(connection, relations):' \
   '        if False:' \
   "tests/test_consistency.py::test_a_materialized_view_refreshed_during_the_run_is_detected_and_nothing_is_reported_as_final[vm]" \
   'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, False)'
@@ -225,8 +225,61 @@ clone_control later-edit-not-checked tests/infra/test_commit_order.sh \
 control rules-row-reclassified docs/comparison-rules.md \
   '**prevented**: `row_security = off` makes PostgreSQL raise 42501' \
   '**stated limit**: `row_security = off` makes PostgreSQL raise 42501' \
-  tests/test_rules_section7.py::test_every_row_of_section_7_has_its_pinned_status_and_names_a_test_when_it_claims_a_check \
-  'assert problems(DOC.read_bytes().decode("utf-8"), EXPECTED) == ([], [])'
+  tests/test_rules_section7.py::test_every_row_of_section_7_has_its_pinned_status_and_every_claimed_check_names_a_test_that_exists \
+  'assert problems(DOC.read_bytes().decode("utf-8"), EXPECTED) == ([], [], [])'
+
+# Review round 3 (decision 0007): the read closure
+CHANGED='assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record'
+db_control closure-omits-the-inheritance-tree src/table_diff/catalog.py \
+  '    SELECT i.inhparent, i.inhrelid FROM pg_catalog.pg_inherits i
+  ), members(oid) AS (' \
+  '    SELECT i.inhparent, i.inhrelid FROM pg_catalog.pg_inherits i WHERE false
+  ), members(oid) AS (' \
+  tests/test_closure.py::test_a_partition_of_a_partition_attached_after_the_snapshot_is_detected \
+  "$CHANGED"
+
+db_control child-set-not-fingerprinted src/table_diff/catalog.py \
+  '(SELECT pg_catalog.array_agg(i.inhrelid::pg_catalog.int8 ORDER BY i.inhrelid) FROM pg_catalog.pg_inherits i WHERE i.inhparent = c.oid)' \
+  '(SELECT NULL::pg_catalog.int8[])' \
+  tests/test_closure.py::test_a_partition_attached_after_the_snapshot_is_detected_not_read_as_a_mixed_state \
+  "$CHANGED"
+
+db_control view-definition-not-fingerprinted src/table_diff/catalog.py \
+  "(SELECT pg_catalog.md5(pg_catalog.string_agg(r.oid::pg_catalog.text || ':' || r.ev_action::pg_catalog.text, ',' ORDER BY r.oid))
+            FROM pg_catalog.pg_rewrite r WHERE r.ev_class = c.oid)," \
+  "(SELECT NULL::pg_catalog.text)," \
+  "tests/test_closure.py::test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change[view-redefined]" \
+  'assert found is not None and closure_of("v") != before'
+
+db_control opaque-rule-removed src/table_diff/compare.py \
+  '        if opaque:' \
+  '        if False:' \
+  tests/test_closure.py::test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate \
+  'assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False)'
+
+db_control materialized-view-not-locked-by-name src/table_diff/compare.py \
+  '        session.hold(relation_before.closure.members + relation_after.closure.members)' \
+  '        pass' \
+  tests/test_closure.py::test_every_member_of_the_closure_is_locked_when_the_data_statements_start \
+  'assert seen["members"] == ["c", "m", "p", "p1", "p11", "t", "v1", "v2", "v3"] and seen["unlocked"] == []'
+
+db_control row-security-read-from-the-message src/table_diff/catalog.py \
+  'bool_or(relrowsecurity OR relforcerowsecurity)' \
+  'bool_or(false)' \
+  tests/test_closure.py::test_row_security_is_recognised_from_the_catalog \
+  'assert catalog.has_row_security(reader, [oids["guarded"]]) is True'
+
+db_control section-7-names-a-test-that-does-not-exist docs/comparison-rules.md \
+  '`tests/test_closure.py::test_ordinary_relations_stay_complete`' \
+  '`tests/test_closure.py::test_ordinary_relations_stay_completely`' \
+  tests/test_rules_section7.py::test_every_row_of_section_7_has_its_pinned_status_and_every_claimed_check_names_a_test_that_exists \
+  'assert problems(DOC.read_bytes().decode("utf-8"), EXPECTED) == ([], [], [])'
+
+clone_control case-data-edit-not-checked tests/infra/test_commit_order.sh \
+  $' \':(glob)fixtures/cases/*/case.json\'' \
+  '' \
+  'FAIL: control: an unlisted edit of case.json after the engine was not found' \
+  bash tests/infra/test_commit_order.sh
 
 # The replay: each planted rule error must make it disagree with a hand-written expectation
 control replay-ignores-char-padding oracle/replay.py \
