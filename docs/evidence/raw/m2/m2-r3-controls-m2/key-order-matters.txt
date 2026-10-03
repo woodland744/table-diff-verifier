@@ -1,0 +1,48 @@
+ Volume "dc-table-diff-verifier-run-m2-20261204t201509z-badaa5_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t201509z-badaa5_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261204t201509z-badaa5_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t201509z-badaa5_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_order_the_key_is_declared_in_does_not_change_the_result[hand-composite-key] _
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7578507558b0>
+loaded = True, name = 'hand-composite-key'
+
+    @pytest.mark.parametrize("name", [n for n in NAMES if len(json.loads((CASES / n / "case.json").read_bytes())["key"]) > 1])
+    def test_the_order_the_key_is_declared_in_does_not_change_the_result(reader, loaded, name):
+        import load_fixtures
+    
+        base, _, _ = engine(reader, name)
+        case = variant(load_fixtures.read_case(name), "key-reversed")
+        before, after = load(case)
+>       assert compare.compare(reader, before, after, case["key"], case.get("exclude") or ()) == base
+E       AssertionError: assert {'outcome': '...': False, ...} == {'outcome': '...': False, ...}
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing items:
+E         {'examples': {'only_before': [['north', '2026-01-03']], 'only_after': [['north', '2026-01-04']], 'duplicate_before': [], 'duplicate_after': [], ...}} != {'examples': {'only_before': [['2026-01-03', 'north']], 'only_after': [['2026-01-04', 'north']], 'duplicate_before': [], 'duplicate_after': [], ...}}
+E         {'key': ['region', 'day']} != {'key': ['day', 'region']}
+E         {'columns': {'key': ['region', 'day'], 'compared': ['n'], 'excluded': [], 'one_side': [], ...}} != {'columns': {'key': ['day', 'region'], 'compared': ['n'], 'e...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_cases_engine.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cases_engine.py::test_the_order_the_key_is_declared_in_does_not_change_the_result[hand-composite-key]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 2.29s

@@ -1,0 +1,29 @@
+F
+=================================== FAILURES ===================================
+____ test_a_process_that_only_carries_the_bootstrap_name_is_a_root_process _____
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_a_process_that_only_carri0')
+
+    def test_a_process_that_only_carries_the_bootstrap_name_is_a_root_process(tmp_path):
+        """A container process can rename itself; only the exact name that is gone 200 ms later is the bootstrap."""
+        containers, procs = running(SERVICES)
+        for label, changes in (("other-name", {"name": "runc"}), ("suffix", {"name": "runc:[2:INIT]x"}), ("prefix", {"name": "xrunc:[2:INIT]"}),
+                               ("other-number", {"name": "runc:[3:INIT]"}), ("still-there", {"persisted": True}), ("never-reread", {"persisted": None})):
+            procs[2]["procs"].append(bootstrap(**changes))
+            result = verdict(tmp_path, label, procs)
+>           assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (" in result.stdout, (label, result.stdout)
+E           AssertionError: ('still-there', 'dev: 1.00 CPUs, 1280 MiB
+E             oracle: 0.20 CPUs, 256 MiB
+E             postgres: 1.00 CPUs, 1024 MiB
+E             tools: 2.20 CPUs...egative stack_not_running: failed as expected
+E             negative stale_image_tree: failed as expected
+E             check_compose: passed
+E             ')
+E           assert (0 == 1)
+E            +  where 0 = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.UqcRhe/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n", stderr='').returncode
+
+tests/infra/test_check_compose.py:723: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_a_process_that_only_carries_the_bootstrap_name_is_a_root_process
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.76s

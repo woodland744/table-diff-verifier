@@ -1,0 +1,15 @@
+# generated at a56c4d258d2b55df96520ee2fe8c17e2fb63f604 by: git log --reverse --format='%h %s' 7985e54..a56c4d2
+126f15c test(m2-r3): the read closure, mid-run attach, rename-swap and opaque dependencies (red until the fixes)
+9f67a68 docs(m2-r3): section 7 rewritten around the read closure; decision 0007; the pin checks that every cited test exists
+5c6f398 fix(m2-r3): the read closure, verified locks, opaque dependencies, validation after the run, row security from the catalog
+da29295 test(m2-r3): controls for the closure rules; the allowlist names the rules rewrite
+52b0d65 test(m2-r3): three control targets follow the renamed code
+a56c4d2 test(m2-r3): three controls re-aimed (a redundant one removed, and said so)
+
+== allowlist (tests/infra/commit_order_allowlist.txt)
+d31fe05 The engine commit also edited docs/comparison-rules.md (one sentence on excluded key columns) and decision 12's 
+170bf98 M2 review round 2: section 7 lists every way a read is narrowed or shifted, and section 4 keeps counts that prov
+2f180305d Removal of the dead differs() from the replay (M2 review P3-5): behaviour-preserving, the 332-case replay and 
+24a666cc7 Rules section 7, foreign-table row: says the tool refuses them by construction and why no test exercises it (w
+beae41402 Rules section 7 table normalised to three columns so every row carries a status the new pin test reads (format
+9f67a688e Rules section 7 rewritten around the read closure (round 3): a documentation change with decision 0007; no exp
