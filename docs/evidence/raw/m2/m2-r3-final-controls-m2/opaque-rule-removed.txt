@@ -1,0 +1,45 @@
+ Volume "dc-table-diff-verifier-run-m2-20261204t204450z-2270a4_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t204450z-2270a4_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261204t204450z-2270a4_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t204450z-2270a4_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t204450z-2270a4-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7175c0adfb90>
+
+    def test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate(loader):
+        sql_all(loader,
+                "CREATE TABLE closure.fb (id int, v text)", "INSERT INTO closure.fb VALUES (1, 'a'), (2, 'b')",
+                "CREATE TABLE closure.fa (id int, v text)", "INSERT INTO closure.fa VALUES (1, 'CHANGED'), (3, 'new')",
+                "CREATE FUNCTION closure.readb() RETURNS SETOF closure.fb LANGUAGE sql STABLE AS 'SELECT * FROM closure.fb'",
+                "CREATE FUNCTION closure.reada() RETURNS SETOF closure.fa LANGUAGE sql STABLE AS 'SELECT * FROM closure.fa'",
+                "CREATE VIEW closure.vfb AS SELECT * FROM closure.readb()", "CREATE VIEW closure.vfa AS SELECT * FROM closure.reada()")
+        record = run("vfb", "vfa", {"after_catalog": lambda: ddl("TRUNCATE closure.fb, closure.fa")})
+        assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False)
+>       assert record["not_compared"] == [opaque("after", "function"), opaque("before", "function")]
+E       AssertionError: assert [{'code': 'relation_changed'}] == [{'code': 'op...: 'function'}]
+E         
+E         At index 0 diff: {'code': 'relation_changed'} != {'code': 'opaque_dependency', 'side': 'after', 'class': 'function'}
+E         Right contains one more item: {'code': 'opaque_dependency', 'side': 'before', 'class': 'function'}
+E         Use -v to get more diff
+
+tests/test_closure.py:197: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_closure.py::test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.19s
