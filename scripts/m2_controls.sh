@@ -102,7 +102,7 @@ db_control snapshot-not-repeatable-read src/table_diff/compare.py \
   'assert record["rows"]["after"] == 2 and record["rows"]["only_after"] == 0 and record["outcome"] == "identical"'
 
 db_control timeout-treated-as-identical src/table_diff/compare.py \
-  '    items = [{"code": code} for code in codes]' \
+  '    items = [reason if isinstance(reason, dict) else {"code": reason} for reason in reasons]' \
   '    items = []' \
   tests/test_compare.py::test_ae6_a_comparison_over_its_time_limit_is_incomplete_with_the_time_out_reason_and_no_final_counts \
   'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, True)'
@@ -175,8 +175,8 @@ db_control row-security-left-on src/table_diff/compare.py \
   'with pytest.raises(EngineError) as caught:'
 
 db_control row-security-error-reported-as-a-privilege src/table_diff/compare.py \
-  '"row-level security" in (error.diag.message_primary or "")' \
-  '"nothing like it" in (error.diag.message_primary or "")' \
+  'catalog.has_row_security(connection, session.oids)' \
+  'False' \
   tests/test_consistency.py::test_forced_row_level_security_is_refused_too \
   'assert (caught.value.role, caught.value.code) == ("database", "row_security")'
 
@@ -187,8 +187,8 @@ db_control search-path-left-to-the-role src/table_diff/compare.py \
   'record = compare.compare(shadowed, before, after, ["id"])'
 
 db_control counts-dropped-when-the-examples-time-out src/table_diff/compare.py \
-  '            return final_record(classes, counts, changed, None, True), classes, watched' \
-  '            return unfinished_record(classes, ["timed_out"], True), classes, watched' \
+  '            return final_record(classes, counts, changed, None, True), classes, relations' \
+  '            return unfinished_record(classes, ["timed_out"], True), classes, relations' \
   tests/test_consistency.py::test_counts_that_already_prove_a_difference_survive_a_time_out_in_the_examples \
   'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)'
 
