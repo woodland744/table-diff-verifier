@@ -13,7 +13,8 @@ more than that.
    the relation; for a view the relations its rewrite rule references (`pg_rewrite`/`pg_depend`), recursively; for every table in
    the set its `pg_inherits` children, recursively; materialized views are leaves (their stored rows are read, their sources are
    not). Per member: oid, schema, name, kind, `relfilenode`, an md5 of its stored rule(s), and its child oids. Equality of two
-   closures is equality of all of it.
+   closures is equality of all of it. The child set is redundant with the membership (an attached child is a new member), kept
+   because a child that is also reachable another way would not change the membership.
 2. **Opaque dependencies make the run incomplete.** `opaque_dependency` with the side and a class: `function` or `operator`
    (outside `pg_catalog`), `volatile_function` (builtin with `provolatile = 'v'`), `reading_function` (a short named list of
    builtins that read relations or files), `relkind_<k>` (a member of a kind other than table, partitioned table, view,

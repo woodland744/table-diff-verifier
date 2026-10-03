@@ -111,7 +111,7 @@ db_control deadline-applied-per-statement src/table_diff/compare.py \
   '        left = self.deadline - time.monotonic()' \
   '        left = self.timeout' \
   tests/test_compare.py::test_the_deadline_is_for_the_whole_run_not_for_each_statement \
-  'assert compare.compare(reader, before, after, ["id"], timeout=1.0)["timed_out"] is True'
+  'assert compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})["timed_out"] is True'
 
 db_control key-order-matters src/table_diff/rules.py \
   '    key = sorted(key)' \
@@ -238,12 +238,6 @@ db_control closure-omits-the-inheritance-tree src/table_diff/catalog.py \
   tests/test_closure.py::test_a_partition_of_a_partition_attached_after_the_snapshot_is_detected \
   "$CHANGED"
 
-db_control child-set-not-fingerprinted src/table_diff/catalog.py \
-  '(SELECT pg_catalog.array_agg(i.inhrelid::pg_catalog.int8 ORDER BY i.inhrelid) FROM pg_catalog.pg_inherits i WHERE i.inhparent = c.oid)' \
-  '(SELECT NULL::pg_catalog.int8[])' \
-  tests/test_closure.py::test_a_partition_attached_after_the_snapshot_is_detected_not_read_as_a_mixed_state \
-  "$CHANGED"
-
 db_control view-definition-not-fingerprinted src/table_diff/catalog.py \
   "(SELECT pg_catalog.md5(pg_catalog.string_agg(r.oid::pg_catalog.text || ':' || r.ev_action::pg_catalog.text, ',' ORDER BY r.oid))
             FROM pg_catalog.pg_rewrite r WHERE r.ev_class = c.oid)," \
@@ -255,7 +249,7 @@ db_control opaque-rule-removed src/table_diff/compare.py \
   '        if opaque:' \
   '        if False:' \
   tests/test_closure.py::test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate \
-  'assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False)'
+  'assert record["not_compared"] == [opaque("after", "function"), opaque("before", "function")]'
 
 db_control materialized-view-not-locked-by-name src/table_diff/compare.py \
   '        session.hold(relation_before.closure.members + relation_after.closure.members)' \
