@@ -25,7 +25,6 @@ SCHEMA = "trust"
 def loader():
     with connect("fixture_loader") as connection:
         connection.execute(f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE")
-        connection.execute(f"DROP TYPE IF EXISTS public.trust_enum")
         connection.execute(f"CREATE SCHEMA {SCHEMA}")
         yield connection
         connection.execute(f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE")
@@ -62,19 +61,15 @@ OPAQUE_VIEWS = {
     "pg_class": ("SELECT oid::int AS id, relname::text AS v FROM pg_catalog.pg_class", ["system_relation"]),
     "information_schema": ("SELECT ordinal_position::int AS id, column_name::text AS v FROM information_schema.columns", ["system_relation"]),
     "cast to regclass": ("SELECT id, v::pg_catalog.regclass::text AS v FROM trust.cb", ["reg_type"]),
-    "cast to a user type": ("SELECT id, v::public.trust_enum::text AS v FROM trust.cb", ["type"]),
+    "cast to a user type": ("SELECT id, v::trust.te::text AS v FROM trust.cb", ["type"]),
 }
 
 
 @pytest.mark.parametrize("name", sorted(OPAQUE_VIEWS))
 def test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete(loader, name):
     view, expected = OPAQUE_VIEWS[name]
-    build(loader, "CREATE TYPE public.trust_enum AS ENUM ('a', 'b', 'c')", *BASE, f"CREATE VIEW trust.cv AS {view}")
-    try:
-        record = run("cv", "cref")
-    finally:
-        loader.execute("DROP VIEW trust.cv")
-        loader.execute("DROP TYPE public.trust_enum")
+    build(loader, "CREATE TYPE trust.te AS ENUM ('a', 'b', 'c')", *BASE, f"CREATE VIEW trust.cv AS {view}")
+    record = run("cv", "cref")
     assert record["complete"] is False and record["rows"] is None
     assert set(expected) <= set(classes(record)), (name, classes(record))
     assert classes(record, "after") == []
