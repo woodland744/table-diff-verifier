@@ -230,6 +230,11 @@ control rules-row-reclassified docs/comparison-rules.md \
 
 # Review round 3 (decision 0007): the read closure
 CHANGED='assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record'
+# The inheritance tree is found twice (the closure's edges, and the engine's own locks listed at validation): the control removes
+# both, because either alone still detects a child attached under a partition.
+mutate src/table_diff/catalog.py \
+  '        found.append(oid)' \
+  '        pass'
 db_control closure-omits-the-inheritance-tree src/table_diff/catalog.py \
   '    SELECT i.inhparent, i.inhrelid FROM pg_catalog.pg_inherits i
   ), members(oid) AS (' \
@@ -249,7 +254,7 @@ db_control opaque-rule-removed src/table_diff/compare.py \
   '        if opaque:' \
   '        if False:' \
   tests/test_closure.py::test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate \
-  'assert record["not_compared"] == [opaque("after", "function"), opaque("before", "function")]'
+  'assert {item["class"] for item in record["not_compared"] if item["side"] == "before"}'
 
 db_control materialized-view-not-locked-by-name src/table_diff/compare.py \
   '        session.hold({"before": relation_before.closure.members, "after": relation_after.closure.members})' \
