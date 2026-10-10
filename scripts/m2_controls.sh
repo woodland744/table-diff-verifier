@@ -162,9 +162,9 @@ db_control lock-wait-not-bounded-by-the-deadline src/table_diff/compare.py \
   tests/test_consistency.py::test_a_lock_that_is_not_released_before_the_deadline_is_a_time_out_not_an_error_and_never_identical \
   'assert not self.is_alive()'
 
-db_control post-run-validation-skipped src/table_diff/compare.py \
-  '        if record["rows"] is not None and not catalog.unchanged(connection, relations):' \
-  '        if False:' \
+db_control validation-skipped src/table_diff/compare.py \
+  '        session.validate(relations)' \
+  '        pass' \
   "tests/test_consistency.py::test_a_materialized_view_refreshed_during_the_run_is_detected_and_nothing_is_reported_as_final[vm]" \
   'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, False)'
 
@@ -252,7 +252,7 @@ db_control opaque-rule-removed src/table_diff/compare.py \
   'assert record["not_compared"] == [opaque("after", "function"), opaque("before", "function")]'
 
 db_control materialized-view-not-locked-by-name src/table_diff/compare.py \
-  '        session.hold(relation_before.closure.members + relation_after.closure.members)' \
+  '        session.hold({"before": relation_before.closure.members, "after": relation_after.closure.members})' \
   '        pass' \
   tests/test_closure.py::test_every_member_of_the_closure_is_locked_when_the_data_statements_start \
   'assert seen["members"] == ["c", "m", "p", "p1", "p11", "t", "v1", "v2", "v3"] and seen["unlocked"] == []'
@@ -274,6 +274,75 @@ clone_control case-data-edit-not-checked tests/infra/test_commit_order.sh \
   '' \
   'FAIL: control: an unlisted edit of case.json after the engine was not found' \
   bash tests/infra/test_commit_order.sh
+
+# Review round 4 (decision 0007 items 11 to 18): known-good lists, validation under the locks
+OPAQUE_ASSERT='assert set(expected) <= set(classes(record)), (name, classes(record))'
+db_control stable-functions-trusted src/table_diff/catalog.py \
+  "                WHEN p.provolatile = 'i' THEN NULL" \
+  "                WHEN p.provolatile IN ('i', 's') THEN NULL" \
+  "tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[to_regclass]" \
+  "$OPAQUE_ASSERT"
+
+db_control relations-named-by-the-rule-not-checked src/table_diff/catalog.py \
+  "':relid ([0-9]+)'" \
+  "':relidx ([0-9]+)'" \
+  "tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[pg_class]" \
+  'assert record["complete"] is False and record["rows"] is None'
+
+db_control rule-shape-not-guarded src/table_diff/catalog.py \
+  'WHERE n_func <> f_func OR n_op <> f_op OR n_agg <> f_agg OR n_win <> f_win OR unknown_field' \
+  'WHERE n_func <> f_func OR n_op <> f_op OR n_agg <> f_agg OR n_win <> f_win' \
+  "tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[tablesample]" \
+  'assert record["complete"] is False and record["rows"] is None'
+
+db_control an-audited-function-dropped-from-the-list src/table_diff/catalog.py \
+  '    "now()": "s",
+' \
+  '' \
+  "tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[now and the date family]" \
+  'assert record["not_compared"] == [] and record["complete"] is True and record["rows"] is not None, (name, record["not_compared"])'
+
+db_control validation-after-the-release src/table_diff/compare.py \
+  '        with psycopg.connect(self.connection.info.dsn, autocommit=True) as second:' \
+  '        self.finish()
+        time.sleep(0.5)
+        with psycopg.connect(self.connection.info.dsn, autocommit=True) as second:' \
+  tests/test_trust.py::test_an_attach_in_the_window_and_a_detach_queued_behind_the_engine_cannot_restore_the_recorded_state \
+  'assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record'
+
+db_control index-locks-reported-as-data src/table_diff/catalog.py \
+  '        if oid in recorded or kind in ("i", "I", "t"):' \
+  '        if oid in recorded:' \
+  tests/test_trust.py::test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not \
+  'assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]'
+
+db_control catalog-locks-reported-as-data src/table_diff/catalog.py \
+  '        if namespace is not None and (namespace == "information_schema" or namespace.startswith("pg_")):' \
+  '        if False:' \
+  tests/test_trust.py::test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not \
+  'assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]'
+
+db_control a-data-table-read-but-not-recorded-is-ignored src/table_diff/catalog.py \
+  '        found.append(oid)' \
+  '        pass' \
+  tests/test_trust.py::test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not \
+  'assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]'
+
+db_control a-member-the-role-cannot-lock-is-an-error src/table_diff/compare.py \
+  '                except psycopg.errors.InsufficientPrivilege:
+                    raise NotLockable(' \
+  '                except psycopg.errors.NotNullViolation:
+                    raise NotLockable(' \
+  tests/test_trust.py::test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_is_incomplete_not_an_error \
+  'record = run("vm", "cref")'
+
+db_control columns-not-fingerprinted src/table_diff/catalog.py \
+  "         (SELECT pg_catalog.md5(pg_catalog.string_agg(a.attnum::pg_catalog.text || ':' || a.attname::pg_catalog.text || ':'
+                                                       || a.atttypid::pg_catalog.text || ':' || a.atttypmod::pg_catalog.text, ',' ORDER BY a.attnum))
+            FROM pg_catalog.pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped)" \
+  "         (SELECT NULL::pg_catalog.text)" \
+  tests/test_trust.py::test_the_fingerprint_includes_the_columns_so_a_rename_swap_on_a_materialized_view_changes_it \
+  'assert closure() != before'
 
 # The replay: each planted rule error must make it disagree with a hand-written expectation
 control replay-ignores-char-padding oracle/replay.py \
