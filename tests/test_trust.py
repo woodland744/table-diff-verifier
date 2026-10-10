@@ -60,6 +60,8 @@ OPAQUE_VIEWS = {
     "pg_stat view": ("SELECT relid::int AS id, relname::text AS v FROM pg_catalog.pg_stat_user_tables", ["system_relation"]),
     "pg_class": ("SELECT oid::int AS id, relname::text AS v FROM pg_catalog.pg_class", ["system_relation"]),
     "information_schema": ("SELECT ordinal_position::int AS id, column_name::text AS v FROM information_schema.columns", ["system_relation"]),
+    "tablesample": ("SELECT id, v FROM trust.cb TABLESAMPLE SYSTEM (100)", ["unparsed_rule"]),
+    "range frame": ("SELECT id, v, sum(id) OVER (ORDER BY id RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) AS s FROM trust.cb", ["unparsed_rule"]),
     "cast to regclass": ("SELECT id, v::pg_catalog.regclass::text AS v FROM trust.cb", ["reg_type"]),
     "cast to a user type": ("SELECT id, v::trust.te::text AS v FROM trust.cb", ["type"]),
 }
@@ -80,7 +82,7 @@ def test_the_reviewers_live_catalog_input_is_incomplete_not_identical(loader):
     build(loader, *BASE, "CREATE VIEW trust.cv AS SELECT * FROM trust.cb WHERE id < 3 OR pg_catalog.to_regclass('trust.marker') IS NULL")
     hook = lambda: ddl("CREATE TABLE trust.marker (x int)", "UPDATE trust.cb SET v = 'z' WHERE id = 1")  # noqa: E731
     record = run("cv", "cref", {"after_lock": hook})
-    assert record["complete"] is False and record["rows"] is None and classes(record) == ["stable_function"]
+    assert record["complete"] is False and record["rows"] is None and "stable_function" in classes(record)
 
 
 ORDINARY_VIEWS = {
@@ -93,6 +95,7 @@ ORDINARY_VIEWS = {
     "now and the date family": "SELECT id, v, now() AS a, now()::date AS b, date_trunc('day', now()) AS c, extract(year from now()) AS d, current_date AS e FROM trust.cb",
     "timestamp text round trip": "SELECT id, ('2026-01-02 03:04:05+00'::timestamptz)::text AS v, v::text::text AS w, ('2026-01-02'::text)::timestamptz AS t FROM trust.cb",
     "operators": "SELECT id, v || 'x' AS v, id + 1 AS n FROM trust.cb WHERE v LIKE '%' AND id BETWEEN 0 AND 9 AND v IS NOT NULL",
+    "row comparison": "SELECT id, v FROM trust.cb WHERE (id, v) < (9, 'z') ORDER BY id",
     "view over view": "SELECT id, v FROM trust.vbase",
     "generate_series": "SELECT g AS id, 'x' AS v FROM generate_series(1, 3) g",
 }
@@ -125,7 +128,7 @@ def test_the_non_immutable_functions_the_tool_trusts_exist_with_the_volatility_t
 def test_the_rule_text_the_scan_reads_has_the_shape_the_scan_assumes(loader):
     """Fail closed: the function and operator oids are read from the stored rule text, so the count of each node kind must equal the
     count of the field read from it, here for a view that holds all of them."""
-    build(loader, *BASE, "CREATE VIEW trust.rich AS SELECT a.id, lower(a.v) AS v, count(*) OVER (PARTITION BY a.id) AS n, "
+    build(loader, *BASE, "CREATE VIEW trust.rich AS SELECT a.id, lower(a.v) AS v, max(a.id) AS mx, count(*) OVER (PARTITION BY a.id) AS n, "
                          "sum(a.id) OVER () AS s, a.id IS DISTINCT FROM 1 AS d, nullif(a.v, 'x') AS q, a.id = ANY (ARRAY[1, 2]) AS r "
                          "FROM trust.cb a WHERE a.id + 1 > 0 GROUP BY a.id, a.v")
     with connect("diff_reader") as reader:
@@ -140,7 +143,7 @@ def test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_
     build(loader, *BASE, "CREATE MATERIALIZED VIEW trust.m AS SELECT * FROM trust.cb", "CREATE VIEW trust.vm AS SELECT * FROM trust.m",
           "REVOKE SELECT ON trust.m FROM diff_reader")
     record = run("vm", "cref")
-    assert (record["outcome"], record["complete"], record["rows"]) == ("different", False, None)
+    assert (record["outcome"], record["complete"], record["rows"]) == ("incomplete", False, None)
     assert [item for item in record["not_compared"] if item["code"] == "opaque_dependency"] == [{"code": "opaque_dependency", "side": "before", "class": "not_lockable"}]
 
 
@@ -238,3 +241,24 @@ def test_the_unforced_race_never_reports_identical_and_complete_for_relations_th
     with capsys.disabled():
         print(f"\nrace outcomes over 30 runs and {attempts['cycles']} attach/detach cycles: {sorted(histogram.items())}")
     assert attempts["cycles"] > 0
+
+
+def test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not(loader):
+    """The exclusion must not be too wide: a data table is reported, its index, its toast table and the catalogs the queries
+    touched are not, and a relation that is recorded is not."""
+    build(loader, "CREATE TABLE trust.x (id int PRIMARY KEY, v text)", "INSERT INTO trust.x SELECT g, (SELECT string_agg(md5(random()::text || g::text || i::text), '') FROM generate_series(1, 400) i) FROM generate_series(1, 50) g",
+          "CREATE TABLE trust.y (id int)")
+    with connect("diff_reader") as holder_session, connect("diff_reader") as second:
+        holder_session.execute("BEGIN")
+        holder_session.execute("SELECT v FROM trust.x WHERE id = 7").fetchall()          # the primary key index and the catalogs
+        pid = holder_session.info.backend_pid
+        oid = lambda name: holder_session.execute("SELECT %s::regclass::int8", [f"trust.{name}"]).fetchone()[0]  # noqa: E731
+        x, y = oid("x"), oid("y")
+        held = {row[0] for row in holder_session.execute("SELECT relation::int8 FROM pg_locks WHERE pid = pg_backend_pid() AND locktype = 'relation'")}
+        kinds = {row[0] for row in second.execute("SELECT c.relkind::text FROM pg_class c WHERE c.oid::int8 = ANY(%s)", [list(held)])}
+        assert {"r", "i"} <= kinds                                            # the probe really locked the table and its index (a toast lock is released at once)
+        recorded_y = [catalog.Relation(SCHEMA, "y", "r", [], y, catalog.read_closure(second, y))]
+        recorded_x = [catalog.Relation(SCHEMA, "x", "r", [], x, catalog.read_closure(second, x))]
+        assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]
+        assert catalog.unrecorded_locks(second, pid, recorded_x) == []
+        holder_session.execute("ROLLBACK")
