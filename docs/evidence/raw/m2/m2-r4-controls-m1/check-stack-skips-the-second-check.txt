@@ -1,0 +1,6 @@
+FAIL: unexpected sequence (exit 0): stack up;facts F;docker exec proj-dev-stack python scripts/check_compose.py --facts F --repo .;docker exec proj-dev-stack env X=1 python -m pytest;stack down;
+ok: without work there is one check
+ok: failing work fails the script, skips the second check and still removes the stack
+ok: a failing first check skips the work and still removes the stack
+FAIL: second-check-fails sequence (exit 0): stack up;facts F;docker exec proj-dev-stack python scripts/check_compose.py --facts F --repo .;docker exec proj-dev-stack python -m pytest;stack down;
+test_check_stack: 2 failure(s)

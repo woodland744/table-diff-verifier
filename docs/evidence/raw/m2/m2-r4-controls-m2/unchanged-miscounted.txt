@@ -1,0 +1,59 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-value-changed] _
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x78d9dd651cd0>
+loaded = True, name = 'matrix-int4-value-changed'
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_the_engine_equals_the_hand_written_expectation_and_loses_nothing(reader, loaded, name):
+        record, before, after = engine(reader, name)
+>       assert_partitions(record, reader, before, after)
+
+tests/test_cases_engine.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+connection = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x78d9dd651cd0>
+before = ('matrix-int4-value-changed', 'before')
+after = ('matrix-int4-value-changed', 'after')
+
+    def assert_partitions(record, connection, before, after):
+        """The structural guard: nothing is silently dropped. The row classes add up to each relation's own count(*), the
+        column classes are disjoint and cover every column of both relations, and the outcome follows from the counts."""
+        from psycopg import sql
+    
+        rows = record["rows"]
+        for side, name in (("before", before), ("after", after)):
+            total = connection.execute(sql.SQL("SELECT count(*) FROM {}.{}").format(sql.Identifier(name[0]), sql.Identifier(name[1]))).fetchone()[0]
+            only = rows["only_" + side]
+            classes = (rows["paired"] + only + rows["duplicate_rows"][side] + rows["withheld_by_other_side"][side]
+                       + rows["null_key_rows"][side])
+            assert rows[side] == total == classes, (side, rows)
+>       assert rows["paired"] == rows["unchanged"] + rows["changed"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/engine_helpers.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-value-changed]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 2.06s

@@ -1,0 +1,1 @@
+>       assert (record["outcome"], record["complete"], record["rows"]["before"], record["rows"]["after"], record["rows"]["paired"]) == ("identical", True, 1, 1, 1)

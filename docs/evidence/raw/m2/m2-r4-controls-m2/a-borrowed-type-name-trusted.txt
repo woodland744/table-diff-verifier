@@ -1,0 +1,41 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_______ test_a_user_type_that_borrows_a_builtin_name_is_not_the_builtin ________
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7e0c8cad2a80>
+probe = 'catalog_probe'
+
+    def test_a_user_type_that_borrows_a_builtin_name_is_not_the_builtin(reader, probe):
+        column = next(c for c in catalog.read_relation(reader, probe, "wide").columns if c.name == "c_user")
+>       assert column.type_name == "text" and column.type_schema == probe and rules.family_of(column) is None
+E       AssertionError: assert ('text' == 'text'
+E         
+E           text and 'catalog_probe' == 'catalog_probe'
+E         
+E           catalog_probe and 'text' is None)
+E        +  where 'text' = <function family_of at 0x7e0c8c9b6e80>(Column(name='c_user', formatted='catalog_probe.text', type_name='text', type_schema='catalog_probe', type_kind='e'))
+E        +    where <function family_of at 0x7e0c8c9b6e80> = rules.family_of
+
+tests/test_catalog.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_catalog.py::test_a_user_type_that_borrows_a_builtin_name_is_not_the_builtin
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.15s

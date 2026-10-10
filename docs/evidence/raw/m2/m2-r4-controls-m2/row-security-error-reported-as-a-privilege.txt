@@ -1,0 +1,48 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t123922z-cf1e61-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+________________ test_forced_row_level_security_is_refused_too _________________
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7926d7809190>
+
+    def test_forced_row_level_security_is_refused_too(loader):
+>       refused_by_row_security(*rls_pair(loader, policy="id = 1", force=True))
+
+tests/test_consistency.py:273: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+before = ('consistency', 'b'), after = ('consistency', 'a')
+
+    def refused_by_row_security(before, after):
+        with connect("diff_reader") as reader:
+            with pytest.raises(EngineError) as caught:
+                compare.compare(reader, before, after, ["id"])
+            assert reader.info.transaction_status.name == "IDLE"
+>       assert (caught.value.role, caught.value.code) == ("database", "row_security") and SCHEMA not in str(caught.value)
+E       AssertionError: assert (('database', ...ssion_denied') == ('database', 'row_security')
+E         
+E         At index 1 diff: 'permission_denied' != 'row_security'
+E         Use -v to get more diff)
+
+tests/test_consistency.py:261: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_consistency.py::test_forced_row_level_security_is_refused_too
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.20s

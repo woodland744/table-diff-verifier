@@ -1,0 +1,18 @@
+# generated at 07db6cf418d097eaf7f0efdbd0ddea84c23c26c1 by: git log --reverse --format='%h %s' 259c66e..07db6cf
+893103e test(m2-r4): known-good lists for functions and relations, validation under the locks, the unforced race (red until the fixes)
+09b84da test(m2-r4): the enum lives in the test schema
+def3880 docs(m2-r4): section 7 and decision 0007 for the known-good lists, validation under the locks and the coverage table
+6cea678 fix(m2-r4): allowlists for functions and relations, validation before the locks are released, columns in the fingerprint, not_lockable
+a60c2eb test(m2-r4): controls for the round-4 rules; the allowlist names the rules update
+121392b test(m2-r4): a control target follows the renamed code
+05cdfa9 test(m2-r4): two controls re-aimed (the tree is found by two layers; both are removed)
+07db6cf test(m2-r4): the control-target check knows a bare mutation before a control
+
+== allowlist (tests/infra/commit_order_allowlist.txt)
+d31fe05 The engine commit also edited docs/comparison-rules.md (one sentence on excluded key columns) and decision 12's timetz test wording; found by the M2 review (P3-4), accepted after checking that no expected value changed.
+170bf98 M2 review round 2: section 7 lists every way a read is narrowed or shifted, and section 4 keeps counts that prove a difference across a time-out (product decision); no expected.json or matrix.tsv line is affected (the timeout cases are tests, not expectations).
+2f180305d Removal of the dead differs() from the replay (M2 review P3-5): behaviour-preserving, the 332-case replay and the oracle content walk are unchanged.
+24a666cc7 Rules section 7, foreign-table row: says the tool refuses them by construction and why no test exercises it (wording only; no expected value, no engine change).
+beae41402 Rules section 7 table normalised to three columns so every row carries a status the new pin test reads (format only; no expected value, no engine change).
+9f67a688e Rules section 7 rewritten around the read closure (round 3): a documentation change with decision 0007; no expected.json or matrix.tsv line is affected.
+def3880d1 Rules section 7 and decision 0007 updated for round 4 (known-good lists, validation under the locks): documentation only; no expected.json, matrix.tsv or case.json line is affected.

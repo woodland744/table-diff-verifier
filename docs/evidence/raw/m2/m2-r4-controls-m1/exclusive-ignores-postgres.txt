@@ -1,0 +1,8 @@
+ok: a free run logs its output and counts dev's limits
+ok: the command's exit status is passed through
+ok: a held lock refuses (exit 3), and a forged holder cannot skip it
+ok: a nested call runs under the outer lock
+FAIL: expected exit 3, got 0: should-not-run
+budget: 2.00 CPUs and 2048 MiB with the start (budget 3.00 CPUs, 5120 MiB)
+log: /work/projects/tdv-r4-clone-20261208T123317Z/docs/evidence/raw/scratch.aR8rb7/repo/docs/evidence/raw/exclusive-selftest-20261208T125014Z.log
+exit: 0

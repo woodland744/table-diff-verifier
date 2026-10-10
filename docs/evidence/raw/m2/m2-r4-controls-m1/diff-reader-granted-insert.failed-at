@@ -1,0 +1,2 @@
+>       assert refused(reader, statement) == INSUFFICIENT_PRIVILEGE
+>       with pytest.raises(psycopg.Error) as caught:
