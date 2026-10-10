@@ -187,7 +187,7 @@ db_control search-path-left-to-the-role src/table_diff/compare.py \
   'record = compare.compare(shadowed, before, after, ["id"])'
 
 db_control counts-dropped-when-the-examples-time-out src/table_diff/compare.py \
-  '            return final_record(classes, counts, changed, None, True), classes, relations' \
+  '            examples, timed_out = None, True' \
   '            return unfinished_record(classes, ["timed_out"], True), classes, relations' \
   tests/test_consistency.py::test_counts_that_already_prove_a_difference_survive_a_time_out_in_the_examples \
   'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)'
