@@ -28,6 +28,7 @@ for script in scripts/m1_controls.sh scripts/m2_controls.sh scripts/m3_controls.
   committed_control() { control "$@"; }
   db_control() { control "$@"; }
   run_control() { control "$@"; }
+  mutate() { control mutate "$@"; }
   # the variables the scripts use in their arguments
   facts=facts compose_env=()
   body=$(sed -n '/^controls_setup/,$p' "$script" | sed '1d' | grep -v 'failures\|^echo')
