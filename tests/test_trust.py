@@ -73,7 +73,7 @@ def test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete(
     build(loader, "CREATE TYPE trust.te AS ENUM ('a', 'b', 'c')", *BASE, f"CREATE VIEW trust.cv AS {view}")
     record = run("cv", "cref")
     assert record["complete"] is False and record["rows"] is None
-    assert set(expected) <= set(classes(record)), (name, classes(record))
+    assert classes(record) == sorted(expected), (name, classes(record))
     assert classes(record, "after") == []
 
 
