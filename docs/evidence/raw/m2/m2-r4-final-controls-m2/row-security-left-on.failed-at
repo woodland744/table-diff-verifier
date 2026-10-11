@@ -1,0 +1,2 @@
+>       refused_by_row_security(*rls_pair(loader, policy="id = 1"))
+>           with pytest.raises(EngineError) as caught:
