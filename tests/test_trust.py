@@ -57,7 +57,7 @@ OPAQUE_VIEWS = {
     "concat": ("SELECT id, pg_catalog.concat(v, 'x') AS v FROM trust.cb", ["stable_function"]),
     "statement_timestamp": ("SELECT id, v FROM trust.cb WHERE pg_catalog.statement_timestamp() > '2000-01-01'::timestamptz", ["stable_function"]),
     "random": ("SELECT id, v FROM trust.cb WHERE random() < 2", ["volatile_function"]),
-    "pg_stat view": ("SELECT relid::int AS id, relname::text AS v FROM pg_catalog.pg_stat_user_tables", ["stable_function", "system_relation"]),
+    "pg_stat view": ("SELECT relid::int AS id, relname::text AS v FROM pg_catalog.pg_stat_user_tables", ["stable_function", "system_relation", "type"]),
     "pg_class": ("SELECT oid::int AS id, relname::text AS v FROM pg_catalog.pg_class", ["system_relation"]),
     "information_schema": ("SELECT ordinal_position::int AS id, column_name::text AS v FROM information_schema.columns", ["function", "reg_type", "stable_function", "system_relation", "type"]),
     "tablesample": ("SELECT id, v FROM trust.cb TABLESAMPLE SYSTEM (100)", ["unparsed_rule"]),

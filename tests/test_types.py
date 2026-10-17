@@ -58,7 +58,7 @@ def test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_win
     build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", "CREATE TABLE types.eb (id int, e types.e)", "INSERT INTO types.eb VALUES (1, 'a')",
           "CREATE VIEW types.ev AS SELECT id, e::text AS v FROM types.eb", "CREATE TABLE types.eref (id int, v text)", "INSERT INTO types.eref VALUES (1, 'b')")
     hook = lambda: ddl("UPDATE types.eb SET e = 'c' WHERE id = 1", "ALTER TYPE types.e RENAME VALUE 'a' TO 'b'")  # noqa: E731
-    record = run("ev", "eref", {"after_lock": hook})
+    record = run("ev", "eref", {"after_catalog": hook})
     assert final_state("SELECT (SELECT v FROM types.ev WHERE id = 1), (SELECT v FROM types.eref WHERE id = 1)") == ("c", "b")
     refused(record, "before", "type")
 
@@ -70,7 +70,7 @@ def test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_w
           "INSERT INTO types.rref VALUES (1, '{types.x2}')")
     hook = lambda: ddl("UPDATE types.rb SET r = ARRAY['types.y'::regclass] WHERE id = 1", "ALTER TABLE types.x2 RENAME TO x9",  # noqa: E731
                        "ALTER TABLE types.x1 RENAME TO x2")
-    record = run("rv", "rref", {"after_lock": hook})
+    record = run("rv", "rref", {"after_catalog": hook})
     assert final_state("SELECT (SELECT v FROM types.rv WHERE id = 1), (SELECT v FROM types.rref WHERE id = 1)") == ("{types.y}", "{types.x2}")
     refused(record, "before", "reg_type")
 
@@ -111,7 +111,9 @@ def test_a_view_that_passes_an_enum_column_through_is_opaque_the_cost_of_failing
     """The rule cannot tell a column that is passed through from one that is coerced to text, so it refuses both (decision 0008)."""
     build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", "CREATE TABLE types.eb (id int, e types.e)", "INSERT INTO types.eb VALUES (1, 'a')",
           "CREATE VIEW types.ev AS SELECT id, e FROM types.eb", "CREATE TABLE types.ref (id int, e types.e)", "INSERT INTO types.ref VALUES (1, 'a')")
-    refused(run("ev", "ref"), "before", "type")
+    record = run("ev", "ref")
+    assert (record["outcome"], record["complete"], record["rows"]) == ("incomplete", False, None)
+    assert opaque_items(record) == [{"code": "opaque_dependency", "side": "before", "class": "type"}]
 
 
 def test_a_table_with_an_enum_column_is_not_a_view_and_is_still_complete(loader):
@@ -154,8 +156,12 @@ def test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited():
     assert stable_but_audited == EXPECTED_AUDITED, stable_but_audited
 
 
-EXPECTED_OPAQUE = []     # filled from the live catalog before the fix is written (see the red run)
-EXPECTED_AUDITED = []
+EXPECTED_OPAQUE = ["aclitem", "anyarray", "anycompatiblearray", "anycompatiblemultirange", "anycompatiblerange", "anyenum", "anymultirange",
+                   "anyrange", "money", "regclass", "regcollation", "regconfig", "regdictionary", "regnamespace", "regoper", "regoperator",
+                   "regproc", "regprocedure", "regrole", "regtype", "xml"]
+EXPECTED_AUDITED = ["date", "datemultirange", "daterange", "int4multirange", "int4range", "int8multirange", "int8range", "interval",
+                    "nummultirange", "numrange", "record", "time", "timestamp", "timestamptz", "timetz", "tsmultirange", "tsrange",
+                    "tstzmultirange", "tstzrange"]
 
 
 # --- the three round-4 follow-ups that are cheap ---------------------------------------------------------------------------------------
