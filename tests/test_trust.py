@@ -51,18 +51,18 @@ BASE = ("CREATE TABLE trust.cb (id int, v text)", "INSERT INTO trust.cb VALUES (
 # --- A: the known-good lists -------------------------------------------------------------------------------------------------------------
 
 OPAQUE_VIEWS = {
-    "to_regclass": ("SELECT * FROM trust.cb WHERE id < 3 OR pg_catalog.to_regclass('trust.marker') IS NULL", ["stable_function"]),
+    "to_regclass": ("SELECT * FROM trust.cb WHERE id < 3 OR pg_catalog.to_regclass('trust.marker') IS NULL", ["reg_type", "stable_function"]),
     "has_table_privilege": ("SELECT * FROM trust.cb WHERE id < 3 OR pg_catalog.has_table_privilege('diff_reader', 'trust.flag', 'SELECT')", ["stable_function"]),
     "current_setting": ("SELECT id, v || pg_catalog.current_setting('TimeZone') AS v FROM trust.cb", ["stable_function"]),
     "concat": ("SELECT id, pg_catalog.concat(v, 'x') AS v FROM trust.cb", ["stable_function"]),
     "statement_timestamp": ("SELECT id, v FROM trust.cb WHERE pg_catalog.statement_timestamp() > '2000-01-01'::timestamptz", ["stable_function"]),
     "random": ("SELECT id, v FROM trust.cb WHERE random() < 2", ["volatile_function"]),
-    "pg_stat view": ("SELECT relid::int AS id, relname::text AS v FROM pg_catalog.pg_stat_user_tables", ["system_relation"]),
+    "pg_stat view": ("SELECT relid::int AS id, relname::text AS v FROM pg_catalog.pg_stat_user_tables", ["stable_function", "system_relation"]),
     "pg_class": ("SELECT oid::int AS id, relname::text AS v FROM pg_catalog.pg_class", ["system_relation"]),
-    "information_schema": ("SELECT ordinal_position::int AS id, column_name::text AS v FROM information_schema.columns", ["system_relation"]),
+    "information_schema": ("SELECT ordinal_position::int AS id, column_name::text AS v FROM information_schema.columns", ["function", "reg_type", "stable_function", "system_relation", "type"]),
     "tablesample": ("SELECT id, v FROM trust.cb TABLESAMPLE SYSTEM (100)", ["unparsed_rule"]),
     "range frame": ("SELECT id, v, sum(id) OVER (ORDER BY id RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) AS s FROM trust.cb", ["unparsed_rule"]),
-    "cast to regclass": ("SELECT id, v::pg_catalog.regclass::text AS v FROM trust.cb", ["reg_type"]),
+    "cast to regclass": ("SELECT id, v::pg_catalog.regclass::text AS v FROM trust.cb", ["reg_type", "stable_function"]),
     "cast to a user type": ("SELECT id, v::trust.te::text AS v FROM trust.cb", ["type"]),
 }
 

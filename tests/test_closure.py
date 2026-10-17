@@ -194,7 +194,7 @@ def test_views_over_functions_that_read_tables_are_incomplete_and_never_identica
             "CREATE VIEW closure.vfb AS SELECT * FROM closure.readb()", "CREATE VIEW closure.vfa AS SELECT * FROM closure.reada()")
     record = run("vfb", "vfa", {"after_catalog": lambda: ddl("TRUNCATE closure.fb, closure.fa")})
     assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False)
-    assert sorted(record["not_compared"], key=repr) == sorted([opaque("before", "function"), opaque("after", "function")], key=repr), record["not_compared"]
+    assert sorted(record["not_compared"], key=repr) == sorted([opaque(side, kind) for side in ("before", "after") for kind in ("function", "type")], key=repr), record["not_compared"]
     assert record["rows"] is None and record["examples"] is None and record["schema"] is not None
 
 

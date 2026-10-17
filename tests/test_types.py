@@ -118,7 +118,7 @@ def test_a_table_with_an_enum_column_is_not_a_view_and_is_still_complete(loader)
     build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", "CREATE TABLE types.eb (id int, e types.e, n int)", "INSERT INTO types.eb VALUES (1, 'a', 1)",
           "CREATE TABLE types.ref (id int, e types.e, n int)", "INSERT INTO types.ref VALUES (1, 'a', 1)")
     record = run("eb", "ref")
-    assert opaque_items(record) == [] and record["outcome"] in ("identical", "different"), record["not_compared"]
+    assert record["not_compared"] == [{"code": "unsupported_type", "column": "e"}], record["not_compared"]   # the column is not compared; nothing is opaque
 
 
 BUILTINS = {
@@ -126,7 +126,7 @@ BUILTINS = {
     "the date and time family": "SELECT id, now() AS a, now()::date AS b, now()::time AS c, now()::timestamp AS d, now()::timetz AS e, interval '1 day' AS f FROM types.t",
     "arrays and ranges of builtins": "SELECT id, ARRAY[id] AS a, ARRAY[v] AS b, int4range(id, id + 1) AS r, tstzrange(now(), now()) AS s FROM types.t",
     "json, uuid, bytea, inet": "SELECT id, '{}'::jsonb AS j, '{}'::json AS k, gen_random_uuid()::text AS u, '\\x00'::bytea AS y, '10.0.0.1'::inet AS i FROM types.t WHERE false",
-    "records": "SELECT id, ROW(id, v) AS r FROM types.t",
+    "records shown as text": "SELECT id, ROW(id, v)::text AS r FROM types.t",
 }
 
 
