@@ -79,7 +79,7 @@ more than that.
     `age`, the `timezone(...)` family, `to_timestamp`, `to_date`, `make_timestamptz`, `clock_timestamp`, `timeofday`.
     `SQLValueFunction` nodes (`current_date`, `current_timestamp`, `current_user`, `current_schema`) have no function oid and are
     fixed per transaction or session under the pinned settings.
-12. **Types and shape.** A cast to a `reg*` type (`:vartype`, `:consttype`, `:resulttype`, `:funcresulttype`, `:aggtype` naming
+12. **Types and shape.** (The type part is superseded by decision 0008, round 5: `:vartype` is not exempt inside a view.) A cast to a `reg*` type (`:vartype`, `:consttype`, `:resulttype`, `:funcresulttype`, `:aggtype` naming
     one) reads the live catalog: `reg_type`. A `:consttype`, `:resulttype`, `:funcresulttype` or `:aggtype` outside `pg_catalog`
     (an enum cast, a function returning a composite): `type`. A plain column of a user type (`:vartype`) is not opaque: such
     columns are not compared. The scan is fail-closed: per rule, the count of each node kind (`FUNCEXPR`, the four operator kinds,
