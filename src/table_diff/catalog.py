@@ -101,8 +101,26 @@ RULE_SHAPES = "".join((CLOSURE_MEMBERS, RULES, r"""
   UNION ALL SELECT 'winfnoid', COALESCE(pg_catalog.sum(n_win), 0)::pg_catalog.int8, COALESCE(pg_catalog.sum(f_win), 0)::pg_catalog.int8 FROM rules"""))
 REG_TYPES = ("regclass", "regtype", "regproc", "regprocedure", "regoper", "regoperator", "regconfig", "regdictionary", "regnamespace",
              "regrole", "regcollation")
+# The input and output functions that are not immutable and yet are fixed for the transaction under the settings the engine pins
+# (TimeZone = UTC, DateStyle, IntervalStyle; nothing else enters them), or that only hand each element to the
+# element type's own functions (array, record, range, multirange): the elements are resolved and checked on their own.
+AUDITED_IO = frozenset({
+    "date_in", "date_out", "time_in", "time_out", "timetz_in", "timetz_out", "timestamp_in", "timestamp_out",
+    "timestamptz_in", "timestamptz_out", "interval_in", "interval_out",
+    "array_in", "array_out", "record_in", "record_out", "range_in", "range_out", "multirange_in", "multirange_out",
+})
+# A type is transparent (its value is read as stored and its text form does not read the catalog or the session) if
+#  - it is a domain, a composite or an array: a container, whose parts are resolved and judged on their own; or
+#  - it is a pg_catalog type whose input and output functions are each immutable or on AUDITED_IO.
+# An enum, a user base type, a range of a user subtype, and the stable-output pg_catalog types (money, aclitem, xml, the reg*
+# family) are not. `ty` is the pg_type row; one %s: the audited names.
+TRANSPARENT_TYPE = """(ty.typtype IN ('d', 'c') OR (ty.typcategory = 'A' AND ty.typinput = 'pg_catalog.array_in'::pg_catalog.regproc)
+      OR (ty.typnamespace = 'pg_catalog'::pg_catalog.regnamespace AND ty.typtype IN ('b', 'p', 'r', 'm')
+          AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_proc p WHERE p.oid IN (ty.typinput, ty.typoutput)
+                          AND p.provolatile <> 'i' AND p.proname::pg_catalog.text <> ALL(%s::pg_catalog.text[]))))"""
 OPAQUE = "".join((CLOSURE_MEMBERS, RULES, r"""
-  , operators AS (
+  , regs(oid) AS (SELECT pg_catalog.unnest(%s::pg_catalog.int8[])::pg_catalog.oid),
+  operators AS (
     SELECT (f.x)[1]::pg_catalog.oid AS oid FROM rules CROSS JOIN LATERAL
       pg_catalog.regexp_matches(rules.t, ':(?:opno|sortop|eqop) ([0-9]+)', 'g') AS f(x)
     UNION
@@ -113,9 +131,26 @@ OPAQUE = "".join((CLOSURE_MEMBERS, RULES, r"""
       pg_catalog.regexp_matches(rules.t, ':(?:funcid|aggfnoid|opfuncid|winfnoid|hashfuncid|negfuncid) ([0-9]+)', 'g') AS f(x)
     UNION
     SELECT o.oprcode::pg_catalog.oid FROM operators JOIN pg_catalog.pg_operator o ON o.oid = operators.oid
-  ), typerefs AS (
-    SELECT (f.x)[2]::pg_catalog.oid AS oid, (f.x)[1] AS field FROM rules CROSS JOIN LATERAL
-      pg_catalog.regexp_matches(rules.t, ':(vartype|consttype|resulttype|funcresulttype|aggtype) ([0-9]+)', 'g') AS f(x)
+  ), typeroots AS (
+    -- every field of the rule that holds a type: `:vartype`, `:consttype`, `:resulttype`, `:casetype`, `:row_typeid`, ... and the
+    -- lists (`:aggargtypes (o 25 23)`); a field that merely ends in `typmod` is not one
+    SELECT pg_catalog.lower((f.x)[1]) AS field, (f.x)[2]::pg_catalog.oid AS oid FROM rules CROSS JOIN LATERAL
+      pg_catalog.regexp_matches(rules.t, ':([A-Za-z_]*(?:type|typeid)) ([0-9]+)', 'gi') AS f(x)
+    UNION
+    SELECT pg_catalog.lower((f.x)[1]), u.o::pg_catalog.oid FROM rules CROSS JOIN LATERAL
+      pg_catalog.regexp_matches(rules.t, ':([A-Za-z_]*types) \(o ([0-9 ]+)\)', 'gi') AS f(x)
+      CROSS JOIN LATERAL pg_catalog.unnest(pg_catalog.string_to_array((f.x)[2], ' ')) AS u(o)
+  ), reached(oid) AS (
+    -- the roots and, recursively, what a value of such a type contains: a domain's base type, an array's element, a range's
+    -- subtype, a composite's attribute types
+    SELECT oid FROM typeroots
+    UNION
+    SELECT c.child FROM reached r JOIN pg_catalog.pg_type t ON t.oid = r.oid CROSS JOIN LATERAL (
+        SELECT t.typbasetype WHERE t.typtype = 'd'
+        UNION ALL SELECT t.typelem WHERE t.typcategory = 'A' AND t.typelem <> 0
+        UNION ALL SELECT g.rngsubtype FROM pg_catalog.pg_range g WHERE g.rngtypid = t.oid OR g.rngmultitypid = t.oid
+        UNION ALL SELECT a.atttypid FROM pg_catalog.pg_attribute a WHERE t.typtype = 'c' AND a.attrelid = t.typrelid AND a.attnum > 0 AND NOT a.attisdropped
+      ) AS c(child) WHERE c.child <> 0
   )
   SELECT DISTINCT cls FROM (
     SELECT CASE WHEN p.pronamespace <> 'pg_catalog'::pg_catalog.regnamespace THEN 'function'
@@ -127,11 +162,13 @@ OPAQUE = "".join((CLOSURE_MEMBERS, RULES, r"""
     SELECT 'operator' FROM operators JOIN pg_catalog.pg_operator o ON o.oid = operators.oid
       WHERE o.oprnamespace <> 'pg_catalog'::pg_catalog.regnamespace
     UNION ALL
-    SELECT 'reg_type' FROM typerefs t JOIN pg_catalog.pg_type ty ON ty.oid = t.oid
-      WHERE ty.typnamespace = 'pg_catalog'::pg_catalog.regnamespace AND ty.typname::pg_catalog.text = ANY(%s::pg_catalog.text[])
+    SELECT 'reg_type' FROM reached r WHERE r.oid IN (SELECT oid FROM regs)
     UNION ALL
-    SELECT 'type' FROM typerefs t JOIN pg_catalog.pg_type ty ON ty.oid = t.oid
+    SELECT 'type' FROM typeroots t JOIN pg_catalog.pg_type ty ON ty.oid = t.oid
       WHERE t.field <> 'vartype' AND ty.typnamespace <> 'pg_catalog'::pg_catalog.regnamespace
+    UNION ALL
+    SELECT 'type' FROM reached r JOIN pg_catalog.pg_type ty ON ty.oid = r.oid
+      WHERE ty.oid NOT IN (SELECT oid FROM regs) AND NOT """, TRANSPARENT_TYPE, r"""
     UNION ALL
     SELECT 'relkind_' || c.relkind::pg_catalog.text FROM members m JOIN pg_catalog.pg_class c ON c.oid = m.oid
       WHERE c.relkind NOT IN ('r', 'p', 'v', 'm')
@@ -146,6 +183,9 @@ OPAQUE = "".join((CLOSURE_MEMBERS, RULES, r"""
     UNION ALL
     SELECT 'unparsed_rule' FROM rules WHERE n_func <> f_func OR n_op <> f_op OR n_agg <> f_agg OR n_win <> f_win OR unknown_field
   ) q WHERE cls IS NOT NULL ORDER BY 1"""))
+REG_OIDS = "SELECT pg_catalog.to_regtype('pg_catalog.' || n)::pg_catalog.int8 FROM pg_catalog.unnest(%s::pg_catalog.text[]) AS n"
+CATALOG_TYPES = "".join(("SELECT ty.typname::pg_catalog.text FROM pg_catalog.pg_type ty WHERE ty.typnamespace = 'pg_catalog'::pg_catalog.regnamespace AND ",
+                         TRANSPARENT_TYPE, " = %s ORDER BY 1"))
 ROW_SECURITY = "SELECT pg_catalog.bool_or(relrowsecurity OR relforcerowsecurity) FROM pg_catalog.pg_class WHERE oid::pg_catalog.int8 = ANY(%s::pg_catalog.int8[])"
 HELD_LOCKS = """SELECT relation::pg_catalog.int8 FROM pg_catalog.pg_locks WHERE locktype = 'relation' AND pid = pg_catalog.pg_backend_pid()
                 AND mode = 'AccessShareLock' AND database = (SELECT oid FROM pg_catalog.pg_database WHERE datname = pg_catalog.current_database())"""
@@ -174,8 +214,19 @@ def read_closure(connection, oid):
     """The read closure of a relation as the statement's snapshot sees it."""
     members = tuple(Member(row[0], row[1], row[2], row[3], row[4], row[5], tuple(row[6] or ()), row[7]) for row in
                     connection.execute(CLOSURE, [oid]).fetchall())
-    opaque = tuple(row[0] for row in connection.execute(OPAQUE, [oid, sorted(TRUSTED_NON_IMMUTABLE), list(REG_TYPES)]).fetchall())
+    params = [oid, list(reg_oids(connection)), sorted(TRUSTED_NON_IMMUTABLE), sorted(AUDITED_IO)]
+    opaque = tuple(row[0] for row in connection.execute(OPAQUE, params).fetchall())
     return Closure(members, opaque)
+
+
+def reg_oids(connection):
+    """The oids of the reg* types, resolved in pg_catalog (never matched by the name a type happens to have)."""
+    return tuple(row[0] for row in connection.execute(REG_OIDS, [list(REG_TYPES)]).fetchall() if row[0] is not None)
+
+
+def pg_catalog_types(connection, transparent):
+    """The pg_catalog types that are (or are not) transparent, for the audit test that pins them."""
+    return connection.execute(CATALOG_TYPES, [sorted(AUDITED_IO), transparent]).fetchall()
 
 
 def has_row_security(connection, oids):
@@ -207,6 +258,15 @@ def unrecorded_locks(connection, backend_pid, relations):
     return found
 
 
+def missing_locks(connection, backend_pid, relations):
+    """The members of the recorded closures that can be locked (tables, partitioned tables, views, materialized views) that the
+    backend does not hold a lock on, as `pg_locks` lists it: the check that a list of locks that is wrong or empty (another
+    pid, another server) cannot make `unrecorded_locks` pass for lack of anything to report."""
+    wanted = {m.oid for relation in relations for m in relation.closure.members if m.kind in ("r", "p", "v", "m")}
+    held = {row[0] for row in connection.execute(UNRECORDED_LOCKS, [backend_pid]).fetchall()}
+    return sorted(wanted - held)
+
+
 def held_locks(connection):
     """The oids of the relations this backend holds an ACCESS SHARE lock on."""
     return {row[0] for row in connection.execute(HELD_LOCKS).fetchall()}
@@ -215,6 +275,7 @@ def held_locks(connection):
 def unchanged(connection, relations):
     """After the run, from the committed catalog (a statement of its own, outside any transaction): every relation still has
     the name, oid and kind that were read, and its closure, whole, is what was recorded."""
+    connection.execute("SET jit = off")     # this session is not the run's: it has not had the engine's settings
     for relation in relations:
         if probe(connection, relation.schema, relation.name) != (relation.oid, relation.kind):
             return False

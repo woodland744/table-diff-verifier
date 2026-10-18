@@ -25,7 +25,8 @@ from table_diff.errors import EngineError
 DEFAULT_TIMEOUT = 300.0
 DEFAULT_EXAMPLES = 20
 SETTINGS = {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
-            "row_security": "off", "search_path": "pg_catalog, pg_temp"}
+            "row_security": "off", "search_path": "pg_catalog, pg_temp",
+            "jit": "off"}      # the closure query is large and its estimated cost would switch JIT on: 70 ms of compiling per read
 BEGIN = "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
 
 
@@ -100,13 +101,14 @@ class Session:
                                                             sql.Literal("".join((str(int(self.timeout) + 60), "s"))))]
         self.connection.execute(sql.SQL("SELECT {}").format(join(settings + extra)))
 
-    def hold(self, members_by_side):
+    def hold(self, members_by_side, inputs=()):
         """Make sure this transaction holds ACCESS SHARE on every member of the closure that can be locked, and prove it from
         pg_locks. The first LOCK reached what it reaches (views, children); what it did not reach is locked by name now, and
         whether the lock landed on the relation that was fingerprinted is read back from pg_locks: a name that was renamed to
         another relation after the snapshot locks that other relation, which is not the one wanted. A materialized view cannot
         be locked by LOCK, so it is read with LIMIT 0, which takes the same lock. A member the role may not lock (it reads it
-        only through a view) cannot be guaranteed: NotLockable, an incomplete run."""
+        only through a view) cannot be guaranteed: NotLockable, an incomplete run. An input the role may not select is an error
+        in the input, as it is for a table: the privilege error is re-raised and the caller reports `permission_denied`."""
         wanted = {m.oid: m for members in members_by_side.values() for m in members if m.kind in ("r", "p", "v", "m")}
         for attempt in (0, 1):
             held = catalog.held_locks(self.connection)
@@ -128,16 +130,26 @@ class Session:
                 except (psycopg.errors.UndefinedTable, psycopg.errors.WrongObjectType):
                     raise Changed() from None
                 except psycopg.errors.InsufficientPrivilege:
+                    if member.oid in inputs:
+                        raise
                     raise NotLockable([side for side, members in members_by_side.items() if any(m.oid == member.oid for m in members)]) from None
+
+    def backend_pid(self):
+        """This backend's pid as the server reports it from inside the transaction (the one `pg_locks` lists): the client's
+        `info.backend_pid` is a pooler's own number behind a pooler."""
+        return self.connection.execute("SELECT pg_backend_pid()").fetchone()[0]
 
     def validate(self, relations):
         """Before the locks are released: what the engine read is what was recorded. From a second session (a statement of its
         own, a fresh snapshot of the committed catalog) the closure of each recorded oid and the names are read again, and this
         backend's own locks are listed: a relation it locked that no closure holds was read by a data statement and is a child
-        attached after the snapshot. While the locks are held a change to a locked member cannot commit, so it cannot be made
-        and undone before this looks (decision 0007, item 11)."""
+        attached after the snapshot, and every recorded member must be listed as locked (a list that does not include them means
+        the pid or the server is not the one that holds the locks, and an empty list must not pass). While the locks are held a
+        change to a locked member cannot commit, so it cannot be made and undone before this looks (decision 0007, item 11)."""
+        pid = self.backend_pid()
         with psycopg.connect(self.connection.info.dsn, autocommit=True) as second:
-            if catalog.unrecorded_locks(second, self.connection.info.backend_pid, relations) or not catalog.unchanged(second, relations):
+            if (catalog.unrecorded_locks(second, pid, relations) or catalog.missing_locks(second, pid, relations)
+                    or not catalog.unchanged(second, relations)):
                 raise Changed()
 
     def run(self, statement, params=None, label=None):
@@ -408,7 +420,8 @@ def execute(session, connection, before, after, key, exclude, cap, show_values, 
                   for side, relation in (("before", relation_before), ("after", relation_after)) for kind in relation.closure.opaque]
         if opaque:
             return unfinished_record(classes, opaque, False), classes, relations
-        session.hold({"before": relation_before.closure.members, "after": relation_after.closure.members})
+        session.hold({"before": relation_before.closure.members, "after": relation_after.closure.members},
+                     inputs={relation_before.oid, relation_after.oid})
         if hooks.get("after_lock"):
             hooks["after_lock"]()
         plan = Plan(before, after, classes)
