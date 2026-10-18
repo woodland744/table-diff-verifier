@@ -5,3 +5,4 @@ d31fe05 The engine commit also edited docs/comparison-rules.md (one sentence on 
 beae41402 Rules section 7 table normalised to three columns so every row carries a status the new pin test reads (format only; no expected value, no engine change).
 9f67a688e Rules section 7 rewritten around the read closure (round 3): a documentation change with decision 0007; no expected.json or matrix.tsv line is affected.
 def3880d1 Rules section 7 and decision 0007 updated for round 4 (known-good lists, validation under the locks): documentation only; no expected.json, matrix.tsv or case.json line is affected.
+50cfd844d Rules section 7 updated for round 5 (type closure, rows 9, 14, 17, 18; a PostgreSQL 18 virtual generated column note): documentation only; no expected.json, matrix.tsv or case.json line is affected
