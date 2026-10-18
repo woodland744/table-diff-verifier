@@ -254,10 +254,11 @@ db_control opaque-rule-removed src/table_diff/compare.py \
   '        if opaque:' \
   '        if False:' \
   tests/test_closure.py::test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate \
-  'assert {item["class"] for item in record["not_compared"] if item["side"] == "before"}'
+  'assert sorted(record["not_compared"], key=repr) == sorted('
 
 db_control materialized-view-not-locked-by-name src/table_diff/compare.py \
-  '        session.hold({"before": relation_before.closure.members, "after": relation_after.closure.members})' \
+  '        session.hold({"before": relation_before.closure.members, "after": relation_after.closure.members},
+                     inputs={relation_before.oid, relation_after.oid})' \
   '        pass' \
   tests/test_closure.py::test_every_member_of_the_closure_is_locked_when_the_data_statements_start \
   'assert seen["members"] == ["c", "m", "p", "p1", "p11", "t", "v1", "v2", "v3"] and seen["unlocked"] == []'
@@ -281,7 +282,7 @@ clone_control case-data-edit-not-checked tests/infra/test_commit_order.sh \
   bash tests/infra/test_commit_order.sh
 
 # Review round 4 (decision 0007 items 11 to 18): known-good lists, validation under the locks
-OPAQUE_ASSERT='assert set(expected) <= set(classes(record)), (name, classes(record))'
+OPAQUE_ASSERT='assert classes(record) == sorted(expected), (name, classes(record))'
 db_control stable-functions-trusted src/table_diff/catalog.py \
   "                WHEN p.provolatile = 'i' THEN NULL" \
   "                WHEN p.provolatile IN ('i', 's') THEN NULL" \
@@ -308,10 +309,13 @@ db_control an-audited-function-dropped-from-the-list src/table_diff/catalog.py \
   'assert record["not_compared"] == [] and record["complete"] is True and record["rows"] is not None, (name, record["not_compared"])'
 
 db_control validation-after-the-release src/table_diff/compare.py \
-  '        with psycopg.connect(self.connection.info.dsn, autocommit=True) as second:' \
+  '        with psycopg.connect(self.connection.info.dsn, autocommit=True) as second:
+            if (catalog.unrecorded_locks(second, pid, relations) or catalog.missing_locks(second, pid, relations)
+                    or not catalog.unchanged(second, relations)):' \
   '        self.finish()
         time.sleep(0.5)
-        with psycopg.connect(self.connection.info.dsn, autocommit=True) as second:' \
+        with psycopg.connect(self.connection.info.dsn, autocommit=True) as second:
+            if catalog.unrecorded_locks(second, pid, relations) or not catalog.unchanged(second, relations):' \
   tests/test_trust.py::test_an_attach_in_the_window_and_a_detach_queued_behind_the_engine_cannot_restore_the_recorded_state \
   'assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record'
 
@@ -335,8 +339,12 @@ db_control a-data-table-read-but-not-recorded-is-ignored src/table_diff/catalog.
 
 db_control a-member-the-role-cannot-lock-is-an-error src/table_diff/compare.py \
   '                except psycopg.errors.InsufficientPrivilege:
+                    if member.oid in inputs:
+                        raise
                     raise NotLockable(' \
   '                except psycopg.errors.NotNullViolation:
+                    if member.oid in inputs:
+                        raise
                     raise NotLockable(' \
   tests/test_trust.py::test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_is_incomplete_not_an_error \
   'record = run("vm", "cref")'
@@ -405,3 +413,59 @@ clone_control evidence-leaves-a-tracked-raw-file-uncited docs/evidence/m2.md \
 
 [ "$failures" -eq 0 ] || { echo "m2_controls: $failures control(s) did not fail as required" >&2; exit 1; }
 echo "m2_controls: passed (every mutation failed its guarding test at the assertion under test)"
+
+# Review round 5 (decision 0008): the types a view's rule reaches, the fail-closed lock check, the input privilege
+TYPE_REFUSED='assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record'
+db_control vartype-not-a-root src/table_diff/catalog.py \
+  "':([A-Za-z_]*(?:type|typeid)) ([0-9]+)'" \
+  "':([A-Za-z_]*(?:consttype|resulttype|typeid)) ([0-9]+)'" \
+  tests/test_types.py::test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical \
+  "$TYPE_REFUSED"
+
+db_control containers-not-resolved src/table_diff/catalog.py \
+  '      ) AS c(child) WHERE c.child <> 0' \
+  '      ) AS c(child) WHERE false' \
+  "tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with an enum]" \
+  "$TYPE_REFUSED"
+
+db_control reg-types-not-matched-by-oid src/table_diff/catalog.py \
+  "    SELECT 'reg_type' FROM reached r WHERE r.oid IN (SELECT oid FROM regs)" \
+  "    SELECT 'reg_type' FROM reached r WHERE false" \
+  tests/test_types.py::test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical \
+  'assert record["not_compared"] == [{"code": "opaque_dependency", "side": side, "class": kind}], record["not_compared"]'
+
+db_control stable-type-output-trusted src/table_diff/catalog.py \
+  "                          AND p.provolatile <> 'i' AND p.proname::pg_catalog.text <> ALL(%s::pg_catalog.text[]))))" \
+  "                          AND false AND p.proname::pg_catalog.text <> ALL(%s::pg_catalog.text[]))))" \
+  "tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[money, whose output reads lc_monetary]" \
+  "$TYPE_REFUSED"
+
+db_control audited-type-io-widened src/table_diff/catalog.py \
+  '"interval_in", "interval_out",' \
+  '"interval_in", "interval_out", "cash_in", "cash_out",' \
+  tests/test_types.py::test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited \
+  'assert [name for name in opaque if not name.startswith("_")] == EXPECTED_OPAQUE'
+
+db_control lock-pid-taken-from-the-client src/table_diff/compare.py \
+  '        pid = self.backend_pid()' \
+  '        pid = self.connection.info.backend_pid' \
+  tests/test_types.py::test_validation_that_finds_none_of_the_engines_locks_fails_closed \
+  'assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record'
+
+db_control recorded-locks-not-required src/table_diff/compare.py \
+  ' or catalog.missing_locks(second, pid, relations)' \
+  '' \
+  tests/test_types.py::test_validation_that_finds_none_of_the_engines_locks_fails_closed \
+  'assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record'
+
+db_control missing-locks-report-nothing src/table_diff/catalog.py \
+  '    return sorted(wanted - held)' \
+  '    return []' \
+  tests/test_types.py::test_the_locks_listed_for_a_backend_must_include_every_recorded_member \
+  'assert catalog.missing_locks(second, 0, recorded) == [oid]'
+
+db_control input-privilege-reported-as-not-lockable src/table_diff/compare.py \
+  '                    if member.oid in inputs:' \
+  '                    if False:' \
+  tests/test_types.py::test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table \
+  'run(name, "ref")'

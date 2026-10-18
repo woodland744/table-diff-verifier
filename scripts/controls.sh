@@ -50,6 +50,11 @@ restore() {  # restore NAME: put the clone back to HEAD, or stop the run
   fi
 }
 
+crashed() {  # crashed REPORT: the failing test died of a programming error, not at its assertion (a KeyError on the line under test
+  # is a crash on the way, not the comparison that was meant to fail; round 5, decision 0008 item 8)
+  grep -qE '^E +(KeyError|IndexError|TypeError|AttributeError|NameError|UnboundLocalError)' "$1"
+}
+
 # control NAME FILE OLD NEW TEST EXPECTED_TEXT [ENV=VALUE...]: TEST is a pytest node id
 control() {
   local name=$1 file=$2 old=$3 new=$4 test=$5 expected=$6 status hit=no
@@ -62,7 +67,7 @@ control() {
   set -e
   # the line pytest marks with ">" is where the test failed; it must be the assertion under test
   grep -E '^>' "$out/$name.txt" > "$out/$name.failed-at" || true
-  if [ "$status" -ne 0 ] && grep -q "FAILED" "$out/$name.txt" && grep -qF -- "$expected" "$out/$name.failed-at"; then
+  if [ "$status" -ne 0 ] && grep -q "FAILED" "$out/$name.txt" && grep -qF -- "$expected" "$out/$name.failed-at" && ! crashed "$out/$name.txt"; then
     hit=yes
   fi
   verdict "$name" "$hit" "$expected" "$status" "$out/$name.txt"
@@ -130,7 +135,7 @@ db_control() {
   status=$?
   set -e
   grep -E '^>' "$out/$name.txt" > "$out/$name.failed-at" || true
-  if [ "$status" -ne 0 ] && grep -q "FAILED" "$out/$name.txt" && grep -qF -- "$expected" "$out/$name.failed-at"; then
+  if [ "$status" -ne 0 ] && grep -q "FAILED" "$out/$name.txt" && grep -qF -- "$expected" "$out/$name.failed-at" && ! crashed "$out/$name.txt"; then
     hit=yes
   fi
   verdict "$name" "$hit" "$expected" "$status" "$out/$name.txt"
