@@ -146,7 +146,7 @@ db_control a-key-can-be-excluded src/table_diff/rules.py \
   'with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:'
 
 # Review round 2 (decision 0006): what diff_reader reads is not always what the relation holds
-SNAP='assert (record["outcome"], record["complete"], record["rows"]["before"]'
+SNAP='assert (record["outcome"], record["complete"]) == ("identical", True), record'
 db_control snapshot-taken-before-the-locks src/table_diff/compare.py \
   '        self.connection.execute(BEGIN)
         if not relations:' \

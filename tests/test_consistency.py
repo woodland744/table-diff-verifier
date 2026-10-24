@@ -98,7 +98,8 @@ def test_a_truncate_and_reload_that_commits_while_the_engine_waits_is_seen_as_th
         engine.wait_until_blocked()
         writer.commit()
     record = engine.finish()
-    assert (record["outcome"], record["complete"], record["rows"]["before"], record["rows"]["after"], record["rows"]["paired"]) == ("identical", True, 1, 1, 1)
+    assert (record["outcome"], record["complete"]) == ("identical", True), record
+    assert (record["rows"]["before"], record["rows"]["after"], record["rows"]["paired"]) == (1, 1, 1)
 
 
 def test_a_truncate_and_reload_that_rolls_back_leaves_the_engine_the_old_state_whole(loader):
