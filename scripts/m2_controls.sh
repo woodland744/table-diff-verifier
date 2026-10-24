@@ -429,7 +429,7 @@ db_control reg-types-not-matched-by-oid src/table_diff/catalog.py \
   "    SELECT 'reg_type' FROM reached r WHERE r.oid IN (SELECT oid FROM regs)" \
   "    SELECT 'reg_type' FROM reached r WHERE false" \
   tests/test_types.py::test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical \
-  'assert record["not_compared"] == [{"code": "opaque_dependency", "side": side, "class": kind}], record["not_compared"]'
+  "$TYPE_REFUSED"
 
 db_control stable-type-output-trusted src/table_diff/catalog.py \
   "                          AND p.provolatile <> 'i' AND p.proname::pg_catalog.text <> ALL(%s::pg_catalog.text[]))))" \
