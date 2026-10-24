@@ -181,8 +181,8 @@ db_control row-security-error-reported-as-a-privilege src/table_diff/compare.py 
   'assert (caught.value.role, caught.value.code) == ("database", "row_security")'
 
 db_control search-path-left-to-the-role src/table_diff/compare.py \
-  '"search_path": "pg_catalog, pg_temp"}' \
-  '"application_name": "tdv"}' \
+  '"search_path": "pg_catalog, pg_temp",' \
+  '"application_name": "tdv",' \
   tests/test_consistency.py::test_an_operator_in_the_roles_search_path_cannot_redefine_equality \
   'record = compare.compare(shadowed, before, after, ["id"])'
 
