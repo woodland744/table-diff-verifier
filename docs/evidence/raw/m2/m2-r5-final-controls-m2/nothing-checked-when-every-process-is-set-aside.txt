@@ -1,0 +1,19 @@
+F
+=================================== FAILURES ===================================
+_ test_a_container_whose_every_process_is_set_aside_has_nothing_checked_and_fails _
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_a_container_whose_every_p0')
+
+    def test_a_container_whose_every_process_is_set_aside_has_nothing_checked_and_fails(tmp_path):
+        containers, procs = running(SERVICES)
+        procs[1]["procs"] = [bootstrap()]
+        result = run(write_facts(tmp_path, VALID, containers, procs))
+>       assert result.returncode == 1
+E       assert 0 == 1
+E        +  where 0 = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.cA5bIn/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n", stderr='').returncode
+
+tests/infra/test_check_compose.py:734: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_a_container_whose_every_process_is_set_aside_has_nothing_checked_and_fails
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.28s

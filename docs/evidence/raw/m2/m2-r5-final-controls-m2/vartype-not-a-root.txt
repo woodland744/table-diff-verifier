@@ -1,0 +1,49 @@
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7083351d89b0>
+
+    def test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical(loader):
+        """Every committed state differs: 'a' against 'b', then 'c' against 'b' (the update), then 'c' against 'b' (the rename)."""
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", "CREATE TABLE types.eb (id int, e types.e)", "INSERT INTO types.eb VALUES (1, 'a')",
+              "CREATE VIEW types.ev AS SELECT id, e::text AS v FROM types.eb", "CREATE TABLE types.eref (id int, v text)", "INSERT INTO types.eref VALUES (1, 'b')")
+        hook = lambda: ddl("UPDATE types.eb SET e = 'c' WHERE id = 1", "ALTER TYPE types.e RENAME VALUE 'a' TO 'b'")  # noqa: E731
+        record = run("ev", "eref", {"after_catalog": hook})
+        assert final_state("SELECT (SELECT v FROM types.ev WHERE id = 1), (SELECT v FROM types.eref WHERE id = 1)") == ("c", "b")
+>       refused(record, "before", "type")
+
+tests/test_types.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_types.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_types.py::test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.22s

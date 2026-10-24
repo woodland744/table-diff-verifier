@@ -1,0 +1,50 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_lock_that_is_not_released_before_the_deadline_is_a_time_out_not_an_error_and_never_identical _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7a4adb4d53d0>
+
+    def test_a_lock_that_is_not_released_before_the_deadline_is_a_time_out_not_an_error_and_never_identical(loader):
+        before, after = pair(loader, [(1, "a")], [(1, "a")])
+        with holder() as writer:
+            writer.execute(f"LOCK TABLE {SCHEMA}.a IN ACCESS EXCLUSIVE MODE")
+            engine = Engine(before, after, timeout=1.5)
+            started = time.monotonic()
+>           record = engine.finish()
+                     ^^^^^^^^^^^^^^^
+
+tests/test_consistency.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Engine(Thread-1, started daemon 134461921445568)>, seconds = 30
+
+    def finish(self, seconds=30):
+        self.join(seconds)
+>       assert not self.is_alive()
+E       assert not True
+E        +  where True = is_alive()
+E        +    where is_alive = <Engine(Thread-1, started daemon 134461921445568)>.is_alive
+
+tests/test_consistency.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_consistency.py::test_a_lock_that_is_not_released_before_the_deadline_is_a_time_out_not_an_error_and_never_identical
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 30.18s
