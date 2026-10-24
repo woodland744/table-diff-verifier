@@ -1,0 +1,7 @@
+ Volume dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_pgdata  Removing
+ Volume dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_secrets  Removing
+ Network dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_default  Removing
+ Volume dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_pgdata  Removed
+ Volume dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_secrets  Removed
+ Network dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_default  Removed
+teardown: project dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26 has no containers, networks or volumes left

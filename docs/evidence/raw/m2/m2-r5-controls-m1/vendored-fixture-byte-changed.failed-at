@@ -1,0 +1,1 @@
+>           assert hashlib.sha256((REPO / entry["target"]).read_bytes()).hexdigest() == entry["sha256"]

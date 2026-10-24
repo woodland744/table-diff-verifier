@@ -1,0 +1,37 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t202002z-775d81_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t202002z-775d81_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t202002z-775d81_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t202002z-775d81_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t202002z-775d81-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x76f5ffdbe840>
+
+    def test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table(loader):
+        build(loader, "CREATE TABLE types.t (id int, v text)", "CREATE MATERIALIZED VIEW types.m AS SELECT * FROM types.t", "CREATE TABLE types.ref (id int, v text)",
+              "REVOKE SELECT ON types.m FROM diff_reader", "CREATE TABLE types.tt (id int, v text)", "REVOKE SELECT ON types.tt FROM diff_reader")
+        for name in ("m", "tt"):
+>           with pytest.raises(EngineError) as caught:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE EngineError
+
+tests/test_types.py:173: Failed
+=========================== short test summary info ============================
+FAILED tests/test_types.py::test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.20s
