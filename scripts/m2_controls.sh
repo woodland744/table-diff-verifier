@@ -411,9 +411,6 @@ clone_control evidence-leaves-a-tracked-raw-file-uncited docs/evidence/m2.md \
   'FAIL: tracked raw files that docs/evidence/m2.md does not cite' \
   bash tests/infra/test_evidence_files.sh
 
-[ "$failures" -eq 0 ] || { echo "m2_controls: $failures control(s) did not fail as required" >&2; exit 1; }
-echo "m2_controls: passed (every mutation failed its guarding test at the assertion under test)"
-
 # Review round 5 (decision 0008): the types a view's rule reaches, the fail-closed lock check, the input privilege
 TYPE_REFUSED='assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record'
 db_control vartype-not-a-root src/table_diff/catalog.py \
@@ -468,4 +465,7 @@ db_control input-privilege-reported-as-not-lockable src/table_diff/compare.py \
   '                    if member.oid in inputs:' \
   '                    if False:' \
   tests/test_types.py::test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table \
-  'run(name, "ref")'
+  'with pytest.raises(EngineError) as caught:'
+
+[ "$failures" -eq 0 ] || { echo "m2_controls: $failures control(s) did not fail as required" >&2; exit 1; }
+echo "m2_controls: passed (every mutation failed its guarding test at the assertion under test)"

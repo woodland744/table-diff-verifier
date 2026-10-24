@@ -23,6 +23,12 @@ for script in scripts/m1_controls.sh scripts/m2_controls.sh scripts/m3_controls.
       bad=$((bad + 1))
     fi
   }
+  # the verdict is the last thing a controls script does: a control after it would run, fail and change nothing (round 5)
+  last=$(grep -v '^[[:space:]]*$' "$script" | tail -n 1)
+  case "$last" in
+    'echo "m'[0-9]'_controls: passed'*) ;;
+    *) echo "FAIL: $script does not end with its verdict line (a control after it is not counted)" >&2; bad=$((bad + 1)) ;;
+  esac
   host_control() { control "$@"; }
   clone_control() { control "$@"; }
   committed_control() { control "$@"; }
