@@ -77,6 +77,7 @@ def test_a_nested_composite_is_covered(loader):
 
 def test_a_composite_that_nobody_alters_is_complete_and_its_fingerprint_is_the_same_from_both_sessions(loader):
     composite_setup(loader)
+    loader.execute("UPDATE shapes.cref SET v = '(x,y)'")
     record = run("cv", "cref")
     assert [item for item in record["not_compared"] if item["code"] == "opaque_dependency"] == [] and record["complete"] is True
     assert record["outcome"] == "identical" and record["rows"]["unchanged"] == 1
