@@ -67,6 +67,13 @@ def test_the_rowtype_of_a_table_used_as_a_column_type_is_covered_too_though_the_
     changed(record)
 
 
+def test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change(loader):
+    composite_setup(loader)
+    hook = lambda: ddl("UPDATE shapes.cb SET c = ROW('q', 'y') WHERE id = 1", "ALTER TYPE shapes.comp RENAME ATTRIBUTE y TO yy",  # noqa: E731
+                       "ALTER TYPE shapes.comp RENAME ATTRIBUTE yy TO y")
+    changed(run("cv", "cref", {"after_lock": hook}))
+
+
 def test_a_nested_composite_is_covered(loader):
     build(loader, "CREATE TYPE shapes.inn AS (a int)", "CREATE TYPE shapes.out_t AS (n int, i shapes.inn)", "CREATE TABLE shapes.nb (id int, c shapes.out_t)",
           "INSERT INTO shapes.nb VALUES (1, ROW(1, ROW(2)))", "CREATE VIEW shapes.nv AS SELECT id, c::text AS v FROM shapes.nb",
@@ -119,7 +126,7 @@ def test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_differenc
     monkeypatch.setattr(compare, "read_examples", slow_examples)
     record = run("a", "b")
     assert seen == {"cancelled": True}
-    assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)
+    assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True), record["not_compared"]
     assert record["rows"]["only_before"] == 1 and record["rows"]["only_after"] == 1 and record["rows"]["paired"] == 1 and record["examples"] is None
 
 

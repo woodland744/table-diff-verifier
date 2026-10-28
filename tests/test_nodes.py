@@ -114,6 +114,7 @@ COMPLETE = {
     "collate": "SELECT id, v COLLATE \"C\" AS v FROM nodes.t",
     "array subscript": "SELECT id, (ARRAY[v])[1] AS v FROM nodes.t",
     "row comparison": "SELECT id, v FROM nodes.t WHERE (id, v) < (9, 'z')",
+    "row constructor shown as text": "SELECT id, ROW(id, v)::text AS v FROM nodes.t",
     "set returning function": "SELECT g AS id, 'x'::text AS v FROM generate_series(1, 3) g",
     "cast chain": "SELECT id, v::varchar(5)::text AS v, id::numeric(9, 2)::int AS n FROM nodes.t",
     "current_date and now": "SELECT id, v, current_date AS d, now() AS n FROM nodes.t",
@@ -152,10 +153,12 @@ def test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus
     assert catalog.ALLOWED_FIELDS.isdisjoint(catalog.REFUSED_FIELDS)
 
 
-def test_every_allowed_tag_was_seen_in_the_catalog_or_the_corpus_so_the_list_holds_no_unaudited_entry(loader):
+def test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry(loader):
     build_corpus(loader)
-    tags, _ = vocabulary(loader)
+    tags, fields = vocabulary(loader)
     assert sorted(catalog.ALLOWED_TAGS - tags) == []
+    assert sorted(catalog.ALLOWED_FIELDS - fields) == []
+    assert sorted(catalog.REFUSED_TAGS - tags) == [] and sorted(catalog.REFUSED_FIELDS - fields) == []
 
 
 def test_a_view_with_a_tag_or_a_field_that_is_not_listed_is_unparsed():
@@ -168,6 +171,16 @@ def test_a_view_with_a_tag_or_a_field_that_is_not_listed_is_unparsed():
         assert unparsed("{QUERY :commandType 1 :rtable ({JSONEXPR :op 1})}") is True
         assert unparsed("{QUERY :commandType 1 :newfield 5}") is True
         assert unparsed("{QUERY :resname a\\ :newfield\\ 5 :commandType 1}") is False
+
+
+def test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not(loader):
+    """The scan itself, on a real rule: a tag or a field that is not on the list it is given makes the closure unparsed."""
+    build(loader, "CREATE TABLE nodes.t (id int, v text)", "CREATE VIEW nodes.v AS SELECT id, lower(v) AS v FROM nodes.t WHERE id > 0")
+    with connect("diff_reader") as reader:
+        oid = reader.execute("SELECT 'nodes.v'::regclass::int8").fetchone()[0]
+        assert catalog.read_closure(reader, oid).opaque == ()
+        assert catalog.read_closure(reader, oid, tags=sorted(catalog.ALLOWED_TAGS - {"OPEXPR"})).opaque == ("unparsed_rule",)
+        assert catalog.read_closure(reader, oid, fields=sorted(catalog.ALLOWED_FIELDS - {"varattno"})).opaque == ("unparsed_rule",)
 
 
 # --- the table of reasons (decision 0009) is pinned ---------------------------------------------------------------------------------------
