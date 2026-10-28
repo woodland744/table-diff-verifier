@@ -27,7 +27,7 @@ patched this read path one case at a time; this round replaces the cases with a 
 3. **`reg*` types are matched by oid** (`catalog.reg_oids`, resolved in `pg_catalog` with `to_regtype`), wherever they are
    reached, so `regclass[]`, a domain over it and a composite with a regclass attribute are `reg_type`.
 4. **Audited stable I/O** (`AUDITED_IO`): the date and time family (`date`, `time`, `timetz`, `timestamp`, `timestamptz`,
-   `interval`), stable only through `TimeZone`, `DateStyle` and `IntervalStyle`, which the engine pins; and the container
+   `interval`), stable only through `TimeZone`, `DateStyle`, `IntervalStyle`, `timezone_abbreviations` and `array_nulls`, which the engine pins (the last two were not pinned in round 5 and the sentence was wrong as written; corrected in round 6, decision 0009 item 5); and the container
    functions (`array`, `record`, `range`, `multirange`), which only call the element type's functions, and the elements are in
    the set. `byteaout` is immutable and needs no entry. `tests/test_types.py::test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited`
    pins, for the pinned PostgreSQL, the 21 `pg_catalog` types that are not transparent and the 19 that are transparent only

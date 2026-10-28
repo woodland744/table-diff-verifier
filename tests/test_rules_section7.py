@@ -16,7 +16,7 @@ CITATION = re.compile(r"`(tests/[A-Za-z0-9_/]+\.py)::([A-Za-z0-9_]+)(?:\[[^`\]]*
 EXPECTED = {
     1: {"prevented"}, 2: {"detected"}, 3: {"detected"}, 4: {"prevented", "detected"}, 5: {"stated limit"}, 6: {"prevented"},
     7: {"detected"}, 8: {"stated limit"}, 9: {"incomplete"}, 10: {"refused by construction"}, 11: {"prevented"},
-    12: {"prevented"}, 13: {"reasoned"}, 14: {"reasoned"}, 15: {"stated limit"}, 16: {"prevented"}, 17: {"incomplete"}, 18: {"prevented"},
+    12: {"prevented"}, 13: {"reasoned"}, 14: {"reasoned"}, 15: {"stated limit"}, 16: {"prevented"}, 17: {"incomplete"}, 18: {"prevented"}, 19: {"detected"}, 20: {"incomplete"}, 21: {"prevented"},
 }
 
 
