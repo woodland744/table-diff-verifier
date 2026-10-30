@@ -26,7 +26,8 @@ DEFAULT_TIMEOUT = 300.0
 DEFAULT_EXAMPLES = 20
 SETTINGS = {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
             "row_security": "off", "search_path": "pg_catalog, pg_temp",
-            "jit": "off"}      # the closure query is large and its estimated cost would switch JIT on: 70 ms of compiling per read
+            "jit": "off",      # the closure query is large and its estimated cost would switch JIT on: 70 ms of compiling per read
+            "timezone_abbreviations": "Default", "array_nulls": "on"}   # both enter the input functions of the audited types (decision 0009)
 BEGIN = "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
 
 
@@ -71,6 +72,7 @@ class Session:
         self.timeout = timeout
         self.hooks = hooks or {}
         self.oids = []          # the closure's relations once known: what an error may be about
+        self.pid = None
 
     def remaining_ms(self):
         left = self.deadline - time.monotonic()
@@ -99,7 +101,8 @@ class Session:
         extra = [sql.SQL("set_config({}, {}, true)").format(sql.Literal("lock_timeout"), sql.Literal("".join((str(min(int(self.timeout) + 1, 10)), "s")))),
                  sql.SQL("set_config({}, {}, true)").format(sql.Literal("idle_in_transaction_session_timeout"),
                                                             sql.Literal("".join((str(int(self.timeout) + 60), "s"))))]
-        self.connection.execute(sql.SQL("SELECT {}").format(join(settings + extra)))
+        row = self.connection.execute(sql.SQL("SELECT {}, pg_backend_pid()").format(join(settings + extra))).fetchone()
+        self.pid = row[-1]      # read here, in the statement that takes the snapshot: after a cancelled statement the transaction is aborted
 
     def hold(self, members_by_side, inputs=()):
         """Make sure this transaction holds ACCESS SHARE on every member of the closure that can be locked, and prove it from
@@ -135,9 +138,10 @@ class Session:
                     raise NotLockable([side for side, members in members_by_side.items() if any(m.oid == member.oid for m in members)]) from None
 
     def backend_pid(self):
-        """This backend's pid as the server reports it from inside the transaction (the one `pg_locks` lists): the client's
-        `info.backend_pid` is a pooler's own number behind a pooler."""
-        return self.connection.execute("SELECT pg_backend_pid()").fetchone()[0]
+        """This backend's pid as the server reported it inside the transaction (the one `pg_locks` lists): the client's
+        `info.backend_pid` is a pooler's own number behind a pooler. Read once, with the settings: a query now would fail in
+        a transaction that a cancelled statement aborted, and the counts that prove a difference would be lost."""
+        return self.pid
 
     def validate(self, relations):
         """Before the locks are released: what the engine read is what was recorded. From a second session (a statement of its
@@ -429,10 +433,15 @@ def execute(session, connection, before, after, key, exclude, cap, show_values, 
         totals_after = session.run(plan.totals(plan.after), label="totals")[0]
         counts, changed = read_counts(session, plan, totals_before, totals_after)
         timed_out = False
+        # A statement the server cancels aborts the transaction, and an aborted transaction has already released its locks: the
+        # validation below could not certify anything. The examples run in a savepoint; the rollback to it keeps the locks and
+        # the snapshot the counts were read under (those were taken before it), and only the examples are given up.
+        connection.execute("SAVEPOINT examples")
         try:
             examples = read_examples(session, plan, counts, changed, cap, show_values)
         except Timeout:
             examples, timed_out = None, True
+            connection.execute("ROLLBACK TO SAVEPOINT examples")
         if hooks.get("before_validation"):
             hooks["before_validation"]()
         session.validate(relations)

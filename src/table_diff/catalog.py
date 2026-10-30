@@ -52,6 +52,68 @@ CLOSURE = "".join((CLOSURE_MEMBERS, """
     FROM members m JOIN pg_catalog.pg_class c ON c.oid = m.oid JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
    ORDER BY c.oid"""))
 
+# The node kinds and fields of a stored rule that the engine has audited (decision 0009; PostgreSQL 18.6). A rule is read only if
+# every `{TAG` in its text is in ALLOWED_TAGS and every `:field` is in ALLOWED_FIELDS; anything else (a node kind or a field that
+# is new in a later release, JSON_VALUE and the other SQL/JSON nodes, XML, TABLESAMPLE) makes the view incomplete (`unparsed_rule`)
+# until it is audited. The fields that carry an oid are the ones the scans below judge: types (the roots), functions, operators,
+# relations; the collation fields carry the oid of a collation, whose behaviour does not change while a view depends on it.
+ALLOWED_TAGS = frozenset({
+    # the query and its range table
+    "QUERY", "RANGETBLENTRY", "RANGETBLREF", "RANGETBLFUNCTION", "RTEPERMISSIONINFO", "ALIAS", "FROMEXPR", "JOINEXPR", "TARGETENTRY",
+    "SORTGROUPCLAUSE", "WINDOWCLAUSE", "SETOPERATIONSTMT", "COMMONTABLEEXPR", "GROUPINGSET",
+    # expressions
+    "VAR", "CONST", "PARAM", "FUNCEXPR", "OPEXPR", "DISTINCTEXPR", "NULLIFEXPR", "SCALARARRAYOPEXPR", "BOOLEXPR", "SUBLINK", "AGGREF",
+    "WINDOWFUNC", "SUBSCRIPTINGREF", "RELABELTYPE", "COERCEVIAIO", "ARRAYCOERCEEXPR", "COLLATEEXPR", "CASEEXPR",
+    "CASEWHEN", "CASETESTEXPR", "ARRAYEXPR", "ROWEXPR", "ROWCOMPAREEXPR", "COALESCEEXPR", "MINMAXEXPR", "SQLVALUEFUNCTION", "NULLTEST",
+    "BOOLEANTEST", "COERCETODOMAIN", "FIELDSELECT",
+})
+# Explicitly refused: seen in the catalog or the corpus and judged not safe (or not audited): the SQL/JSON and XML nodes, a table
+# sample. They are not on ALLOWED_TAGS, so a rule with one is unparsed; the list only makes the pin test say what was decided.
+REFUSED_TAGS = frozenset({"JSONBEHAVIOR", "JSONCONSTRUCTOREXPR", "JSONEXPR", "JSONFORMAT", "JSONISPREDICATE", "JSONRETURNING", "JSONTABLEPATH",
+                          "JSONTABLEPATHSCAN", "TABLEFUNC", "TABLESAMPLECLAUSE", "XMLEXPR"})
+ALLOWED_FIELDS = frozenset({
+    "agglevelsup", "aggargtypes", "aggcollid", "aggdirectargs", "aggdistinct", "aggfilter", "aggfnoid", "aggkind", "aggno", "aggorder",
+    "aggpresorted", "aggsplit", "aggstar", "aggtransno", "aggtranstype", "aggtype", "aggvariadic", "alias", "aliasname", "all", "arg",
+    "argisrow", "args", "array_collid", "array_typeid", "boolop", "booltesttype", "canSetTag", "casecollid", "casetype", "checkAsUser",
+    "coalescecollid", "coalescetype", "coerceformat", "coercionformat", "colCollations", "colTypes", "colTypmods", "colcollations",
+    "collation", "colnames", "coltypes", "coltypmods", "commandType", "constbyval", "constcollid", "constisnull", "constlen",
+    "constraintDeps", "consttype", "consttypmod", "constvalue", "copiedOrder", "cteList", "defresult", "distinctClause", "element_typeid",
+    "elements", "elemexpr", "endInRangeFunc", "endOffset", "eqop", "eref", "expr", "fieldnum", "frameOptions", "fromlist", "funccolcollations",
+    "funccolcount", "funccollid", "funccolnames", "funccoltypes", "funccoltypmods", "funcexpr", "funcformat", "funcid", "funcordinality",
+    "funcparams", "funcresulttype", "funcretset", "functions", "funcvariadic", "groupClause", "groupClauses", "groupDistinct", "groupexprs",
+    "groupingSets", "hasAggs", "hasDistinctOn", "hasForUpdate", "hasGroupRTE", "hasModifyingCTE", "hasRecursive", "hasRowSecurity",
+    "hasSubLinks", "hasTargetSRFs", "hasWindowFuncs", "hashable", "hashfuncid", "havingQual", "inFromCl", "inRangeAsc", "inRangeColl",
+    "inRangeNullsFirst", "inh", "inputcollid", "insertedCols", "isNatural", "isReturn", "join_using_alias", "joinaliasvars", "joinleftcols",
+    "joinmergedcols", "joinrightcols", "jointree", "jointype", "larg", "lateral", "limitCount", "limitOffset", "limitOption", "list_end",
+    "list_start", "location", "mergeActionList", "mergeJoinCondition", "mergeTargetRelation", "minmaxcollid", "minmaxtype", "multidims",
+    "name", "negfuncid", "nulls_first", "nulltesttype", "onConflict", "op", "opcollid", "operName", "opfuncid", "opno", "opnos",
+    "opresulttype", "opretset", "orderClause", "override", "paramcollid", "paramid", "paramkind", "paramtype", "paramtypmod",
+    "partitionClause", "perminfoindex", "quals", "querySource", "rarg", "refassgnexpr", "refcollid", "refcontainertype", "refelemtype",
+    "refexpr", "reflowerindexpr", "refname", "refrestype", "reftypmod", "refupperindexpr", "relabelformat", "relid", "relkind", "rellockmode",
+    "requiredPerms", "resjunk", "resname", "resno", "resorigcol", "resorigtbl", "ressortgroupref", "result", "resultRelation",
+    "resultcollid", "resulttype", "resulttypmod", "returningList", "returningNewAlias", "returningOldAlias", "reverse_sort", "rowMarks",
+    "row_format", "row_typeid", "rtable", "rtekind", "rteperminfos", "rtindex", "runCondition", "securityQuals",
+    "security_barrier", "selectedCols", "setOperations", "sortClause", "sortop", "startInRangeFunc", "startOffset", "stmt_len",
+    "stmt_location", "subLinkId", "subLinkType", "subquery", "subselect", "tablesample", "targetList", "testexpr", "tleSortGroupRef", "type",
+    "typeId", "typeMod", "typmod", "updatedCols", "useOr", "usingClause", "utilityStmt", "values_lists", "varattno", "varattnosyn",
+    "varcollid", "varlevelsup", "varno", "varnosyn", "varnullingrels", "varreturningtype", "vartype", "vartypmod", "winagg", "wincollid",
+    "windowClause", "winfnoid", "winref", "winstar", "wintype", "withCheckOptions",
+    "aliascolnames", "content", "kind", "collOid", "cmptype", "inputcollids", "largs", "rargs", "opfamilies",
+    "ctename", "ctematerialized", "ctequery", "cterecursive", "cterefcount", "ctecolnames", "ctecoltypes", "ctecoltypmods", "ctecolcollations",
+    "cycle_clause", "search_clause", "ctelevelsup", "self_reference",
+})
+REFUSED_FIELDS = frozenset({
+    "absent_on_null", "arg_names", "btype", "child", "coerce", "coercion", "colMax", "colMin", "coldefexprs", "colexprs", "column_name",
+    "colvalexprs", "docexpr", "encoding", "errorOnError", "format", "format_type", "formatted_expr", "func", "functype", "indent",
+    "item_type", "named_args", "notnulls", "ns_names", "ns_uris", "omit_quotes", "on_empty", "on_error", "ordinalitycol", "passing_names",
+    "passing_values", "passingvalexprs", "path", "path_spec", "plan", "repeatable", "returning", "rowexpr", "tablefunc", "tsmhandler",
+    "typid", "unique", "unique_keys", "use_io_coercion", "use_json_coercion", "value", "wrapper", "xmloption"})
+UNKNOWN_NODES = r"""WITH t(x) AS (SELECT %s::pg_catalog.text) SELECT
+    EXISTS (SELECT 1 FROM t, pg_catalog.regexp_matches(t.x, '\{([A-Z_]+)', 'g') AS m WHERE (m)[1] <> ALL(%s::pg_catalog.text[]))
+    OR EXISTS (SELECT 1 FROM t, pg_catalog.regexp_matches(t.x, ':([A-Za-z_]+) ', 'g') AS m WHERE (m)[1] <> ALL(%s::pg_catalog.text[]))"""
+VOCABULARY = r"""SELECT 'tag', m[1] FROM pg_catalog.pg_rewrite w, pg_catalog.regexp_matches(w.ev_action::pg_catalog.text, '\{([A-Z_]+)', 'g') AS m
+  UNION SELECT 'field', m[1] FROM pg_catalog.pg_rewrite w, pg_catalog.regexp_matches(w.ev_action::pg_catalog.text, ':([A-Za-z_]+) ', 'g') AS m"""
+
 # What a view calls is read from its stored rule, and only what is known to be transparent is transparent (decision 0007):
 #  - a function is transparent if it is in pg_catalog and immutable, or is one of TRUSTED_NON_IMMUTABLE;
 #  - an operator is transparent if it is in pg_catalog and its function is transparent;
@@ -118,20 +180,7 @@ TRANSPARENT_TYPE = """(ty.typtype IN ('d', 'c') OR (ty.typcategory = 'A' AND ty.
       OR (ty.typnamespace = 'pg_catalog'::pg_catalog.regnamespace AND ty.typtype IN ('b', 'p', 'r', 'm')
           AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_proc p WHERE p.oid IN (ty.typinput, ty.typoutput)
                           AND p.provolatile <> 'i' AND p.proname::pg_catalog.text <> ALL(%s::pg_catalog.text[]))))"""
-OPAQUE = "".join((CLOSURE_MEMBERS, RULES, r"""
-  , regs(oid) AS (SELECT pg_catalog.unnest(%s::pg_catalog.int8[])::pg_catalog.oid),
-  operators AS (
-    SELECT (f.x)[1]::pg_catalog.oid AS oid FROM rules CROSS JOIN LATERAL
-      pg_catalog.regexp_matches(rules.t, ':(?:opno|sortop|eqop) ([0-9]+)', 'g') AS f(x)
-    UNION
-    SELECT u.op::pg_catalog.oid FROM rules CROSS JOIN LATERAL pg_catalog.regexp_matches(rules.t, ':opnos \(o ([0-9 ]+)\)', 'g') AS f(x)
-      CROSS JOIN LATERAL pg_catalog.unnest(pg_catalog.string_to_array((f.x)[1], ' ')) AS u(op)
-  ), procs AS (
-    SELECT (f.x)[1]::pg_catalog.oid AS oid FROM rules CROSS JOIN LATERAL
-      pg_catalog.regexp_matches(rules.t, ':(?:funcid|aggfnoid|opfuncid|winfnoid|hashfuncid|negfuncid) ([0-9]+)', 'g') AS f(x)
-    UNION
-    SELECT o.oprcode::pg_catalog.oid FROM operators JOIN pg_catalog.pg_operator o ON o.oid = operators.oid
-  ), typeroots AS (
+TYPE_CTES = r"""typeroots AS (
     -- every field of the rule that holds a type: `:vartype`, `:consttype`, `:resulttype`, `:casetype`, `:row_typeid`, ... and the
     -- lists (`:aggargtypes (o 25 23)`); a field that merely ends in `typmod` is not one
     SELECT pg_catalog.lower((f.x)[1]) AS field, (f.x)[2]::pg_catalog.oid AS oid FROM rules CROSS JOIN LATERAL
@@ -151,6 +200,21 @@ OPAQUE = "".join((CLOSURE_MEMBERS, RULES, r"""
         UNION ALL SELECT g.rngsubtype FROM pg_catalog.pg_range g WHERE g.rngtypid = t.oid OR g.rngmultitypid = t.oid
         UNION ALL SELECT a.atttypid FROM pg_catalog.pg_attribute a WHERE t.typtype = 'c' AND a.attrelid = t.typrelid AND a.attnum > 0 AND NOT a.attisdropped
       ) AS c(child) WHERE c.child <> 0
+"""
+OPAQUE = "".join((CLOSURE_MEMBERS, RULES, r"""
+  , regs(oid) AS (SELECT pg_catalog.unnest(%s::pg_catalog.int8[])::pg_catalog.oid),
+  operators AS (
+    SELECT (f.x)[1]::pg_catalog.oid AS oid FROM rules CROSS JOIN LATERAL
+      pg_catalog.regexp_matches(rules.t, ':(?:opno|sortop|eqop) ([0-9]+)', 'g') AS f(x)
+    UNION
+    SELECT u.op::pg_catalog.oid FROM rules CROSS JOIN LATERAL pg_catalog.regexp_matches(rules.t, ':opnos \(o ([0-9 ]+)\)', 'g') AS f(x)
+      CROSS JOIN LATERAL pg_catalog.unnest(pg_catalog.string_to_array((f.x)[1], ' ')) AS u(op)
+  ), procs AS (
+    SELECT (f.x)[1]::pg_catalog.oid AS oid FROM rules CROSS JOIN LATERAL
+      pg_catalog.regexp_matches(rules.t, ':(?:funcid|aggfnoid|opfuncid|winfnoid|hashfuncid|negfuncid) ([0-9]+)', 'g') AS f(x)
+    UNION
+    SELECT o.oprcode::pg_catalog.oid FROM operators JOIN pg_catalog.pg_operator o ON o.oid = operators.oid
+  ), """, TYPE_CTES, r"""
   )
   SELECT DISTINCT cls FROM (
     SELECT CASE WHEN p.pronamespace <> 'pg_catalog'::pg_catalog.regnamespace THEN 'function'
@@ -182,10 +246,22 @@ OPAQUE = "".join((CLOSURE_MEMBERS, RULES, r"""
       JOIN pg_catalog.pg_class c ON c.oid = (f.x)[1]::pg_catalog.oid JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
     UNION ALL
     SELECT 'unparsed_rule' FROM rules WHERE n_func <> f_func OR n_op <> f_op OR n_agg <> f_agg OR n_win <> f_win OR unknown_field
+    UNION ALL
+    SELECT 'unparsed_rule' FROM rules r WHERE
+      EXISTS (SELECT 1 FROM pg_catalog.regexp_matches(r.t, '\{([A-Z_]+)', 'g') AS m WHERE (m)[1] <> ALL(%s::pg_catalog.text[]))
+      OR EXISTS (SELECT 1 FROM pg_catalog.regexp_matches(r.t, ':([A-Za-z_]+) ', 'g') AS m WHERE (m)[1] <> ALL(%s::pg_catalog.text[]))
   ) q WHERE cls IS NOT NULL ORDER BY 1"""))
 REG_OIDS = "SELECT pg_catalog.to_regtype('pg_catalog.' || n)::pg_catalog.int8 FROM pg_catalog.unnest(%s::pg_catalog.text[]) AS n"
 CATALOG_TYPES = "".join(("SELECT ty.typname::pg_catalog.text FROM pg_catalog.pg_type ty WHERE ty.typnamespace = 'pg_catalog'::pg_catalog.regnamespace AND ",
                          TRANSPARENT_TYPE, " = %s ORDER BY 1"))
+COMPOSITES = "".join((CLOSURE_MEMBERS, RULES, ", ", TYPE_CTES, r"""
+  )
+  SELECT ty.oid::pg_catalog.int8,
+         pg_catalog.md5(COALESCE((SELECT pg_catalog.string_agg(a.attnum::pg_catalog.text || ':' || a.attname::pg_catalog.text || ':'
+                                    || a.atttypid::pg_catalog.text || ':' || a.atttypmod::pg_catalog.text || ':' || a.attisdropped::pg_catalog.text
+                                    || ':' || a.xmin::pg_catalog.text, ',' ORDER BY a.attnum)
+                                   FROM pg_catalog.pg_attribute a WHERE a.attrelid = ty.typrelid AND a.attnum > 0), ''))
+    FROM reached r JOIN pg_catalog.pg_type ty ON ty.oid = r.oid WHERE ty.typtype = 'c' ORDER BY 1"""))
 ROW_SECURITY = "SELECT pg_catalog.bool_or(relrowsecurity OR relforcerowsecurity) FROM pg_catalog.pg_class WHERE oid::pg_catalog.int8 = ANY(%s::pg_catalog.int8[])"
 HELD_LOCKS = """SELECT relation::pg_catalog.int8 FROM pg_catalog.pg_locks WHERE locktype = 'relation' AND pid = pg_catalog.pg_backend_pid()
                 AND mode = 'AccessShareLock' AND database = (SELECT oid FROM pg_catalog.pg_database WHERE datname = pg_catalog.current_database())"""
@@ -208,15 +284,25 @@ class Member:
 class Closure:
     members: tuple          # Member, ordered by oid
     opaque: tuple           # classes of what the engine cannot see through: 'function', 'volatile_function', 'relkind_f', ...
+    composites: tuple = ()  # (oid, fingerprint) of every composite type the rules reach: its shape is read live by record_out
 
 
-def read_closure(connection, oid):
-    """The read closure of a relation as the statement's snapshot sees it."""
+def read_closure(connection, oid, tags=None, fields=None):
+    """The read closure of a relation as the statement's snapshot sees it. `tags` and `fields` are the node kinds and field names
+    the rules may contain (the audited lists unless a test narrows them)."""
     members = tuple(Member(row[0], row[1], row[2], row[3], row[4], row[5], tuple(row[6] or ()), row[7]) for row in
                     connection.execute(CLOSURE, [oid]).fetchall())
-    params = [oid, list(reg_oids(connection)), sorted(TRUSTED_NON_IMMUTABLE), sorted(AUDITED_IO)]
+    params = [oid, list(reg_oids(connection)), sorted(TRUSTED_NON_IMMUTABLE), sorted(AUDITED_IO),
+              sorted(ALLOWED_TAGS if tags is None else tags), sorted(ALLOWED_FIELDS if fields is None else fields)]
     opaque = tuple(row[0] for row in connection.execute(OPAQUE, params).fetchall())
-    return Closure(members, opaque)
+    composites = tuple((row[0], row[1]) for row in connection.execute(COMPOSITES, [oid]).fetchall())
+    return Closure(members, opaque, composites)
+
+
+def rule_vocabulary(connection):
+    """(tags, fields): every node tag and field name in the stored rules of this database, for the pin tests."""
+    rows = connection.execute(VOCABULARY).fetchall()
+    return sorted(row[1] for row in rows if row[0] == "tag"), sorted(row[1] for row in rows if row[0] == "field")
 
 
 def reg_oids(connection):
