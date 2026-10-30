@@ -467,5 +467,72 @@ db_control input-privilege-reported-as-not-lockable src/table_diff/compare.py \
   tests/test_types.py::test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table \
   'with pytest.raises(EngineError) as caught:'
 
+# Review round 6 (decision 0009): the node allowlist, composites, the examples' savepoint, the pinned settings
+db_control node-tags-not-checked src/table_diff/catalog.py \
+  "      EXISTS (SELECT 1 FROM pg_catalog.regexp_matches(r.t, '\{([A-Z_]+)', 'g') AS m WHERE (m)[1] <> ALL(%s::pg_catalog.text[]))" \
+  "      EXISTS (SELECT 1 FROM pg_catalog.regexp_matches(r.t, '\{([A-Z_]+)', 'g') AS m WHERE (m)[1] <> ALL(%s::pg_catalog.text[]) AND false)" \
+  tests/test_nodes.py::test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not \
+  'assert catalog.read_closure(reader, oid, tags=sorted(catalog.ALLOWED_TAGS - {"OPEXPR"})).opaque == ("unparsed_rule",)'
+
+db_control node-fields-not-checked src/table_diff/catalog.py \
+  "      OR EXISTS (SELECT 1 FROM pg_catalog.regexp_matches(r.t, ':([A-Za-z_]+) ', 'g') AS m WHERE (m)[1] <> ALL(%s::pg_catalog.text[]))" \
+  "      OR EXISTS (SELECT 1 FROM pg_catalog.regexp_matches(r.t, ':([A-Za-z_]+) ', 'g') AS m WHERE (m)[1] <> ALL(%s::pg_catalog.text[]) AND false)" \
+  tests/test_nodes.py::test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not \
+  'assert catalog.read_closure(reader, oid, fields=sorted(catalog.ALLOWED_FIELDS - {"varattno"})).opaque == ("unparsed_rule",)'
+
+db_control allowed-tag-never-exercised src/table_diff/catalog.py \
+  '"BOOLEANTEST", "COERCETODOMAIN", "FIELDSELECT",' \
+  '"BOOLEANTEST", "COERCETODOMAIN", "FIELDSELECT", "GROUPINGFUNC",' \
+  tests/test_nodes.py::test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry \
+  'assert sorted(catalog.ALLOWED_TAGS - tags) == []'
+
+db_control tag-neither-allowed-nor-refused src/table_diff/catalog.py \
+  '"JSONBEHAVIOR", "JSONCONSTRUCTOREXPR", "JSONEXPR", "JSONFORMAT",' \
+  '"JSONBEHAVIOR", "JSONCONSTRUCTOREXPR", "JSONFORMAT",' \
+  tests/test_nodes.py::test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus_is_allowed_or_explicitly_refused \
+  'assert sorted(tags - catalog.ALLOWED_TAGS - catalog.REFUSED_TAGS) == []'
+
+db_control tag-without-a-reason docs/decisions/0009-m2-fail-closed-rules.md \
+  '| `ROWEXPR` |' \
+  '| `ROWEXPRS` |' \
+  tests/test_nodes.py::test_the_decision_names_a_reason_for_every_allowed_node_tag_audited_type_and_pinned_setting_and_no_other \
+  'assert sorted(table_keys(text, "## Node tags")) == sorted(catalog.ALLOWED_TAGS)'
+
+db_control composites-not-fingerprinted src/table_diff/catalog.py \
+  '    composites = tuple((row[0], row[1]) for row in connection.execute(COMPOSITES, [oid]).fetchall())' \
+  '    composites = ()' \
+  tests/test_shapes.py::test_an_attribute_added_to_a_composite_in_the_window_is_detected_and_the_final_state_differs \
+  "$CHANGED"
+
+db_control dropped-attributes-not-fingerprinted src/table_diff/catalog.py \
+  "FROM pg_catalog.pg_attribute a WHERE a.attrelid = ty.typrelid AND a.attnum > 0), ''))" \
+  "FROM pg_catalog.pg_attribute a WHERE a.attrelid = ty.typrelid AND a.attnum > 0 AND NOT a.attisdropped), ''))" \
+  tests/test_shapes.py::test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains \
+  "$CHANGED"
+
+db_control row-versions-not-fingerprinted src/table_diff/catalog.py \
+  "                                    || ':' || a.xmin::pg_catalog.text, ',' ORDER BY a.attnum)" \
+  "                                    , ',' ORDER BY a.attnum)" \
+  tests/test_shapes.py::test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change \
+  "$CHANGED"
+
+db_control examples-cancel-aborts-the-transaction src/table_diff/compare.py \
+  '            connection.execute("ROLLBACK TO SAVEPOINT examples")' \
+  '            pass' \
+  tests/test_shapes.py::test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference \
+  'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)'
+
+db_control timezone-abbreviations-not-pinned src/table_diff/compare.py \
+  '"timezone_abbreviations": "Default", ' \
+  '' \
+  tests/test_shapes.py::test_the_role_cannot_change_what_a_timezone_abbreviation_means \
+  'assert run("tv", "tref", connection_options={"options": "-c timezone_abbreviations=India"}) == base'
+
+db_control array-nulls-not-pinned src/table_diff/compare.py \
+  ', "array_nulls": "on"}' \
+  '}' \
+  tests/test_shapes.py::test_the_role_cannot_change_how_an_array_literal_reads_null \
+  'assert run("av", "aref", connection_options={"options": "-c array_nulls=off"}) == base'
+
 [ "$failures" -eq 0 ] || { echo "m2_controls: $failures control(s) did not fail as required" >&2; exit 1; }
 echo "m2_controls: passed (every mutation failed its guarding test at the assertion under test)"
