@@ -1,0 +1,1 @@
+>       assert "FAIL over_budget_running: dc containers hold 3.10 CPUs and 5120 MiB" in result.stdout, result.stdout

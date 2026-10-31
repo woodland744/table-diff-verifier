@@ -1,0 +1,52 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with an enum] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x72de38a9ad80>
+name = 'composite with an enum'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_types.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with an enum]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.22s

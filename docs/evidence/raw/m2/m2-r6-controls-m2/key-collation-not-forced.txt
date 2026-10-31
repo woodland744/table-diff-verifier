@@ -1,0 +1,50 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-text-case-insensitive-keys] _
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7fbf7aa6ac60>
+loaded = True, name = 'hand-text-case-insensitive-keys'
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_the_engine_equals_the_hand_written_expectation_and_loses_nothing(reader, loaded, name):
+        record, before, after = engine(reader, name)
+        assert_partitions(record, reader, before, after)
+        if name in TSV:
+            got, want = replay.tsv_line(record), TSV[name]
+            assert {k: got[k] for k in got} == {k: want[k] for k in got}
+        else:
+>           assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+E           AssertionError: assert {'outcome': '...': False, ...} == {'outcome': '...': False, ...}
+E             
+E             Omitting 5 identical items, use -vv to show
+E             Differing items:
+E             {'changed': {'n': 0}} != {'changed': {'n': 1}}
+E             {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [['A']], 'duplicate_after': [['A']], ...}} != {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}}
+E             {'not_compared': [{'code': 'duplicate_key', 'side': 'after'}, {'code': 'duplicate_key', 'side': 'before'}]} != {'not_compared': []}
+E             {'rows': {'before': 3, 'after': 3, 'paired': 1, 'only_before': 0, ...}} != {'rows': {'before': 3, 'after': 3, 'paired': ...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_cases_engine.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-text-case-insensitive-keys]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 3.93s

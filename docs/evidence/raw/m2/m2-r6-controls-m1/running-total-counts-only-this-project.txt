@@ -1,0 +1,46 @@
+F
+=================================== FAILURES ===================================
+____________ test_other_dc_repo_containers_count_toward_the_budget _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_other_dc_repo_containers_0')
+
+    def test_other_dc_repo_containers_count_toward_the_budget(tmp_path):
+        """The stack (2.20, 2560) plus another repo's 0.90 CPUs and 2560 MiB is 3.10 CPUs and 5120 MiB: over."""
+        containers, procs = running(SERVICES)
+        other = container("dev", project="dc-other-repo", repo="other-repo", cpus=0.9, mib=2560)
+        result = run(write_facts(tmp_path, VALID, containers + [other], procs))
+>       assert "FAIL over_budget_running: dc containers hold 3.10 CPUs and 5120 MiB" in result.stdout, result.stdout
+E       AssertionError: dev: 1.00 CPUs, 1280 MiB
+E         oracle: 0.20 CPUs, 256 MiB
+E         postgres: 1.00 CPUs, 1024 MiB
+E         tools: 2.20 CPUs, 2560 MiB
+E         secrets: 0.10 CPUs, 64 MiB
+E         containers: 3 checked
+E         running dc total: 2.20 CPUs, 2560 MiB
+E         negative bind_outside_repo: failed as expected (dev binds /home)
+E         negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])
+E         negative docker_socket: failed as expected (dev mounts /var/run/docker.sock)
+E         negative host_network: failed as expected (dev network_mode: host)
+E         negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+E         negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+E         negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+E         negative privileged: failed as expected (dev privileged: True)
+E         negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+E         negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+E         negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+E         negative unlabelled: failed as expected (service dev)
+E         negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+E         negative container_replaced: failed as expected
+E         negative dirty_tree: failed as expected
+E         negative stack_not_running: failed as expected
+E         negative stale_image_tree: failed as expected
+E         check_compose: passed
+E         
+E       assert 'FAIL over_budget_running: dc containers hold 3.10 CPUs and 5120 MiB' in 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n'
+E        +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.QUYxto/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n", stderr='').stdout
+
+tests/infra/test_check_compose.py:438: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_other_dc_repo_containers_count_toward_the_budget
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.23s

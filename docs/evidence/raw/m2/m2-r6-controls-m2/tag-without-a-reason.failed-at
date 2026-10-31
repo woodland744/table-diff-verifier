@@ -1,0 +1,1 @@
+>       assert sorted(table_keys(text, "## Node tags")) == sorted(catalog.ALLOWED_TAGS)

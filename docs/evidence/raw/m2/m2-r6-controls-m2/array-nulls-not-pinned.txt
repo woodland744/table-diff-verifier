@@ -1,0 +1,47 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_________ test_the_role_cannot_change_how_an_array_literal_reads_null __________
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x72cc2a0db590>
+
+    def test_the_role_cannot_change_how_an_array_literal_reads_null(loader):
+        build(loader, "CREATE TABLE shapes.an (id int, s text)", "INSERT INTO shapes.an VALUES (1, '{a,NULL}')",
+              "CREATE VIEW shapes.av AS SELECT id, coalesce((s::text[])[2], 'was null') AS v FROM shapes.an",
+              "CREATE TABLE shapes.aref (id int, v text)", "INSERT INTO shapes.aref VALUES (1, 'was null')")
+        base = run("av", "aref")
+        assert [item for item in base["not_compared"] if item["code"] == "opaque_dependency"] == [] and base["outcome"] == "identical"
+>       assert run("av", "aref", connection_options={"options": "-c array_nulls=off"}) == base
+E       AssertionError: assert {'outcome': '...': False, ...} == {'outcome': '...': False, ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Differing items:
+E         {'outcome': 'different'} != {'outcome': 'identical'}
+E         {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}} != {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}}
+E         {'changed': {'v': 1}} != {'changed': {'v': 0}}
+E         {'exit': 1} != {'exit': 0}
+E         {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}} != {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}}
+E         Use -v to get more diff
+
+tests/test_shapes.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shapes.py::test_the_role_cannot_change_how_an_array_literal_reads_null
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.35s
