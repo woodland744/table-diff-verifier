@@ -15,6 +15,7 @@ import pytest
 
 from conftest import connect
 from table_diff import catalog, compare
+from table_diff.errors import EngineError
 from test_closure import ddl, waits_for_the_engine
 from test_consistency import Engine  # noqa: F401
 
@@ -231,7 +232,15 @@ def test_the_unforced_race_never_reports_identical_and_complete_for_relations_th
     histogram = {}
     try:
         for _ in range(30):
-            record = run("p", "pref", timeout=60)
+            try:
+                record = run("p", "pref", timeout=60)
+            except EngineError as error:
+                # The one other outcome the closing run of round 6 met: the partition set moved between two
+                # statements of the snapshot and the engine's own structural guard stopped the run (decision 0009, "Found by the
+                # closing run"). It is an error, never a verdict; any other error is a failure.
+                assert (error.role, error.code) == ("engine", "partition_mismatch"), error
+                histogram[("error", error.code)] = histogram.get(("error", error.code), 0) + 1
+                continue
             key = (record["outcome"], record["complete"], tuple(item["code"] for item in record["not_compared"]))
             histogram[key] = histogram.get(key, 0) + 1
             assert record["outcome"] != "identical", record
@@ -241,6 +250,24 @@ def test_the_unforced_race_never_reports_identical_and_complete_for_relations_th
     with capsys.disabled():
         print(f"\nrace outcomes over 30 runs and {attempts['cycles']} attach/detach cycles: {sorted(histogram.items())}")
     assert attempts["cycles"] > 0
+
+
+def test_a_partition_attached_between_the_totals_and_the_counts_stops_at_the_structural_guard_and_is_never_identical(loader, monkeypatch):
+    """The cause of the one error the unforced race can end in: ATTACH PARTITION is not MVCC-safe, so a query of the parent inside
+    an open snapshot sees the new partition's rows. Forced here between the two statements: the totals say 2 rows, the counts see 3."""
+    partitioned(loader)
+    real = compare.read_counts
+
+    def attach_then_read(session, plan, totals_before, totals_after):
+        assert totals_before[0] == 2, totals_before
+        with connect("fixture_loader") as other:
+            other.execute("ALTER TABLE trust.p ATTACH PARTITION trust.p2 FOR VALUES FROM (3) TO (6)")
+        return real(session, plan, totals_before, totals_after)
+
+    monkeypatch.setattr(compare, "read_counts", attach_then_read)
+    with pytest.raises(EngineError) as raised:
+        run("p", "pref")
+    assert (raised.value.role, raised.value.code) == ("engine", "partition_mismatch")
 
 
 def test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not(loader):

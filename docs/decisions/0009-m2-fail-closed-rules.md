@@ -170,3 +170,21 @@ type and range over a user type.
 - A finer class than `type`, a connect timeout on the validation connection, and the `password=` caller (decision 0008).
 - Locking a composite's relation where it is a table (it would prevent the change instead of detecting it); needs the table in the
   closure.
+
+## Found by the closing run (round 6)
+
+The closing run of round 6 failed once: `test_the_unforced_race_never_reports_identical_and_complete_for_relations_that_differ_in_every_committed_state`
+raised `EngineError: engine: partition_mismatch` out of `compare.compare` (one failure in the closing run's single execution
+of the test; it had passed in the 20 repeat runs, the whole-suite run and the earlier fresh-clone run, so the rate is low and unmeasured). Nothing in round 6 touches that path. The cause, shown by a probe and now by a forced test
+(`test_a_partition_attached_between_the_totals_and_the_counts_stops_at_the_structural_guard_and_is_never_identical`): `ALTER TABLE
+... ATTACH PARTITION` takes only `SHARE UPDATE EXCLUSIVE` on the parent, which does not conflict with the engine's `ACCESS SHARE`,
+and it is not MVCC-safe: a query of the parent inside an open `REPEATABLE READ` snapshot sees the attached partition's rows (the
+probe read 2 rows, then 3 after the attach committed). When that lands between the totals statements and the counts statement,
+the counts do not add up to the totals and the structural guard in `read_counts` stops the run before the validation under the
+locks could report `relation_changed`.
+
+Decision: the outcome is an error (exit 3), never a verdict, so the property the test pins (never `identical`) holds. The test now
+accepts exactly this one error and counts it in its histogram; any other error still fails it. The engine is not changed in round 6:
+the engine was reviewed as it stands, and mapping the guard to `relation_changed` when the validation finds a change is a
+behaviour change that needs its own review. Recorded for v0.1.1: on a partition mismatch run `session.validate` and report
+`relation_changed` (exit 2) if it finds a change, and keep the error only when it finds none (a real engine fault).
