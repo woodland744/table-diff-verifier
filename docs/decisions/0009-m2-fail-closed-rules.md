@@ -50,13 +50,13 @@ transaction is aborted and the run ended in `database_error`; P3-1 `timezone_abb
    `relation_changed` (conservative). No fixture case compares a composite column (composite columns of tables are not compared,
    `unsupported_type`), so no expectation changes.
 4. **P2: a savepoint around the examples, not the pid read alone.** The pid is now read in the statement that takes the snapshot
-   (`Session.settings`), and the examples run in `SAVEPOINT examples`, rolled back on a time-out. Reading the pid early alone would
+   (`Session.settings`), and the examples run in `SAVEPOINT examples`, rolled back to on a time-out. Reading the pid early alone would
    have stopped the `InFailedSqlTransaction` but would have left an aborted transaction, and an aborted transaction has already
-   released its locks: the validation would then find the run's locks missing and report `relation_changed`, which is wrong for a
-   run whose counts were read under locks and a snapshot. The rollback to the savepoint keeps the locks and the snapshot taken before
-   it. `test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference` uses a real server-side cancellation
-   (`pg_sleep` under the remaining time) and asserts `different`, exit 1, `timed_out`, and the exact counts; the control removes the
-   savepoint.
+   released its locks (observed: `pg_locks` lists nothing for its pid): the validation would then find the run's locks missing and
+   report `relation_changed`, which is wrong for a run whose counts were read under locks and a snapshot. With the savepoint an
+   error aborts only the subtransaction; the locks the run took before it, and the snapshot, stay. The control removes the
+   `SAVEPOINT`. `test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference` uses a real server-side cancellation
+   (`pg_sleep` under the remaining time) and asserts `different`, exit 1, `timed_out`, and the exact counts.
 5. **P3-1: both settings are pinned** (`timezone_abbreviations = Default`, `array_nulls = on`), each with a test that changes the
    role's value and requires the identical record. Decision 0008 item 4 is corrected in place.
 6. **The reasons are pinned** (sections below): `tests/test_nodes.py::test_the_decision_names_a_reason_for_every_allowed_node_tag_audited_type_and_pinned_setting_and_no_other`

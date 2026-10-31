@@ -298,7 +298,7 @@ db_control relations-named-by-the-rule-not-checked src/table_diff/catalog.py \
 db_control rule-shape-not-guarded src/table_diff/catalog.py \
   'WHERE n_func <> f_func OR n_op <> f_op OR n_agg <> f_agg OR n_win <> f_win OR unknown_field' \
   'WHERE n_func <> f_func OR n_op <> f_op OR n_agg <> f_agg OR n_win <> f_win' \
-  "tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[tablesample]" \
+  "tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[range frame]" \
   'assert record["complete"] is False and record["rows"] is None'
 
 db_control an-audited-function-dropped-from-the-list src/table_diff/catalog.py \
@@ -516,11 +516,11 @@ db_control row-versions-not-fingerprinted src/table_diff/catalog.py \
   tests/test_shapes.py::test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change \
   "$CHANGED"
 
-db_control examples-cancel-aborts-the-transaction src/table_diff/compare.py \
-  '            connection.execute("ROLLBACK TO SAVEPOINT examples")' \
-  '            pass' \
+db_control examples-not-in-a-savepoint src/table_diff/compare.py \
+  '        connection.execute("SAVEPOINT examples")' \
+  '        pass' \
   tests/test_shapes.py::test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference \
-  'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)'
+  'record = run("a", "b")'
 
 db_control timezone-abbreviations-not-pinned src/table_diff/compare.py \
   '"timezone_abbreviations": "Default", ' \
