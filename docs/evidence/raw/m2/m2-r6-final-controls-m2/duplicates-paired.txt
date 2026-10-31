@@ -1,0 +1,68 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before] _
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7d5d1c346f60>
+loaded = True, name = 'matrix-int4-key-duplicate-before'
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_the_engine_equals_the_hand_written_expectation_and_loses_nothing(reader, loaded, name):
+>       record, before, after = engine(reader, name)
+                                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cases_engine.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cases_engine.py:44: in engine
+    return compare.compare(reader, before, after, case["key"], case.get("exclude") or (), **options), before, after
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/table_diff/compare.py:469: in compare
+    record, classes, relations = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/table_diff/compare.py:434: in execute
+    counts, changed = read_counts(session, plan, totals_before, totals_after)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+session = <table_diff.compare.Session object at 0x7d5d1c2c21b0>
+plan = <table_diff.compare.Plan object at 0x7d5d1eb26c30>
+totals_before = (4, 0), totals_after = (3, 0)
+
+    def read_counts(session, plan, totals_before, totals_after):
+        row = session.run(plan.counts(), label="counts")[0]
+        dup_keys_b, dup_keys_a, dup_rows_b, dup_rows_a, held_b, held_a, paired, only_b, only_a, changed_rows, *per_column = row
+        counts = {
+            "before": totals_before[0], "after": totals_after[0], "paired": paired, "only_before": only_b, "only_after": only_a,
+            "unchanged": paired - changed_rows, "changed": changed_rows,
+            "duplicate_keys": {"before": dup_keys_b, "after": dup_keys_a}, "duplicate_rows": {"before": dup_rows_b, "after": dup_rows_a},
+            "withheld_by_other_side": {"before": held_b, "after": held_a}, "null_key_rows": {"before": totals_before[1], "after": totals_after[1]},
+        }
+        for side, only in (("before", "only_before"), ("after", "only_after")):
+            classes = (counts["paired"] + counts[only] + counts["duplicate_rows"][side] + counts["withheld_by_other_side"][side]
+                       + counts["null_key_rows"][side])
+            if classes != counts[side]:
+>               raise EngineError("engine", "partition_mismatch")
+E               table_diff.errors.EngineError: engine: partition_mismatch
+
+src/table_diff/compare.py:375: EngineError
+=========================== short test summary info ============================
+FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 2.14s

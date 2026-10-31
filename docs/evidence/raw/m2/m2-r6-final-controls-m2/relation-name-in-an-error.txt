@@ -1,0 +1,36 @@
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t004650z-8b6e30-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+________ test_anything_else_is_not_found_without_naming_the_input[seq] _________
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7ff3858cb800>
+probe = 'catalog_probe', name = 'seq'
+
+    @pytest.mark.parametrize("name", ["seq", "idx", "nothing", "parted_1_pkey", "Dropped", "wide.x"])
+    def test_anything_else_is_not_found_without_naming_the_input(reader, probe, name):
+        with pytest.raises(EngineError) as caught:
+            catalog.read_relation(reader, probe, name, role="before")
+>       assert (caught.value.role, caught.value.code) == ("before", "relation_not_found") and name not in str(caught.value)
+E       AssertionError: assert (('before', 'r...not_foundseq') == ('before', 'r...on_not_found')
+E         
+E         At index 1 diff: 'relation_not_foundseq' != 'relation_not_found'
+E         Use -v to get more diff)
+
+tests/test_catalog.py:85: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_catalog.py::test_anything_else_is_not_found_without_naming_the_input[seq]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.15s
