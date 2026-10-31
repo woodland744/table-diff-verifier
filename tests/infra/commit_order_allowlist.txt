@@ -7,3 +7,4 @@ beae41402 Rules section 7 table normalised to three columns so every row carries
 def3880d1 Rules section 7 and decision 0007 updated for round 4 (known-good lists, validation under the locks): documentation only; no expected.json, matrix.tsv or case.json line is affected.
 50cfd844d Rules section 7 updated for round 5 (type closure, rows 9, 14, 17, 18; a PostgreSQL 18 virtual generated column note): documentation only; no expected.json, matrix.tsv or case.json line is affected
 6614f81 Rules section 7 updated for round 6 (composites, node kinds, the examples' savepoint; rows 19 to 21): documentation only; no expected.json, matrix.tsv or case.json line is affected
+206a9976d Rules section 7 row 21 wording (an error in a savepoint aborts only the subtransaction): documentation only; no expected.json, matrix.tsv or case.json line is affected
