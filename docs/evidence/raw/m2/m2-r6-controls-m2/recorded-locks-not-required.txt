@@ -1,27 +1,27 @@
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Created
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 ______ test_validation_that_finds_none_of_the_engines_locks_fails_closed _______
 
-loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x72527f9e6480>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72527f9e4950>
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x730a3a476ab0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x730a3a4fbb60>
 
     def test_validation_that_finds_none_of_the_engines_locks_fails_closed(loader, monkeypatch):
         """Behind a pooler the backend pid the client sees is not the server's: the second session would list no locks at all and the

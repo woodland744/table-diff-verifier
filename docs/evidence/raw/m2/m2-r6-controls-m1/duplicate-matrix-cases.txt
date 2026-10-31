@@ -15,4 +15,4 @@ tests/test_fixtures.py:72: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_fixtures.py::test_no_two_matrix_cases_hold_the_same_data - ...
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.12s
+1 failed in 0.13s

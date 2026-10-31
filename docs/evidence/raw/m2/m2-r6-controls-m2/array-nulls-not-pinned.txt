@@ -1,26 +1,26 @@
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Created
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _________ test_the_role_cannot_change_how_an_array_literal_reads_null __________
 
-loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x72cc2a0db590>
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x79bd8d799730>
 
     def test_the_role_cannot_change_how_an_array_literal_reads_null(loader):
         build(loader, "CREATE TABLE shapes.an (id int, s text)", "INSERT INTO shapes.an VALUES (1, '{a,NULL}')",
@@ -33,11 +33,11 @@ E       AssertionError: assert {'outcome': '...': False, ...} == {'outcome': '..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
+E         {'exit': 1} != {'exit': 0}
+E         {'changed': {'v': 1}} != {'changed': {'v': 0}}
+E         {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}} != {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}}
 E         {'outcome': 'different'} != {'outcome': 'identical'}
 E         {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}} != {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}}
-E         {'changed': {'v': 1}} != {'changed': {'v': 0}}
-E         {'exit': 1} != {'exit': 0}
-E         {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}} != {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}}
 E         Use -v to get more diff
 
 tests/test_shapes.py:151: AssertionError

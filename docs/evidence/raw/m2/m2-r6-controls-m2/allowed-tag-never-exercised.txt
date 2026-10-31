@@ -1,26 +1,26 @@
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Created
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry _
 
-loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x799f50b9b500>
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7042e93cc290>
 
     def test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry(loader):
         build_corpus(loader)

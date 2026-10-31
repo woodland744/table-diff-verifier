@@ -1,27 +1,27 @@
- Network dc-table-diff-verifier-run-ci-20261208t225519z-d30a73_default  Creating
- Network dc-table-diff-verifier-run-ci-20261208t225519z-d30a73_default  Created
- Volume "dc-table-diff-verifier-run-ci-20261208t225519z-d30a73_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-ci-20261208t225519z-d30a73_pgdata"  Created
- Volume "dc-table-diff-verifier-run-ci-20261208t225519z-d30a73_secrets"  Creating
- Volume "dc-table-diff-verifier-run-ci-20261208t225519z-d30a73_secrets"  Created
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-secrets-1  Creating
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-secrets-1  Created
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-postgres-1  Creating
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-postgres-1  Created
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-secrets-1  Starting
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-secrets-1  Started
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-secrets-1  Waiting
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-secrets-1  Exited
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-postgres-1  Starting
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-postgres-1  Started
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-postgres-1  Waiting
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-secrets-1  Waiting
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-secrets-1  Exited
- Container dc-table-diff-verifier-run-ci-20261208t225519z-d30a73-postgres-1  Healthy
+ Network dc-table-diff-verifier-run-ci-20261208t234548z-890afe_default  Creating
+ Network dc-table-diff-verifier-run-ci-20261208t234548z-890afe_default  Created
+ Volume "dc-table-diff-verifier-run-ci-20261208t234548z-890afe_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261208t234548z-890afe_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261208t234548z-890afe_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261208t234548z-890afe_secrets"  Created
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-secrets-1  Creating
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-secrets-1  Created
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-postgres-1  Creating
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-postgres-1  Created
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-secrets-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-secrets-1  Started
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-postgres-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-postgres-1  Started
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261208t234548z-890afe-postgres-1  Healthy
 stack baseline:
-dev 08d1e83b4240f14e3750d7335bcc086c89e12525aac9edaa23ec3806ce4968e2 2026-12-08T22:55:27.171578162Z 0
-oracle 0fb7f8750b89e8a0285be4a49261590b0998e0e7b2c17b21f55ec828873b9820 2026-12-08T22:55:27.517257458Z 0
-postgres 0fde9bb65c416d224c34061011e9de5ee0f0becf7bbd72ab2be38b1369cfd197 2026-12-08T22:55:21.335518955Z 0
+dev fcb01c8e07963b63e452fe5f073da293e7000658bec83a89b9f5e67aa6a745b6 2026-12-08T23:45:56.849242247Z 0
+oracle 2c658d0abcfda587d5607b83bf79b208004ce18c06fbb325e32fbd4d9957f782 2026-12-08T23:45:57.175880845Z 0
+postgres a0841cf714476dd2d3d92a8b4cdf979af0e635ccf38df4b7fc5fced8927f8f72 2026-12-08T23:45:50.963049767Z 0
 dev: 1.00 CPUs, 1280 MiB
 oracle: 0.20 CPUs, 256 MiB
 postgres: 1.00 CPUs, 1024 MiB
@@ -52,7 +52,7 @@ platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
 rootdir: /workspace
 configfile: pyproject.toml
 testpaths: tests
-collected 2959 items
+collected 2960 items
 
 tests/infra/test_check_compose.py ...................................... [  1%]
 ........................................................................ [  3%]
@@ -104,20 +104,20 @@ tests/test_fixtures.py ................................................. [ 68%]
 tests/test_identifiers.py .............................................. [ 91%]
 .............                                                            [ 92%]
 tests/test_no_line_splitting.py ........................                 [ 92%]
-tests/test_no_string_built_sql.py ...                                    [ 93%]
+tests/test_no_string_built_sql.py ...                                    [ 92%]
 tests/test_nodes.py .........................................            [ 94%]
 tests/test_replay.py ..................                                  [ 94%]
 tests/test_roles.py ........................................             [ 96%]
 tests/test_rules_section7.py ..                                          [ 96%]
 tests/test_rules_semantics.py .................................          [ 97%]
 tests/test_shapes.py ...........                                         [ 97%]
-tests/test_text_hygiene.py ...                                           [ 98%]
+tests/test_text_hygiene.py ...                                           [ 97%]
 tests/test_trust.py .................................
-race outcomes over 30 runs and 130 attach/detach cycles: [(('different', True, ()), 8), (('incomplete', False, ('relation_changed',)), 22)]
-..                  [ 99%]
+race outcomes over 30 runs and 146 attach/detach cycles: [(('different', True, ()), 2), (('incomplete', False, ('relation_changed',)), 28)]
+...                 [ 99%]
 tests/test_types.py ........................                             [100%]
 
-======================= 2959 passed in 280.89s (0:04:40) =======================
+======================= 2960 passed in 280.47s (0:04:40) =======================
 dev: 1.00 CPUs, 1280 MiB
 oracle: 0.20 CPUs, 256 MiB
 postgres: 1.00 CPUs, 1024 MiB

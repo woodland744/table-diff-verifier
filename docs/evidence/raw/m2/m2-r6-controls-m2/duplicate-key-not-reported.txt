@@ -1,26 +1,26 @@
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Created
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before] _
 
-reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x71aff366af00>
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7ca45e426f90>
 loaded = True, name = 'matrix-int4-key-duplicate-before'
 
     @pytest.mark.parametrize("name", NAMES)
@@ -34,14 +34,14 @@ E           AssertionError: assert {'outcome': '...re': '4', ...} == {'outcome':
 E             
 E             Omitting 21 identical items, use -vv to show
 E             Differing items:
-E             {'exit': '0'} != {'exit': '2'}
-E             {'not_compared': ''} != {'not_compared': 'duplicate_key:before'}
-E             {'complete': 'true'} != {'complete': 'false'}
 E             {'outcome': 'identical'} != {'outcome': 'incomplete'}
+E             {'not_compared': ''} != {'not_compared': 'duplicate_key:before'}
+E             {'exit': '0'} != {'exit': '2'}
+E             {'complete': 'true'} != {'complete': 'false'}
 E             Use -v to get more diff
 
 tests/test_cases_engine.py:53: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-duplicate-before]
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 2.36s
+1 failed in 2.65s

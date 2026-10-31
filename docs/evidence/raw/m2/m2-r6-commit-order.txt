@@ -1,4 +1,4 @@
-# generated at ad2529b by: git log --reverse --format='%h %s' 22c98b1..ad2529b
+# generated at 02ead86 by: git log --reverse --format='%h %s' 22c98b1..02ead86
 ff82814 test(m2-r6): node-tag and field allowlist, JSON_VALUE types, composite shape, server-side cancellation of the examples, pinned settings (red until the fixes)
 d58392c test(m2-r6): the no-change composite case compares equal text
 87114c8 test(m2-r6): corpus entry for a row constructor, the narrower-list scan test, rename-and-back, the phantom-entry pin, the failure message of the cancellation test
@@ -7,6 +7,8 @@ d58392c test(m2-r6): the no-change composite case compares equal text
 06ca5d1 test(m2-r6): controls for the node allowlist, composites, the savepoint and the pinned settings; the allowlist names the round-6 rules update
 206a997 test(m2-r6): two controls re-aimed (the range frame is what the old shape guard still alone refuses; the savepoint is what keeps the locks); decision 0009 item 4 says why
 ad2529b test(m2-r6): the allowlist names the row 21 wording edit
+03b54f9 docs(m2-r6): round-6 evidence on ad2529b with raw logs; row 36 pending until the closing runs
+02ead86 test(m2-r6): the unforced race accepts the structural guard's partition_mismatch as an error outcome; a forced test shows the cause (ATTACH is not MVCC-safe); decision 0009 records it and the v0.1.1 follow-up
 
 == allowlist (tests/infra/commit_order_allowlist.txt)
 d31fe05 The engine commit also edited docs/comparison-rules.md (one sentence on excluded key columns) and decision 12's timetz test wording; found by the M2 review (P3-4), accepted after checking that no expected value changed.

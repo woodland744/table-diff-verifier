@@ -53,4 +53,4 @@ tests/infra/test_check_compose.py:450: AssertionError
 =========================== short test summary info ============================
 FAILED tests/infra/test_check_compose.py::test_other_dc_repo_containers_exactly_at_the_budget_pass
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.23s
+1 failed in 0.25s

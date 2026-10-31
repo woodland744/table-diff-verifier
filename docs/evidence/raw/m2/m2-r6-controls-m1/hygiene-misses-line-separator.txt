@@ -20,4 +20,4 @@ tests/test_text_hygiene.py:79: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_text_hygiene.py::test_the_check_reports_each_kind_without_echoing_the_line
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.05s
+1 failed in 0.03s

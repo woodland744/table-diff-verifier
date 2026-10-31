@@ -1,29 +1,29 @@
- Network dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c_default  Creating
- Network dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c_default  Created
- Volume "dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c_secrets"  Creating
- Volume "dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c_secrets"  Created
- Volume "dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c_pgdata"  Created
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-secrets-1  Creating
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-secrets-1  Created
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-postgres-1  Creating
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-postgres-1  Created
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-secrets-1  Starting
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-secrets-1  Started
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-secrets-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-secrets-1  Exited
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-postgres-1  Starting
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-postgres-1  Started
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-secrets-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-postgres-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-secrets-1  Exited
- Container dc-table-diff-verifier-run-pytest-20261208t231749z-65ea8c-postgres-1  Healthy
+ Network dc-table-diff-verifier-run-pytest-20261209t000833z-65df32_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261209t000833z-65df32_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t000833z-65df32_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t000833z-65df32_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t000833z-65df32_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t000833z-65df32_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t000833z-65df32-postgres-1  Healthy
 ============================= test session starts ==============================
 platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
 cachedir: .pytest_cache
 rootdir: /workspace
 configfile: pyproject.toml
-collecting ... collected 2768 items
+collecting ... collected 2769 items
 
 tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-adversarial-mixed-case] PASSED [  0%]
 tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-adversarial-quotes-and-dots] PASSED [  0%]
@@ -467,7 +467,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-bytea-column-excluded-rows-shuffled] PASSED [ 15%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-bytea-column-excluded-columns-shuffled] PASSED [ 15%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-bytea-column-order-changed-rows-reversed] PASSED [ 15%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-bytea-column-order-changed-rows-shuffled] PASSED [ 16%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-bytea-column-order-changed-rows-shuffled] PASSED [ 15%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-bytea-column-order-changed-columns-shuffled] PASSED [ 16%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-bytea-column-removed-rows-reversed] PASSED [ 16%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-bytea-column-removed-rows-shuffled] PASSED [ 16%]
@@ -550,7 +550,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-char5-key-only-before-rows-reversed] PASSED [ 18%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-char5-key-only-before-rows-shuffled] PASSED [ 18%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-char5-key-only-before-columns-shuffled] PASSED [ 18%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-char5-null-on-both-sides-rows-reversed] PASSED [ 19%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-char5-null-on-both-sides-rows-reversed] PASSED [ 18%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-char5-null-on-both-sides-rows-shuffled] PASSED [ 19%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-char5-null-on-both-sides-columns-shuffled] PASSED [ 19%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-char5-null-to-value-rows-reversed] PASSED [ 19%]
@@ -633,7 +633,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float4-key-duplicate-after-columns-shuffled] PASSED [ 21%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float4-key-duplicate-before-rows-reversed] PASSED [ 21%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float4-key-duplicate-before-rows-shuffled] PASSED [ 21%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float4-key-duplicate-before-columns-shuffled] PASSED [ 22%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float4-key-duplicate-before-columns-shuffled] PASSED [ 21%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float4-key-duplicate-before-and-another-key-changed-rows-reversed] PASSED [ 22%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float4-key-duplicate-before-and-another-key-changed-rows-shuffled] PASSED [ 22%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float4-key-duplicate-before-and-another-key-changed-columns-shuffled] PASSED [ 22%]
@@ -716,7 +716,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float8-value-to-null-rows-shuffled] PASSED [ 24%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-float8-value-to-null-columns-shuffled] PASSED [ 24%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int2-column-added-rows-reversed] PASSED [ 24%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int2-column-added-rows-shuffled] PASSED [ 25%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int2-column-added-rows-shuffled] PASSED [ 24%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int2-column-added-columns-shuffled] PASSED [ 25%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int2-column-excluded-rows-reversed] PASSED [ 25%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int2-column-excluded-rows-shuffled] PASSED [ 25%]
@@ -827,7 +827,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int8-column-order-changed-rows-shuffled] PASSED [ 28%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int8-column-order-changed-columns-shuffled] PASSED [ 28%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int8-column-removed-rows-reversed] PASSED [ 28%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int8-column-removed-rows-shuffled] PASSED [ 29%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int8-column-removed-rows-shuffled] PASSED [ 28%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int8-column-removed-columns-shuffled] PASSED [ 29%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int8-identical-rows-reversed] PASSED [ 29%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-int8-identical-rows-shuffled] PASSED [ 29%]
@@ -910,7 +910,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-numeric10_2-null-on-both-sides-rows-reversed] PASSED [ 31%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-numeric10_2-null-on-both-sides-rows-shuffled] PASSED [ 31%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-numeric10_2-null-on-both-sides-columns-shuffled] PASSED [ 31%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-numeric10_2-null-to-value-rows-reversed] PASSED [ 32%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-numeric10_2-null-to-value-rows-reversed] PASSED [ 31%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-numeric10_2-null-to-value-rows-shuffled] PASSED [ 32%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-numeric10_2-null-to-value-columns-shuffled] PASSED [ 32%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-numeric10_2-value-changed-rows-reversed] PASSED [ 32%]
@@ -993,7 +993,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-retype-numeric10_2-to-numeric12_4-equal-columns-shuffled] PASSED [ 34%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-retype-text-to-char3-incomparable-rows-reversed] PASSED [ 34%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-retype-text-to-char3-incomparable-rows-shuffled] PASSED [ 34%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-retype-text-to-char3-incomparable-columns-shuffled] PASSED [ 35%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-retype-text-to-char3-incomparable-columns-shuffled] PASSED [ 34%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-retype-text-to-int4-incomparable-rows-reversed] PASSED [ 35%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-retype-text-to-int4-incomparable-rows-shuffled] PASSED [ 35%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-retype-text-to-int4-incomparable-columns-shuffled] PASSED [ 35%]
@@ -1076,7 +1076,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-time-column-excluded-rows-shuffled] PASSED [ 37%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-time-column-excluded-columns-shuffled] PASSED [ 37%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-time-column-order-changed-rows-reversed] PASSED [ 37%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-time-column-order-changed-rows-shuffled] PASSED [ 38%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-time-column-order-changed-rows-shuffled] PASSED [ 37%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-time-column-order-changed-columns-shuffled] PASSED [ 38%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-time-column-removed-rows-reversed] PASSED [ 38%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-time-column-removed-rows-shuffled] PASSED [ 38%]
@@ -1159,7 +1159,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-timestamp-key-only-before-rows-reversed] PASSED [ 40%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-timestamp-key-only-before-rows-shuffled] PASSED [ 40%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-timestamp-key-only-before-columns-shuffled] PASSED [ 40%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-timestamp-null-on-both-sides-rows-reversed] PASSED [ 41%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-timestamp-null-on-both-sides-rows-reversed] PASSED [ 40%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-timestamp-null-on-both-sides-rows-shuffled] PASSED [ 41%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-timestamp-null-on-both-sides-columns-shuffled] PASSED [ 41%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-timestamp-null-to-value-rows-reversed] PASSED [ 41%]
@@ -1242,7 +1242,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-unsupported-point-columns-shuffled] PASSED [ 43%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-unsupported-timetz-rows-reversed] PASSED [ 43%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-unsupported-timetz-rows-shuffled] PASSED [ 43%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-unsupported-timetz-columns-shuffled] PASSED [ 44%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-unsupported-timetz-columns-shuffled] PASSED [ 43%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-column-added-rows-reversed] PASSED [ 44%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-column-added-rows-shuffled] PASSED [ 44%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-column-added-columns-shuffled] PASSED [ 44%]
@@ -1270,7 +1270,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-key-duplicate-both-rows-reversed] PASSED [ 44%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-key-duplicate-both-rows-shuffled] PASSED [ 44%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-key-duplicate-both-columns-shuffled] PASSED [ 44%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-key-null-key-after-rows-reversed] PASSED [ 45%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-key-null-key-after-rows-reversed] PASSED [ 44%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-key-null-key-after-rows-shuffled] PASSED [ 45%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-key-null-key-after-columns-shuffled] PASSED [ 45%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-uuid-key-null-key-before-rows-reversed] PASSED [ 45%]
@@ -1325,7 +1325,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[m
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-varchar10-key-null-key-after-rows-shuffled] PASSED [ 46%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-varchar10-key-null-key-after-columns-shuffled] PASSED [ 46%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-varchar10-key-null-key-before-rows-reversed] PASSED [ 46%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-varchar10-key-null-key-before-rows-shuffled] PASSED [ 47%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-varchar10-key-null-key-before-rows-shuffled] PASSED [ 46%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-varchar10-key-null-key-before-columns-shuffled] PASSED [ 47%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-varchar10-key-only-after-rows-reversed] PASSED [ 47%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[matrix-varchar10-key-only-after-rows-shuffled] PASSED [ 47%]
@@ -1353,7 +1353,7 @@ tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[s
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[streaming-retro-correction-fct-booking-columns-shuffled] PASSED [ 47%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[streaming-retro-correction-mart-booking-daily-rows-reversed] PASSED [ 47%]
 tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[streaming-retro-correction-mart-booking-daily-rows-shuffled] PASSED [ 47%]
-tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[streaming-retro-correction-mart-booking-daily-columns-shuffled] PASSED [ 48%]
+tests/test_cases_engine.py::test_row_and_column_order_do_not_change_the_result[streaming-retro-correction-mart-booking-daily-columns-shuffled] PASSED [ 47%]
 tests/test_cases_engine.py::test_the_order_the_key_is_declared_in_does_not_change_the_result[hand-composite-key] PASSED [ 48%]
 tests/test_cases_engine.py::test_the_order_the_key_is_declared_in_does_not_change_the_result[streaming-retro-correction-dim-property-history] PASSED [ 48%]
 tests/test_cases_engine.py::test_the_order_the_key_is_declared_in_does_not_change_the_result[streaming-retro-correction-mart-booking-daily] PASSED [ 48%]
@@ -1408,7 +1408,7 @@ tests/test_compare.py::test_ae9_a_difference_only_in_an_excluded_column_is_ident
 tests/test_compare.py::test_an_excluded_column_that_is_added_is_still_a_schema_difference_but_never_incomplete PASSED [ 49%]
 tests/test_compare.py::test_off_path_no_duplicate_no_null_no_unsupported_no_incomparable_retype_and_no_timeout_stay_complete_exit_0 PASSED [ 49%]
 tests/test_compare.py::test_off_path_a_comparable_retype_does_not_make_the_result_incomplete PASSED [ 49%]
-tests/test_compare.py::test_off_path_a_duplicate_on_one_side_does_not_withhold_other_keys_of_the_other_side PASSED [ 50%]
+tests/test_compare.py::test_off_path_a_duplicate_on_one_side_does_not_withhold_other_keys_of_the_other_side PASSED [ 49%]
 tests/test_compare.py::test_text_that_differs_only_in_unicode_normalisation_form_or_as_the_empty_string_is_changed PASSED [ 50%]
 tests/test_compare.py::test_uuid_input_case_and_numeric_scale_and_float_zero_signs_are_not_differences PASSED [ 50%]
 tests/test_compare.py::test_null_keys_on_both_sides_are_counted_listed_and_never_paired_with_each_other PASSED [ 50%]
@@ -1436,7 +1436,7 @@ tests/test_compare.py::test_the_deadline_is_for_the_whole_run_not_for_each_state
 tests/test_compare.py::test_a_known_schema_difference_outranks_the_time_out_in_the_exit_code PASSED [ 50%]
 tests/test_compare.py::test_a_statement_that_is_still_running_when_the_deadline_comes_is_cancelled PASSED [ 50%]
 tests/test_compare.py::test_a_relation_that_runs_out_of_time_does_not_leave_the_connection_in_a_transaction PASSED [ 50%]
-tests/test_compare.py::test_views_materialized_views_and_partitioned_tables_are_compared PASSED [ 51%]
+tests/test_compare.py::test_views_materialized_views_and_partitioned_tables_are_compared PASSED [ 50%]
 tests/test_compare.py::test_twenty_thousand_rows_with_a_known_set_of_differences_are_counted_exactly PASSED [ 51%]
 tests/test_consistency.py::test_a_truncate_and_reload_that_commits_while_the_engine_waits_is_seen_as_the_state_it_made PASSED [ 51%]
 tests/test_consistency.py::test_a_truncate_and_reload_that_rolls_back_leaves_the_engine_the_old_state_whole PASSED [ 51%]
@@ -1519,7 +1519,7 @@ tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-col
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-key-only-before] PASSED [ 53%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-key-only-after] PASSED [ 53%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-key-duplicate-before] PASSED [ 53%]
-tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-key-duplicate-after] PASSED [ 54%]
+tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-key-duplicate-after] PASSED [ 53%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-key-duplicate-both] PASSED [ 54%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-key-duplicate-before-and-another-key-changed] PASSED [ 54%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-int8-key-null-key-before] PASSED [ 54%]
@@ -1602,7 +1602,7 @@ tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar1
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar10-column-excluded] PASSED [ 56%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar10-column-order-changed] PASSED [ 56%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar10-key-only-before] PASSED [ 56%]
-tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar10-key-only-after] PASSED [ 57%]
+tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar10-key-only-after] PASSED [ 56%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar10-key-duplicate-before] PASSED [ 57%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar10-key-duplicate-after] PASSED [ 57%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-varchar10-key-duplicate-both] PASSED [ 57%]
@@ -1630,7 +1630,7 @@ tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-ide
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-value-changed] PASSED [ 57%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-null-to-value] PASSED [ 57%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-value-to-null] PASSED [ 57%]
-tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-null-on-both-sides] PASSED [ 58%]
+tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-null-on-both-sides] PASSED [ 57%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-column-added] PASSED [ 58%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-column-removed] PASSED [ 58%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-bool-column-excluded] PASSED [ 58%]
@@ -1685,7 +1685,7 @@ tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestam
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamp-column-added] PASSED [ 59%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamp-column-removed] PASSED [ 59%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamp-column-excluded] PASSED [ 59%]
-tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamp-column-order-changed] PASSED [ 60%]
+tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamp-column-order-changed] PASSED [ 59%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamp-key-only-before] PASSED [ 60%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamp-key-only-after] PASSED [ 60%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamp-key-duplicate-before] PASSED [ 60%]
@@ -1713,7 +1713,7 @@ tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestam
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-timestamptz-key-null-key-after] PASSED [ 60%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-uuid-identical] PASSED [ 60%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-uuid-value-changed] PASSED [ 60%]
-tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-uuid-null-to-value] PASSED [ 61%]
+tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-uuid-null-to-value] PASSED [ 60%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-uuid-value-to-null] PASSED [ 61%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-uuid-null-on-both-sides] PASSED [ 61%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-uuid-column-added] PASSED [ 61%]
@@ -1768,7 +1768,7 @@ tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-t
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-text-to-int4-incomparable] PASSED [ 62%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-int4-to-text-incomparable] PASSED [ 62%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-char3-to-text-incomparable] PASSED [ 62%]
-tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-text-to-char3-incomparable] PASSED [ 63%]
+tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-text-to-char3-incomparable] PASSED [ 62%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-date-to-timestamp-incomparable] PASSED [ 63%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-float8-to-numeric-incomparable] PASSED [ 63%]
 tests/test_expectations_shape.py::test_a_matrix_line_is_coherent[matrix-retype-numeric-to-float8-incomparable] PASSED [ 63%]
@@ -1796,7 +1796,7 @@ tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-duplica
 tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-enum-and-domain-not-compared] PASSED [ 63%]
 tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-excluded-column-differs-only] PASSED [ 63%]
 tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-float-nan-and-negative-zero] PASSED [ 63%]
-tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-jsonb-not-compared] PASSED [ 64%]
+tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-jsonb-not-compared] PASSED [ 63%]
 tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-numeric-scale-and-row-order] PASSED [ 64%]
 tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-text-case-insensitive-collation] PASSED [ 64%]
 tests/test_expectations_shape.py::test_an_expected_json_is_coherent[hand-text-case-insensitive-keys] PASSED [ 64%]
@@ -1851,7 +1851,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-bytea-key-duplicate-before] PASSED [ 65%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-bytea-key-duplicate-before-and-another-key-changed] PASSED [ 65%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-bytea-key-duplicate-both] PASSED [ 65%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-bytea-key-null-key-after] PASSED [ 66%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-bytea-key-null-key-after] PASSED [ 65%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-bytea-key-null-key-before] PASSED [ 66%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-bytea-key-only-after] PASSED [ 66%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-bytea-key-only-before] PASSED [ 66%]
@@ -1879,7 +1879,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-date-column-added] PASSED [ 66%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-date-column-excluded] PASSED [ 66%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-date-column-order-changed] PASSED [ 66%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-date-column-removed] PASSED [ 67%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-date-column-removed] PASSED [ 66%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-date-identical] PASSED [ 67%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-date-key-duplicate-after] PASSED [ 67%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-date-key-duplicate-before] PASSED [ 67%]
@@ -1934,7 +1934,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int2-identical] PASSED [ 68%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int2-key-duplicate-after] PASSED [ 68%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int2-key-duplicate-before] PASSED [ 68%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int2-key-duplicate-before-and-another-key-changed] PASSED [ 69%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int2-key-duplicate-before-and-another-key-changed] PASSED [ 68%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int2-key-duplicate-both] PASSED [ 69%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int2-key-null-key-after] PASSED [ 69%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int2-key-null-key-before] PASSED [ 69%]
@@ -1962,7 +1962,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int4-value-changed] PASSED [ 69%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int4-value-to-null] PASSED [ 69%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int8-column-added] PASSED [ 69%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int8-column-excluded] PASSED [ 70%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int8-column-excluded] PASSED [ 69%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int8-column-order-changed] PASSED [ 70%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int8-column-removed] PASSED [ 70%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-int8-identical] PASSED [ 70%]
@@ -2017,7 +2017,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-retype-numeric-to-float8-incomparable] PASSED [ 71%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-retype-numeric10_2-to-int4-changed] PASSED [ 71%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-retype-numeric10_2-to-int4-equal] PASSED [ 71%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-retype-numeric10_2-to-numeric12_4-changed] PASSED [ 72%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-retype-numeric10_2-to-numeric12_4-changed] PASSED [ 71%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-retype-numeric10_2-to-numeric12_4-equal] PASSED [ 72%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-retype-text-to-char3-incomparable] PASSED [ 72%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-retype-text-to-int4-incomparable] PASSED [ 72%]
@@ -2045,7 +2045,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-text-null-to-value] PASSED [ 72%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-text-value-changed] PASSED [ 72%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-text-value-to-null] PASSED [ 72%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-time-column-added] PASSED [ 73%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-time-column-added] PASSED [ 72%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-time-column-excluded] PASSED [ 73%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-time-column-order-changed] PASSED [ 73%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-time-column-removed] PASSED [ 73%]
@@ -2073,7 +2073,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-timestamp-key-duplicate-both] PASSED [ 73%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-timestamp-key-null-key-after] PASSED [ 73%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-timestamp-key-null-key-before] PASSED [ 73%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-timestamp-key-only-after] PASSED [ 74%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-timestamp-key-only-after] PASSED [ 73%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-timestamp-key-only-before] PASSED [ 74%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-timestamp-null-on-both-sides] PASSED [ 74%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-timestamp-null-to-value] PASSED [ 74%]
@@ -2100,7 +2100,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-unsupported-int4range] PASSED [ 74%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-unsupported-interval] PASSED [ 74%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-unsupported-json] PASSED [ 74%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-unsupported-jsonb] PASSED [ 75%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-unsupported-jsonb] PASSED [ 74%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-unsupported-point] PASSED [ 75%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-unsupported-timetz] PASSED [ 75%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-uuid-column-added] PASSED [ 75%]
@@ -2128,7 +2128,7 @@ tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canoni
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-varchar10-key-duplicate-after] PASSED [ 75%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-varchar10-key-duplicate-before] PASSED [ 75%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-varchar10-key-duplicate-before-and-another-key-changed] PASSED [ 75%]
-tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-varchar10-key-duplicate-both] PASSED [ 76%]
+tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-varchar10-key-duplicate-both] PASSED [ 75%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-varchar10-key-null-key-after] PASSED [ 76%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-varchar10-key-null-key-before] PASSED [ 76%]
 tests/test_fixtures.py::test_a_case_is_structurally_valid_and_its_file_is_canonical_ascii_json[matrix-varchar10-key-only-after] PASSED [ 76%]
@@ -2156,7 +2156,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-composit
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-duplicate-key-and-another-change] PASSED [ 76%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-enum-and-domain-not-compared] PASSED [ 76%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-excluded-column-differs-only] PASSED [ 76%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-float-nan-and-negative-zero] PASSED [ 77%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-float-nan-and-negative-zero] PASSED [ 76%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-jsonb-not-compared] PASSED [ 77%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-numeric-scale-and-row-order] PASSED [ 77%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[hand-text-case-insensitive-collation] PASSED [ 77%]
@@ -2211,7 +2211,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-char5-
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-char5-key-only-after] PASSED [ 78%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-char5-key-only-before] PASSED [ 78%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-char5-null-on-both-sides] PASSED [ 78%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-char5-null-to-value] PASSED [ 79%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-char5-null-to-value] PASSED [ 78%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-char5-value-changed] PASSED [ 79%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-char5-value-to-null] PASSED [ 79%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-date-column-added] PASSED [ 79%]
@@ -2239,7 +2239,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4-key-duplicate-after] PASSED [ 79%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4-key-duplicate-before] PASSED [ 79%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4-key-duplicate-before-and-another-key-changed] PASSED [ 79%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4-key-duplicate-both] PASSED [ 80%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4-key-duplicate-both] PASSED [ 79%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4-key-null-key-after] PASSED [ 80%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4-key-null-key-before] PASSED [ 80%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-float4-key-only-after] PASSED [ 80%]
@@ -2294,7 +2294,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-k
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-key-null-key-after] PASSED [ 81%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-key-null-key-before] PASSED [ 81%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-key-only-after] PASSED [ 81%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-key-only-before] PASSED [ 82%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-key-only-before] PASSED [ 81%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-null-on-both-sides] PASSED [ 82%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-null-to-value] PASSED [ 82%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-int4-value-changed] PASSED [ 82%]
@@ -2322,7 +2322,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeri
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeric10_2-column-removed] PASSED [ 82%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeric10_2-identical] PASSED [ 82%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeric10_2-key-duplicate-after] PASSED [ 82%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeric10_2-key-duplicate-before] PASSED [ 83%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeric10_2-key-duplicate-before] PASSED [ 82%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeric10_2-key-duplicate-before-and-another-key-changed] PASSED [ 83%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeric10_2-key-duplicate-both] PASSED [ 83%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-numeric10_2-key-null-key-after] PASSED [ 83%]
@@ -2377,7 +2377,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-k
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-key-duplicate-both] PASSED [ 84%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-key-null-key-after] PASSED [ 84%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-key-null-key-before] PASSED [ 84%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-key-only-after] PASSED [ 85%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-key-only-after] PASSED [ 84%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-key-only-before] PASSED [ 85%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-null-on-both-sides] PASSED [ 85%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-text-null-to-value] PASSED [ 85%]
@@ -2405,7 +2405,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timest
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamp-column-order-changed] PASSED [ 85%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamp-column-removed] PASSED [ 85%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamp-identical] PASSED [ 85%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamp-key-duplicate-after] PASSED [ 86%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamp-key-duplicate-after] PASSED [ 85%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamp-key-duplicate-before] PASSED [ 86%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamp-key-duplicate-before-and-another-key-changed] PASSED [ 86%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamp-key-duplicate-both] PASSED [ 86%]
@@ -2433,7 +2433,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timest
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamptz-null-on-both-sides] PASSED [ 86%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamptz-null-to-value] PASSED [ 86%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamptz-value-changed] PASSED [ 86%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamptz-value-to-null] PASSED [ 87%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-timestamptz-value-to-null] PASSED [ 86%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-unsupported-int4_array] PASSED [ 87%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-unsupported-int4range] PASSED [ 87%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-unsupported-interval] PASSED [ 87%]
@@ -2460,7 +2460,7 @@ tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-uuid-v
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-uuid-value-to-null] PASSED [ 87%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-varchar10-column-added] PASSED [ 87%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-varchar10-column-excluded] PASSED [ 87%]
-tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-varchar10-column-order-changed] PASSED [ 88%]
+tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-varchar10-column-order-changed] PASSED [ 87%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-varchar10-column-removed] PASSED [ 88%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-varchar10-identical] PASSED [ 88%]
 tests/test_fixtures.py::test_every_case_loads_and_reads_back_typed[matrix-varchar10-key-duplicate-after] PASSED [ 88%]
@@ -2488,7 +2488,7 @@ tests/test_fixtures.py::test_adversarial_names_are_created_exactly_through_ident
 tests/test_fixtures.py::test_adversarial_names_are_created_exactly_through_identifier_composition[hand-adversarial-unicode] PASSED [ 88%]
 tests/test_fixtures.py::test_adversarial_names_are_created_exactly_through_identifier_composition[hand-adversarial-reserved-words] PASSED [ 88%]
 tests/test_fixtures.py::test_the_read_back_notices_a_value_that_was_changed_after_loading PASSED [ 88%]
-tests/test_fixtures.py::test_typed_equality_distinguishes_what_a_loose_comparison_would_merge PASSED [ 89%]
+tests/test_fixtures.py::test_typed_equality_distinguishes_what_a_loose_comparison_would_merge PASSED [ 88%]
 tests/test_fixtures.py::test_a_case_whose_declared_type_and_value_disagree_is_refused_with_its_name_and_the_rule[a value of type int4 is not written as its type requires-<lambda>0] PASSED [ 89%]
 tests/test_fixtures.py::test_a_case_whose_declared_type_and_value_disagree_is_refused_with_its_name_and_the_rule[a value of type int4 is not written as its type requires-<lambda>1] PASSED [ 89%]
 tests/test_fixtures.py::test_a_case_whose_declared_type_and_value_disagree_is_refused_with_its_name_and_the_rule[a timestamp value must not carry a UTC offset-<lambda>] PASSED [ 89%]
@@ -2516,7 +2516,7 @@ tests/test_identifiers.py::test_a_column_is_read_as_postgresql_reads_it[Status-s
 tests/test_identifiers.py::test_a_column_is_read_as_postgresql_reads_it["Status"-Status] PASSED [ 89%]
 tests/test_identifiers.py::test_a_column_is_read_as_postgresql_reads_it["a.b"-a.b] PASSED [ 89%]
 tests/test_identifiers.py::test_a_column_is_read_as_postgresql_reads_it["a""b"-a"b] PASSED [ 89%]
-tests/test_identifiers.py::test_a_column_is_read_as_postgresql_reads_it[\u043a\u043b\u044e\u0447-\u043a\u043b\u044e\u0447] PASSED [ 90%]
+tests/test_identifiers.py::test_a_column_is_read_as_postgresql_reads_it[\u043a\u043b\u044e\u0447-\u043a\u043b\u044e\u0447] PASSED [ 89%]
 tests/test_identifiers.py::test_a_column_is_read_as_postgresql_reads_it[_x1$-_x1$] PASSED [ 90%]
 tests/test_identifiers.py::test_a_key_list_is_split_outside_quotes[id-expected0] PASSED [ 90%]
 tests/test_identifiers.py::test_a_key_list_is_split_outside_quotes[a,b-expected1] PASSED [ 90%]
@@ -2543,7 +2543,7 @@ tests/test_identifiers.py::test_a_malformed_name_is_a_usage_error_naming_the_rul
 tests/test_identifiers.py::test_a_malformed_name_is_a_usage_error_naming_the_rule[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-too_long-parse_column] PASSED [ 90%]
 tests/test_identifiers.py::test_a_malformed_name_is_a_usage_error_naming_the_rule["\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9"-too_long-parse_column] PASSED [ 90%]
 tests/test_identifiers.py::test_a_malformed_name_is_a_usage_error_naming_the_rule[a,,b-empty_name-parse_key] PASSED [ 90%]
-tests/test_identifiers.py::test_a_malformed_name_is_a_usage_error_naming_the_rule[a,-empty_name-parse_key] PASSED [ 91%]
+tests/test_identifiers.py::test_a_malformed_name_is_a_usage_error_naming_the_rule[a,-empty_name-parse_key] PASSED [ 90%]
 tests/test_identifiers.py::test_a_malformed_name_is_a_usage_error_naming_the_rule[-empty_name-parse_key] PASSED [ 91%]
 tests/test_identifiers.py::test_no_error_ever_echoes_the_text_it_refused[parse_column] PASSED [ 91%]
 tests/test_identifiers.py::test_no_error_ever_echoes_the_text_it_refused[parse_relation] PASSED [ 91%]
@@ -2571,7 +2571,7 @@ tests/test_no_line_splitting.py::test_the_guard_finds_each_form[p.read_text('utf
 tests/test_no_line_splitting.py::test_the_guard_finds_each_form[open(p)-expected3] PASSED [ 91%]
 tests/test_no_line_splitting.py::test_the_guard_finds_each_form[open(p, 'r')-expected4] PASSED [ 91%]
 tests/test_no_line_splitting.py::test_the_guard_finds_each_form[open(p, mode=m)-expected5] PASSED [ 91%]
-tests/test_no_line_splitting.py::test_the_guard_finds_each_form[open(p, 'rb')-expected6] PASSED [ 92%]
+tests/test_no_line_splitting.py::test_the_guard_finds_each_form[open(p, 'rb')-expected6] PASSED [ 91%]
 tests/test_no_line_splitting.py::test_the_guard_finds_each_form[io.open(p, 'r')-expected7] PASSED [ 92%]
 tests/test_no_line_splitting.py::test_the_guard_finds_each_form[codecs.open(p, 'r', 'utf-8')-expected8] PASSED [ 92%]
 tests/test_no_line_splitting.py::test_the_guard_finds_each_form[path.open()-expected9] PASSED [ 92%]
@@ -2599,7 +2599,7 @@ tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refu
 tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[array subscript] PASSED [ 92%]
 tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[between, in list, any] PASSED [ 92%]
 tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[boolean tests] PASSED [ 92%]
-tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[case] PASSED [ 93%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[case] PASSED [ 92%]
 tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[cast chain] PASSED [ 93%]
 tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[coalesce, nullif, greatest] PASSED [ 93%]
 tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[collate] PASSED [ 93%]
@@ -2626,7 +2626,7 @@ tests/test_nodes.py::test_every_node_tag_and_field_the_server_emits_in_the_catal
 tests/test_nodes.py::test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry PASSED [ 93%]
 tests/test_nodes.py::test_a_view_with_a_tag_or_a_field_that_is_not_listed_is_unparsed PASSED [ 93%]
 tests/test_nodes.py::test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not PASSED [ 93%]
-tests/test_nodes.py::test_the_decision_names_a_reason_for_every_allowed_node_tag_audited_type_and_pinned_setting_and_no_other PASSED [ 94%]
+tests/test_nodes.py::test_the_decision_names_a_reason_for_every_allowed_node_tag_audited_type_and_pinned_setting_and_no_other PASSED [ 93%]
 tests/test_replay.py::test_the_replay_reproduces_every_hand_written_expectation PASSED [ 94%]
 tests/test_replay.py::test_the_replay_imports_only_the_standard_library PASSED [ 94%]
 tests/test_replay.py::test_a_wrong_matrix_line_fails_the_replay_naming_the_case_and_the_field[matrix-int4-value-changed-changed_rows-2] PASSED [ 94%]
@@ -2654,7 +2654,7 @@ tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary
 tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[CREATE TABLE public.fresh (x integer)] PASSED [ 94%]
 tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[CREATE TEMP TABLE scratch (x integer)] PASSED [ 94%]
 tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[CREATE SCHEMA mine] PASSED [ 94%]
-tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[SELECT roles_probe.definer_write()] PASSED [ 95%]
+tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[SELECT roles_probe.definer_write()] PASSED [ 94%]
 tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[CALL roles_probe.definer_procedure()] PASSED [ 95%]
 tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[SELECT lo_creat(-1)] PASSED [ 95%]
 tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[SELECT lo_create(0)] PASSED [ 95%]
@@ -2682,7 +2682,7 @@ tests/test_roles.py::test_a_login_role_reaches_only_the_diff_database PASSED [ 9
 tests/test_roles.py::test_a_connection_with_pgpassword_unset_authenticates_through_the_tmpfs_passfile PASSED [ 95%]
 tests/test_roles.py::test_every_large_object_function_of_this_postgresql_is_classified_and_the_writers_are_closed PASSED [ 95%]
 tests/test_roles.py::test_a_function_fixture_loader_creates_later_is_not_executable_by_public_or_diff_reader PASSED [ 95%]
-tests/test_roles.py::test_what_remains_executable_is_exactly_what_decision_0003_lists_as_residual PASSED [ 96%]
+tests/test_roles.py::test_what_remains_executable_is_exactly_what_decision_0003_lists_as_residual PASSED [ 95%]
 tests/test_roles.py::test_the_refusals_hold_after_the_role_resets_its_own_defaults PASSED [ 96%]
 tests/test_roles.py::test_the_database_is_ready_with_both_roles_when_it_answers_over_tcp PASSED [ 96%]
 tests/test_rules_section7.py::test_every_row_of_section_7_has_its_pinned_status_and_every_claimed_check_names_a_test_that_exists PASSED [ 96%]
@@ -2709,7 +2709,7 @@ tests/test_rules_semantics.py::test_uuid_equality_ignores_the_case_of_the_input_
 tests/test_rules_semantics.py::test_json_has_no_equality_operator_at_all PASSED [ 96%]
 tests/test_rules_semantics.py::test_jsonb_equality_decides_what_the_same_document_is PASSED [ 96%]
 tests/test_rules_semantics.py::test_interval_equality_is_not_what_a_reviewer_means PASSED [ 96%]
-tests/test_rules_semantics.py::test_timetz_breaks_the_tie_between_equal_instants_by_zone_so_it_is_not_a_value_a_reviewer_means PASSED [ 97%]
+tests/test_rules_semantics.py::test_timetz_breaks_the_tie_between_equal_instants_by_zone_so_it_is_not_a_value_a_reviewer_means PASSED [ 96%]
 tests/test_rules_semantics.py::test_an_array_of_nulls_equals_itself_under_equality_but_an_element_wise_view_would_not PASSED [ 97%]
 tests/test_rules_semantics.py::test_unquoted_names_fold_as_the_parser_says[Booking] PASSED [ 97%]
 tests/test_rules_semantics.py::test_unquoted_names_fold_as_the_parser_says[BOOKING] PASSED [ 97%]
@@ -2737,7 +2737,7 @@ tests/test_text_hygiene.py::test_the_check_reports_each_kind_without_echoing_the
 tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[cast to a user type] PASSED [ 97%]
 tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[cast to regclass] PASSED [ 97%]
 tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[concat] PASSED [ 97%]
-tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[current_setting] PASSED [ 98%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[current_setting] PASSED [ 97%]
 tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[has_table_privilege] PASSED [ 98%]
 tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[information_schema] PASSED [ 98%]
 tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[pg_class] PASSED [ 98%]
@@ -2765,11 +2765,12 @@ tests/test_trust.py::test_the_non_immutable_functions_the_tool_trusts_exist_with
 tests/test_trust.py::test_the_rule_text_the_scan_reads_has_the_shape_the_scan_assumes PASSED [ 98%]
 tests/test_trust.py::test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_is_incomplete_not_an_error PASSED [ 98%]
 tests/test_trust.py::test_the_fingerprint_includes_the_columns_so_a_rename_swap_on_a_materialized_view_changes_it PASSED [ 98%]
-tests/test_trust.py::test_an_attach_in_the_window_and_a_detach_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 99%]
+tests/test_trust.py::test_an_attach_in_the_window_and_a_detach_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 98%]
 tests/test_trust.py::test_an_inherit_in_the_window_and_a_no_inherit_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 99%]
 tests/test_trust.py::test_the_unforced_race_never_reports_identical_and_complete_for_relations_that_differ_in_every_committed_state 
-race outcomes over 30 runs and 218 attach/detach cycles: [(('different', True, ()), 9), (('incomplete', False, ('relation_changed',)), 21)]
+race outcomes over 30 runs and 215 attach/detach cycles: [(('different', True, ()), 9), (('incomplete', False, ('relation_changed',)), 21)]
 PASSED [ 99%]
+tests/test_trust.py::test_a_partition_attached_between_the_totals_and_the_counts_stops_at_the_structural_guard_and_is_never_identical PASSED [ 99%]
 tests/test_trust.py::test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not PASSED [ 99%]
 tests/test_types.py::test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical PASSED [ 99%]
 tests/test_types.py::test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical PASSED [ 99%]
@@ -2796,4 +2797,4 @@ tests/test_types.py::test_a_view_over_a_materialized_view_the_role_cannot_select
 tests/test_types.py::test_validation_that_finds_none_of_the_engines_locks_fails_closed PASSED [ 99%]
 tests/test_types.py::test_the_locks_listed_for_a_backend_must_include_every_recorded_member PASSED [100%]
 
-======================= 2768 passed in 185.23s (0:03:05) =======================
+======================= 2769 passed in 230.56s (0:03:50) =======================

@@ -1,37 +1,37 @@
- Network dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c_default  Creating
- Network dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c_default  Created
- Volume "dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c_pgdata"  Created
- Volume "dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c_secrets"  Creating
- Volume "dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c_secrets"  Created
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-secrets-1  Creating
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-secrets-1  Created
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-postgres-1  Creating
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-postgres-1  Created
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-secrets-1  Starting
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-secrets-1  Started
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-secrets-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-secrets-1  Exited
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-postgres-1  Starting
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-postgres-1  Started
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-postgres-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-secrets-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-secrets-1  Exited
- Container dc-table-diff-verifier-run-pytest-20261208t213706z-2a773c-postgres-1  Healthy
+ Network dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t001620z-d80ddb-postgres-1  Healthy
 ============================= test session starts ==============================
 platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
 rootdir: /workspace
 configfile: pyproject.toml
-collected 197 items
+collected 198 items
 
 tests/test_consistency.py ......................                         [ 11%]
 tests/test_closure.py ........................                           [ 23%]
 tests/test_trust.py .................................
-race outcomes over 30 runs and 205 attach/detach cycles: [(('different', True, ()), 14), (('incomplete', False, ('relation_changed',)), 16)]
-..                  [ 41%]
+race outcomes over 30 runs and 203 attach/detach cycles: [(('different', True, ()), 12), (('incomplete', False, ('relation_changed',)), 18)]
+...                 [ 41%]
 tests/test_compare.py ........................................           [ 61%]
 tests/test_types.py ........................                             [ 73%]
 tests/test_nodes.py .........................................            [ 94%]
 tests/test_shapes.py ...........                                         [100%]
 
-============================= 197 passed in 56.25s =============================
+============================= 198 passed in 56.01s =============================

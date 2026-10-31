@@ -2,7 +2,7 @@ F
 =================================== FAILURES ===================================
 _ test_the_streaming_cases_regenerate_byte_identical_from_the_vendored_phases __
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f4365ce38c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7093798884d0>
 
     def test_the_streaming_cases_regenerate_byte_identical_from_the_vendored_phases(monkeypatch):
         have = {str(p.relative_to(convert_streaming.CASES)): p.read_bytes() for p in sorted(convert_streaming.CASES.glob("streaming-*/case.json"))}

@@ -1,6 +1,6 @@
 FAIL: docs/evidence/m1.md cites a raw file that is not tracked
 FAIL: tracked raw files that docs/evidence/m1.md does not cite: 0 (first: docs/evidence/raw/m1/m1-stack-facts-baseline.txt)
-ok: every raw file docs/evidence/m2.md cites is tracked (111 names)
+ok: every raw file docs/evidence/m2.md cites is tracked (137 names)
 ok: every tracked raw file under docs/evidence/raw/m2 is cited
 ok: control: a cited file that does not exist fails
 ok: control: a cited file that exists but is untracked fails

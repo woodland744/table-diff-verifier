@@ -1,26 +1,26 @@
- Volume "dc-table-diff-verifier-run-m1-20261208t231508z-992167_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m1-20261208t231508z-992167_secrets"  Created
- Volume "dc-table-diff-verifier-run-m1-20261208t231508z-992167_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m1-20261208t231508z-992167_pgdata"  Created
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-secrets-1  Creating
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-secrets-1  Created
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-postgres-1  Creating
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-postgres-1  Created
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-secrets-1  Starting
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-secrets-1  Started
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-secrets-1  Exited
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-postgres-1  Starting
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-postgres-1  Started
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-secrets-1  Exited
- Container dc-table-diff-verifier-run-m1-20261208t231508z-992167-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m1-20261209t000546z-591fd2_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261209t000546z-591fd2_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m1-20261209t000546z-591fd2_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261209t000546z-591fd2_pgdata"  Created
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-secrets-1  Created
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-postgres-1  Created
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-secrets-1  Started
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-postgres-1  Started
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261209t000546z-591fd2-postgres-1  Healthy
 ..........F
 =================================== FAILURES ===================================
 _ test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[SELECT lo_creat(-1)] _
 
-reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7a31089e1c70>
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x73b3b86d5970>
 probe_schema = 'roles_probe', statement = 'SELECT lo_creat(-1)'
 
     @pytest.mark.parametrize("statement", [
@@ -44,7 +44,7 @@ probe_schema = 'roles_probe', statement = 'SELECT lo_creat(-1)'
 tests/test_roles.py:65: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-connection = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7a31089e1c70>
+connection = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x73b3b86d5970>
 statement = 'SELECT lo_creat(-1)'
 
     def refused(connection, statement):

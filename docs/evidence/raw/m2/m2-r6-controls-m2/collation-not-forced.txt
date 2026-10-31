@@ -1,28 +1,28 @@
- Network dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_default  Creating
- Network dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_default  Created
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_pgdata"  Created
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7_secrets"  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261208t230303z-6b8aa7-postgres-1  Healthy
+ Network dc-table-diff-verifier-run-m2-20261208t235334z-92f395_default  Creating
+ Network dc-table-diff-verifier-run-m2-20261208t235334z-92f395_default  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-text-case-insensitive-collation] _
 
-reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7a533ed431d0>
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x786e43d4aff0>
 loaded = True, name = 'hand-text-case-insensitive-collation'
 
     @pytest.mark.parametrize("name", NAMES)
@@ -38,15 +38,15 @@ E           AssertionError: assert {'outcome': '...': False, ...} == {'outcome':
 E             
 E             Omitting 7 identical items, use -vv to show
 E             Differing items:
-E             {'rows': {'before': 2, 'after': 2, 'paired': 2, 'only_before': 0, ...}} != {'rows': {'before': 2, 'after': 2, 'paired': 2, 'only_before': 0, ...}}
-E             {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}} != {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}}
 E             {'exit': 0} != {'exit': 1}
-E             {'outcome': 'identical'} != {'outcome': 'different'}
 E             {'changed': {'v': 0}} != {'changed': {'v': 1}}
+E             {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}} != {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}}
+E             {'rows': {'before': 2, 'after': 2, 'paired': 2, 'only_before': 0, ...}} != {'rows': {'before': 2, 'after': 2, 'paired': 2, 'only_before': 0, ...}}
+E             {'outcome': 'identical'} != {'outcome': 'different'}
 E             Use -v to get more diff
 
 tests/test_cases_engine.py:55: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-text-case-insensitive-collation]
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 3.22s
+1 failed in 3.40s

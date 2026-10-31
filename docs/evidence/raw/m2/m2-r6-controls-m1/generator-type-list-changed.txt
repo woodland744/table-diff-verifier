@@ -15,4 +15,4 @@ tests/test_fixtures.py:52: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_fixtures.py::test_the_matrix_crosses_every_supported_type_with_every_kind_that_applies
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.10s
+1 failed in 0.11s
