@@ -25,8 +25,9 @@ transaction is aborted and the run ended in `database_error`; P3-1 `timezone_abb
    publishes no list of node tags a parser can emit that a test could read, so the server's catalog and the corpus are the nearest
    practical proxy; a tag that no corpus view emits is not on the list, which is the fail-closed side. A construct that is new in
    a later PostgreSQL release is refused until its tag and fields are audited.
-2. **What the allowlist refuses that worked before** (each was complete in round 5; the red log shows `json_value`, `json_query`,
-   `json_exists`, `is json predicate` and `xmlelement` complete there): the SQL/JSON functions `JSON_VALUE`, `JSON_QUERY`,
+2. **What the allowlist refuses that worked before** (the round-6 red log, `m2-r6-red-first.log`, shows `json_value`, `json_query`,
+   `json_exists` and `is json predicate` read as complete and `different` in round 5; `xmlelement` was already incomplete there, with class
+   `type`, and is now `unparsed_rule`; corrected in round 7): the SQL/JSON functions `JSON_VALUE`, `JSON_QUERY`,
    `JSON_EXISTS`, the `IS JSON` predicate and the JSON constructors `JSON_OBJECT` and the like (their node kinds), `JSON_TABLE`,
    XML constructors (`XMLELEMENT`, ...), and `TABLESAMPLE` (refused before too). Not exercised by the corpus and therefore not
    on the list, so refused: `GROUPING(...)` in a view, a view with `FOR UPDATE/SHARE`, a whole-row reference to an inheritance child
@@ -97,7 +98,7 @@ The question for each entry: does its value depend on the live catalog, a sessio
 | `SUBLINK` | a subquery: its relations and functions are in the same rule or closure |
 | `AGGREF` | the aggregate function is judged (`aggfnoid`), its argument types are roots |
 | `WINDOWFUNC` | the window function is judged (`winfnoid`) |
-| `SUBSCRIPTINGREF` | array subscripting: the container and element types are roots and judged; the handler is `array_subscript_handler`, immutable |
+| `SUBSCRIPTINGREF` | array subscripting: the container and element types are roots and judged; the handler is `array_subscript_handler` or `jsonb_subscript_handler`, both immutable `pg_catalog` functions that read only their own arguments (round 7: the round-6 text named the first only) |
 | `RELABELTYPE` | a binary-compatible relabelling: no code runs |
 | `COERCEVIAIO` | text input and output of the types: every type it names is a root, judged, and the input functions' settings are pinned |
 | `ARRAYCOERCEEXPR` | an element-wise coercion: its element expression is part of the rule |
@@ -107,10 +108,10 @@ The question for each entry: does its value depend on the live catalog, a sessio
 | `CASETESTEXPR` | the value being tested by a simple `CASE` |
 | `ARRAYEXPR` | builds an array: the element type is a root |
 | `ROWEXPR` | builds a row: the row type is a root (`record` is an audited container; a named composite is fingerprinted) |
-| `ROWCOMPAREEXPR` | row comparison: its operators (`opnos`) are judged; the operator families are only used to pick them at parse time |
+| `ROWCOMPAREEXPR` | row comparison: its operators (`opnos`) are judged; `opnos` are judged; the stored `:opfamilies` are not: the executor looks up the btree comparison function in them (`get_opfamily_proc`), so they are read at run time. Safe today only because a non-`pg_catalog` operator family needs a superuser to create and the parser picks the builtin one; v0.1.1: require every `:opfamilies` oid to be in `pg_catalog` (round 7: the round-6 text said they were used at parse time only) |
 | `COALESCEEXPR` | evaluates its arguments |
 | `MINMAXEXPR` | `GREATEST`/`LEAST`: compares with the type's default operator class, so every argument type is judged (a user type is opaque) |
-| `SQLVALUEFUNCTION` | `current_date`, `current_user`, `current_schema`, ...: fixed per transaction or session under the pinned `TimeZone` and `search_path` |
+| `SQLVALUEFUNCTION` | `current_date`, `current_time`, `current_timestamp`, `localtime`, `localtimestamp`: fixed per transaction under the pinned `TimeZone` (on PostgreSQL 16 and later `current_user`, `session_user`, `current_schema` and the like are `FUNCEXPR`s, stable and refused; round 7 corrected the round-6 list) |
 | `NULLTEST` | `IS NULL` |
 | `BOOLEANTEST` | `IS TRUE` and the like |
 | `COERCETODOMAIN` | a coercion to a domain runs its constraints: the domain is outside `pg_catalog`, so the `type` rule refuses it before this tag matters |
@@ -162,29 +163,93 @@ type and range over a user type.
 | `jit` | `off`: not a semantic setting; avoids compiling the closure query on every read |
 | `timezone_abbreviations` | `Default`: what `IST` means in the input functions of the date and time types (round 6) |
 | `array_nulls` | `on`: whether the text `NULL` in an array literal is a null (round 6) |
+| `quote_all_identifiers` | `off`: `quote_ident`, an immutable `pg_catalog` function, quotes every name when it is on (reviewer P3-1, round 7) |
+| `gin_fuzzy_search_limit` | `0`: a nonzero limit makes a GIN index scan return a random subset of its matches (found by the settings audit, round 7) |
+
+## Session settings audit (round 7)
+
+Every setting that a role default, a database default or a connection request can set (`pg_settings.context` of `user`, `superuser`, `backend` or
+`superuser-backend`: 202 on the pinned server) is either pinned (the Settings table above) or named here with the reason it cannot change a compared
+value. Settings the server fixes at start (`postmaster`, `sighup`, `internal`) cannot be changed by a role. The audit found one setting that
+could: `quote_all_identifiers` (reviewer P3-1), which changes `quote_ident`, an immutable `pg_catalog` function. It also found
+`gin_fuzzy_search_limit`, which makes a GIN index scan return a random subset when it is not 0; it is pinned too (a defence in depth: no test
+reproduces a changed result). `tests/test_settings_audit.py` fails when the server has a setting that is neither pinned nor named here, or when a name
+here is not a setting of the server, so a new PostgreSQL release is audited before it is trusted.
+
+| Category | Settings | Reason |
+|---|---|---|
+| Client Connection Defaults / Locale and Formatting | `client_encoding` | converts the text sent to the client; counts and comparisons are computed on the server |
+| Client Connection Defaults / Locale and Formatting | `default_text_search_config` | read only by the stable text-search functions, which are refused; `tsvector` and `tsquery` are not transparent types |
+| Client Connection Defaults / Locale and Formatting | `icu_validation_level` | checks a collation's locale name when it is created |
+| Client Connection Defaults / Locale and Formatting | `lc_messages` | the language of messages; the engine reads no message |
+| Client Connection Defaults / Locale and Formatting | `lc_monetary` | read by `money` (refused) and the stable formatting functions (refused) |
+| Client Connection Defaults / Locale and Formatting | `lc_numeric` | read by `to_char` and the other stable formatting functions (refused); the text input and output of the numeric types always use the C locale |
+| Client Connection Defaults / Locale and Formatting | `lc_time` | read by `to_char` and the other stable formatting functions (refused) |
+| Client Connection Defaults / Shared Library Preloading | `local_preload_libraries` | loads a library the server's operator has installed in its plugin directory; the role cannot add a file, so this is the same trust as any installed extension (not audited further) |
+| Client Connection Defaults / Statement Behavior | `check_function_bodies`, `createrole_self_grant`, `default_table_access_method`, `default_tablespace`, `default_toast_compression`, `gin_pending_list_limit`, `temp_tablespaces` | storage and DDL defaults: nothing is created in a read-only transaction |
+| Client Connection Defaults / Statement Behavior | `client_min_messages`, `idle_in_transaction_session_timeout`, `idle_session_timeout`, `lock_timeout`, `statement_timeout`, `transaction_timeout` | timeouts and message levels: a run ends or a message is written, no value changes |
+| Client Connection Defaults / Statement Behavior | `default_transaction_deferrable`, `default_transaction_isolation`, `default_transaction_read_only`, `transaction_deferrable`, `transaction_isolation`, `transaction_read_only` | transaction defaults: the engine opens its own `REPEATABLE READ READ ONLY` transaction |
+| Client Connection Defaults / Statement Behavior | `event_triggers`, `session_replication_role` | trigger and event behaviour: nothing is written; a view's `_RETURN` rule applies in every role |
+| Client Connection Defaults / Statement Behavior | `restrict_nonsystem_relation_kind` | `restrict_nonsystem_relation_kind`: refuses access to some relation kinds, an error and not a value |
+| Client Connection Defaults / Statement Behavior | `xmlbinary`, `xmloption` | `xml` and its functions are refused |
+| Connections and Authentication / Authentication | `md5_password_warnings`, `password_encryption`, `scram_iterations` | how a password is hashed or warned about; no query reads them |
+| Connections and Authentication / TCP Settings | `client_connection_check_interval`, `tcp_keepalives_count`, `tcp_keepalives_idle`, `tcp_keepalives_interval`, `tcp_user_timeout` | the transport of the connection; no value is read through them |
+| Developer Options | `allow_in_place_tablespaces`, `allow_system_table_mods`, `backtrace_functions`, `debug_discard_caches`, `debug_logical_replication_streaming`, `debug_parallel_query`, `ignore_checksum_failure`, `jit_debugging_support`, `jit_dump_bitcode`, `jit_expressions`, `jit_profiling_support`, `jit_tuple_deforming`, `trace_notify`, `trace_sort`, `wal_consistency_checking`, `zero_damaged_pages` | debugging and testing aids of the server: they add checks, delays or logging, or allow what is already forbidden to a superuser, and no value of a read changes |
+| Developer Options | `ignore_system_indexes` | reads the catalogs without their indexes: the same rows, more slowly |
+| Developer Options | `post_auth_delay` | sleeps at connection start |
+| Error Handling | `exit_on_error` | ends the session at the first error: an error, never a value |
+| Lock Management | `deadlock_timeout` | how long a lock wait runs before the deadlock check; the outcome is a time-out or an error, never a different value |
+| Query Tuning / Genetic Query Optimizer | `geqo`, `geqo_effort`, `geqo_generations`, `geqo_pool_size`, `geqo_seed`, `geqo_selection_bias`, `geqo_threshold` | the choice of a plan; every plan returns the same rows for a deterministic query |
+| Query Tuning / Other Planner Options | `constraint_exclusion`, `cursor_tuple_fraction`, `default_statistics_target`, `from_collapse_limit`, `join_collapse_limit`, `plan_cache_mode`, `recursive_worktable_factor` | the choice of a plan, as above |
+| Query Tuning / Planner Cost Constants | `cpu_index_tuple_cost`, `cpu_operator_cost`, `cpu_tuple_cost`, `effective_cache_size`, `jit_above_cost`, `jit_inline_above_cost`, `jit_optimize_above_cost`, `min_parallel_index_scan_size`, `min_parallel_table_scan_size`, `parallel_setup_cost`, `parallel_tuple_cost`, `random_page_cost`, `seq_page_cost` | the choice of a plan, as above |
+| Query Tuning / Planner Method Configuration | `enable_async_append`, `enable_bitmapscan`, `enable_distinct_reordering`, `enable_gathermerge`, `enable_group_by_reordering`, `enable_hashagg`, `enable_hashjoin`, `enable_incremental_sort`, `enable_indexonlyscan`, `enable_indexscan`, `enable_material`, `enable_memoize`, `enable_mergejoin`, `enable_nestloop`, `enable_parallel_append`, `enable_parallel_hash`, `enable_partition_pruning`, `enable_partitionwise_aggregate`, `enable_partitionwise_join`, `enable_presorted_aggregate`, `enable_self_join_elimination`, `enable_seqscan`, `enable_sort`, `enable_tidscan` | the choice of a plan, as above (a nondeterministic view, one that reads `random()` or `LIMIT` without `ORDER BY`, is outside this audit) |
+| Replication / Sending Servers | `wal_sender_timeout` | a timeout of a walsender; not a query |
+| Reporting and Logging / Process Title | `update_process_title` | the process title |
+| Reporting and Logging / What to Log | `application_name`, `debug_pretty_print`, `debug_print_parse`, `debug_print_plan`, `debug_print_rewritten`, `log_connections`, `log_disconnections`, `log_duration`, `log_error_verbosity`, `log_lock_failures`, `log_lock_waits`, `log_parameter_max_length`, `log_parameter_max_length_on_error`, `log_replication_commands`, `log_statement`, `log_temp_files` | what the server writes to its log |
+| Reporting and Logging / When to Log | `log_min_duration_sample`, `log_min_duration_statement`, `log_min_error_statement`, `log_min_messages`, `log_statement_sample_rate`, `log_transaction_sample_rate` | when the server writes to its log |
+| Resource Usage / Disk | `file_copy_method`, `temp_file_limit` | limits on temporary files and the copy method of a file: an error at the limit, never a different value |
+| Resource Usage / I/O | `backend_flush_after`, `effective_io_concurrency`, `io_combine_limit`, `maintenance_io_concurrency` | read-ahead and flush behaviour |
+| Resource Usage / Memory | `hash_mem_multiplier`, `logical_decoding_work_mem`, `maintenance_work_mem`, `max_stack_depth`, `temp_buffers`, `vacuum_buffer_usage_limit`, `work_mem` | memory sizes: a query that needs more spills to disk or fails, with the same result |
+| Resource Usage / Worker Processes | `max_parallel_maintenance_workers`, `max_parallel_workers`, `max_parallel_workers_per_gather`, `parallel_leader_participation` | the number of parallel workers; the same rows come back |
+| Statistics / Cumulative Query and Index Statistics | `stats_fetch_consistency`, `track_activities`, `track_cost_delay_timing`, `track_counts`, `track_functions`, `track_io_timing`, `track_wal_io_timing` | what the server counts about its own activity |
+| Statistics / Monitoring | `compute_query_id`, `log_executor_stats`, `log_parser_stats`, `log_planner_stats`, `log_statement_stats` | what the server counts or logs about its own activity |
+| Vacuuming / Cost-Based Vacuum Delay | `vacuum_cost_delay`, `vacuum_cost_limit`, `vacuum_cost_page_dirty`, `vacuum_cost_page_hit`, `vacuum_cost_page_miss` | vacuum only |
+| Vacuuming / Default Behavior | `vacuum_truncate` | vacuum only |
+| Vacuuming / Freezing | `vacuum_failsafe_age`, `vacuum_freeze_min_age`, `vacuum_freeze_table_age`, `vacuum_max_eager_freeze_failure_rate`, `vacuum_multixact_failsafe_age`, `vacuum_multixact_freeze_min_age`, `vacuum_multixact_freeze_table_age` | vacuum only |
+| Version and Platform Compatibility / Other Platforms and Clients | `transform_null_equals` | parse time only (`expr = NULL`), as above |
+| Version and Platform Compatibility / Previous PostgreSQL Versions | `backslash_quote`, `escape_string_warning`, `standard_conforming_strings` | parse time only: a stored rule is already parsed and the engine passes every input as a parameter |
+| Version and Platform Compatibility / Previous PostgreSQL Versions | `lo_compat_privileges` | large-object privileges |
+| Version and Platform Compatibility / Previous PostgreSQL Versions | `synchronize_seqscans` | the order a scan returns rows; the counts do not depend on it and the examples are ordered by key |
+| Write-Ahead Log / Settings | `commit_delay`, `commit_siblings`, `synchronous_commit`, `wal_compression`, `wal_init_zero`, `wal_recycle`, `wal_skip_threshold` | durability and write-ahead-log behaviour of a write; the run is read-only |
 
 ## Not done, on purpose (v0.1.1; added to the list of decision 0008)
 
 - The unforced race test (`tests/test_trust.py::test_the_unforced_race_...`) asserts no split of its outcomes; the forced tests carry
   the property (reviewer P3-2).
+- `:opfamilies` of a `ROWCOMPAREEXPR` are allowed but not judged (see the reasons table): require every oid to be in `pg_catalog`.
+- A behavioural test for `gin_fuzzy_search_limit` (only the pin is tested).
 - A finer class than `type`, a connect timeout on the validation connection, and the `password=` caller (decision 0008).
 - Locking a composite's relation where it is a table (it would prevent the change instead of detecting it); needs the table in the
   closure.
 
-## Found by the closing run (round 6)
+## Found by the closing run (round 6), fixed in round 7
 
 The closing run of round 6 failed once: `test_the_unforced_race_never_reports_identical_and_complete_for_relations_that_differ_in_every_committed_state`
 raised `EngineError: engine: partition_mismatch` out of `compare.compare` (one failure in the closing run's single execution
-of the test; it had passed in the 20 repeat runs, the whole-suite run and the earlier fresh-clone run, so the rate is low and unmeasured). Nothing in round 6 touches that path. The cause, shown by a probe and now by a forced test
-(`test_a_partition_attached_between_the_totals_and_the_counts_stops_at_the_structural_guard_and_is_never_identical`): `ALTER TABLE
-... ATTACH PARTITION` takes only `SHARE UPDATE EXCLUSIVE` on the parent, which does not conflict with the engine's `ACCESS SHARE`,
-and it is not MVCC-safe: a query of the parent inside an open `REPEATABLE READ` snapshot sees the attached partition's rows (the
-probe read 2 rows, then 3 after the attach committed). When that lands between the totals statements and the counts statement,
-the counts do not add up to the totals and the structural guard in `read_counts` stops the run before the validation under the
-locks could report `relation_changed`.
+of the test; it had passed in the 20 repeat runs, the whole-suite run and the earlier fresh-clone run, so the rate is low and unmeasured).
+Nothing in round 6 touches that path. The cause, shown by a probe and by a forced test: `ALTER TABLE ... ATTACH PARTITION` takes only
+`SHARE UPDATE EXCLUSIVE` on the parent, which does not conflict with the engine's `ACCESS SHARE`, and it is not MVCC-safe: a query of
+the parent inside an open `REPEATABLE READ` snapshot sees the attached partition's rows (the probe read 2 rows, then 3 after the
+attach committed). When that lands between the totals statements and the counts statement, the counts do not add up to the totals
+and the structural guard in `read_counts` stops the run.
 
-Decision: the outcome is an error (exit 3), never a verdict, so the property the test pins (never `identical`) holds. The test now
-accepts exactly this one error and counts it in its histogram; any other error still fails it. The engine is not changed in round 6:
-the engine was reviewed as it stands, and mapping the guard to `relation_changed` when the validation finds a change is a
-behaviour change that needs its own review. Recorded for v0.1.1: on a partition mismatch run `session.validate` and report
-`relation_changed` (exit 2) if it finds a change, and keep the error only when it finds none (a real engine fault).
+Round 6 left it as an error (exit 3) and recorded the better mapping for v0.1.1. The round-6 delta check (P2-1) pointed out that this
+contradicts section 4 and section 7 row 3 of `docs/comparison-rules.md`, which promise `relation_changed` (exit 2) for a change the
+locks cannot prevent, and that on a large table the window is the whole run time of both totals scans. **Round 7 fixes it in the
+engine:** on `partition_mismatch`, `execute` runs `session.validate(relations)`. If it finds a change (the attached partition is a
+lock the run holds that no recorded closure lists, and the children list is fingerprinted) it raises `Changed` and the record is
+`relation_changed`, incomplete, exit 2. If it finds nothing, the mismatch is no change of the relations but a fault of the engine's own
+counting, and the `EngineError` stands (exit 3). The guard stays what it was for every other cause. Tests:
+`test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2` (forced) and
+`test_a_mismatch_that_no_change_of_the_relations_explains_is_still_an_engine_error_exit_3` (forced, a total made wrong with no DDL);
+the unforced race test no longer accepts any error. Controls: `partition-mismatch-not-validated` and `partition-mismatch-always-changed`.
