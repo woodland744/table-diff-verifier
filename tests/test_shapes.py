@@ -151,7 +151,16 @@ def test_the_role_cannot_change_how_an_array_literal_reads_null(loader):
     assert run("av", "aref", connection_options={"options": "-c array_nulls=off"}) == base
 
 
+def test_the_role_cannot_change_how_quote_ident_writes_a_name(loader):
+    build(loader, "CREATE TABLE shapes.qi (id int, s text)", "INSERT INTO shapes.qi VALUES (1, 'abc'), (2, 'Abc')",
+          "CREATE VIEW shapes.qv AS SELECT id, quote_ident(s) AS v FROM shapes.qi",
+          "CREATE TABLE shapes.qref (id int, v text)", "INSERT INTO shapes.qref VALUES (1, 'abc'), (2, '\"Abc\"')")
+    base = run("qv", "qref")
+    assert [item for item in base["not_compared"] if item["code"] == "opaque_dependency"] == [] and base["outcome"] == "identical"
+    assert run("qv", "qref", connection_options={"options": "-c quote_all_identifiers=on"}) == base
+
+
 def test_the_settings_the_engine_pins_are_exactly_these():
     assert compare.SETTINGS == {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
                                 "row_security": "off", "search_path": "pg_catalog, pg_temp", "jit": "off", "timezone_abbreviations": "Default",
-                                "array_nulls": "on"}
+                                "array_nulls": "on", "quote_all_identifiers": "off"}

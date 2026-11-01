@@ -232,15 +232,7 @@ def test_the_unforced_race_never_reports_identical_and_complete_for_relations_th
     histogram = {}
     try:
         for _ in range(30):
-            try:
-                record = run("p", "pref", timeout=60)
-            except EngineError as error:
-                # The one other outcome the closing run of round 6 met: the partition set moved between two
-                # statements of the snapshot and the engine's own structural guard stopped the run (decision 0009, "Found by the
-                # closing run"). It is an error, never a verdict; any other error is a failure.
-                assert (error.role, error.code) == ("engine", "partition_mismatch"), error
-                histogram[("error", error.code)] = histogram.get(("error", error.code), 0) + 1
-                continue
+            record = run("p", "pref", timeout=60)
             key = (record["outcome"], record["complete"], tuple(item["code"] for item in record["not_compared"]))
             histogram[key] = histogram.get(key, 0) + 1
             assert record["outcome"] != "identical", record
@@ -252,22 +244,43 @@ def test_the_unforced_race_never_reports_identical_and_complete_for_relations_th
     assert attempts["cycles"] > 0
 
 
-def test_a_partition_attached_between_the_totals_and_the_counts_stops_at_the_structural_guard_and_is_never_identical(loader, monkeypatch):
-    """The cause of the one error the unforced race can end in: ATTACH PARTITION is not MVCC-safe, so a query of the parent inside
-    an open snapshot sees the new partition's rows. Forced here between the two statements: the totals say 2 rows, the counts see 3."""
-    partitioned(loader)
+def attach_between_the_totals_and_the_counts(monkeypatch, *, damage=False):
+    """ATTACH PARTITION is not MVCC-safe: a query of the parent inside an open snapshot sees the new partition's rows. Forced
+    between the totals statements and the counts statement: the totals say 2 rows, the counts see 3. With `damage` nothing is
+    attached and a total is made wrong instead: a mismatch that no change of the relations explains."""
     real = compare.read_counts
 
     def attach_then_read(session, plan, totals_before, totals_after):
         assert totals_before[0] == 2, totals_before
-        with connect("fixture_loader") as other:
-            other.execute("ALTER TABLE trust.p ATTACH PARTITION trust.p2 FOR VALUES FROM (3) TO (6)")
+        if damage:
+            totals_before = (totals_before[0] + 1, *totals_before[1:])
+        else:
+            with connect("fixture_loader") as other:
+                other.execute("ALTER TABLE trust.p ATTACH PARTITION trust.p2 FOR VALUES FROM (3) TO (6)")
         return real(session, plan, totals_before, totals_after)
 
     monkeypatch.setattr(compare, "read_counts", attach_then_read)
+
+
+def test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2(loader, monkeypatch):
+    """The structural guard fires (the counts do not add up to the totals) and the validation under the locks explains it: the
+    run is incomplete with `relation_changed`, as section 4 and section 7 row 3 promise, never exit 3 and never identical."""
+    partitioned(loader)
+    attach_between_the_totals_and_the_counts(monkeypatch)
+    record = run("p", "pref")
+    assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+    assert [item["code"] for item in record["not_compared"]] == ["relation_changed"], record
+    assert record["rows"] is None and record["examples"] is None, record
+
+
+def test_a_mismatch_that_no_change_of_the_relations_explains_is_still_an_engine_error_exit_3(loader, monkeypatch):
+    """The guard is also the check on the engine's own counting: when the validation finds nothing changed, the mismatch is a
+    fault of the engine and stays an error (exit 3), not a verdict."""
+    partitioned(loader)
+    attach_between_the_totals_and_the_counts(monkeypatch, damage=True)
     with pytest.raises(EngineError) as raised:
         run("p", "pref")
-    assert (raised.value.role, raised.value.code) == ("engine", "partition_mismatch")
+    assert (raised.value.role, raised.value.code, raised.value.exit_code) == ("engine", "partition_mismatch", 3)
 
 
 def test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not(loader):
