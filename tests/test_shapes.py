@@ -163,4 +163,4 @@ def test_the_role_cannot_change_how_quote_ident_writes_a_name(loader):
 def test_the_settings_the_engine_pins_are_exactly_these():
     assert compare.SETTINGS == {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
                                 "row_security": "off", "search_path": "pg_catalog, pg_temp", "jit": "off", "timezone_abbreviations": "Default",
-                                "array_nulls": "on", "quote_all_identifiers": "off"}
+                                "array_nulls": "on", "quote_all_identifiers": "off", "gin_fuzzy_search_limit": "0"}

@@ -27,7 +27,9 @@ DEFAULT_EXAMPLES = 20
 SETTINGS = {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
             "row_security": "off", "search_path": "pg_catalog, pg_temp",
             "jit": "off",      # the closure query is large and its estimated cost would switch JIT on: 70 ms of compiling per read
-            "timezone_abbreviations": "Default", "array_nulls": "on"}   # both enter the input functions of the audited types (decision 0009)
+            "timezone_abbreviations": "Default", "array_nulls": "on",    # both enter the input functions of the audited types (decision 0009)
+            "quote_all_identifiers": "off",     # changes quote_ident, an immutable pg_catalog function (decision 0009, settings audit)
+            "gin_fuzzy_search_limit": "0"}      # a nonzero limit makes a GIN index scan return a random subset
 BEGIN = "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
 
 
@@ -155,6 +157,11 @@ class Session:
             if (catalog.unrecorded_locks(second, pid, relations) or catalog.missing_locks(second, pid, relations)
                     or not catalog.unchanged(second, relations)):
                 raise Changed()
+
+    def explain(self, relations):
+        """The counts did not add up to the totals: raise Changed if the validation finds a change of the relations (the cause), and
+        return when it finds none (the engine's own counting is then at fault)."""
+        self.validate(relations)
 
     def run(self, statement, params=None, label=None):
         """Execute with the time that remains as this statement's limit; a cancellation is the deadline."""
@@ -431,7 +438,17 @@ def execute(session, connection, before, after, key, exclude, cap, show_values, 
         plan = Plan(before, after, classes)
         totals_before = session.run(plan.totals(plan.before), label="totals")[0]
         totals_after = session.run(plan.totals(plan.after), label="totals")[0]
-        counts, changed = read_counts(session, plan, totals_before, totals_after)
+        try:
+            counts, changed = read_counts(session, plan, totals_before, totals_after)
+        except EngineError as error:
+            # The counts do not add up to the totals. ATTACH PARTITION is not MVCC-safe: a query of the parent inside an open snapshot
+            # sees a partition attached after it, so the totals and the counts can disagree. The validation under the locks says whether
+            # a relation changed: if it did, that is the cause (relation_changed, exit 2); if not, the engine counted wrongly and the
+            # error stands (decision 0009, "Found by the closing run").
+            if (error.role, error.code) != ("engine", "partition_mismatch"):
+                raise
+            session.explain(relations)
+            raise
         timed_out = False
         # A statement the server cancels aborts the transaction, and an aborted transaction has already released its locks: the
         # validation below could not certify anything. The examples run in a savepoint; the rollback to it keeps the locks and
