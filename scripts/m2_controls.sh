@@ -529,10 +529,42 @@ db_control timezone-abbreviations-not-pinned src/table_diff/compare.py \
   'assert run("tv", "tref", connection_options={"options": "-c timezone_abbreviations=India"}) == base'
 
 db_control array-nulls-not-pinned src/table_diff/compare.py \
-  ', "array_nulls": "on"}' \
-  '}' \
+  '"array_nulls": "on",    # both enter the input functions of the audited types (decision 0009)' \
+  '' \
   tests/test_shapes.py::test_the_role_cannot_change_how_an_array_literal_reads_null \
   'assert run("av", "aref", connection_options={"options": "-c array_nulls=off"}) == base'
+
+# --- round 7: a partition mismatch is explained by the validation, the pinned settings and the settings audit ---------------------------------
+
+db_control partition-mismatch-not-validated src/table_diff/compare.py \
+  '            session.explain(relations)' \
+  '            pass' \
+  tests/test_trust.py::test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2 \
+  'record = run("p", "pref")'
+
+db_control partition-mismatch-always-a-change src/table_diff/compare.py \
+  '            session.explain(relations)' \
+  '            raise Changed()' \
+  tests/test_trust.py::test_a_mismatch_that_no_change_of_the_relations_explains_is_still_an_engine_error_exit_3 \
+  'with pytest.raises(EngineError) as raised:'
+
+db_control quote-all-identifiers-not-pinned src/table_diff/compare.py \
+  '            "quote_all_identifiers": "off",     # changes quote_ident, an immutable pg_catalog function (decision 0009, settings audit)' \
+  '' \
+  tests/test_shapes.py::test_the_role_cannot_change_how_quote_ident_writes_a_name \
+  'assert run("qv", "qref", connection_options={"options": "-c quote_all_identifiers=on"}) == base'
+
+db_control gin-fuzzy-search-limit-not-pinned src/table_diff/compare.py \
+  '            "gin_fuzzy_search_limit": "0"}      # a nonzero limit makes a GIN index scan return a random subset' \
+  '            }' \
+  tests/test_shapes.py::test_the_settings_the_engine_pins_are_exactly_these \
+  'assert compare.SETTINGS == {'
+
+db_control setting-not-audited docs/decisions/0009-m2-fail-closed-rules.md \
+  '| `lc_time` |' \
+  '| |' \
+  tests/test_settings_audit.py::test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other \
+  'assert actual - pinned - set(listed) == set()'
 
 [ "$failures" -eq 0 ] || { echo "m2_controls: $failures control(s) did not fail as required" >&2; exit 1; }
 echo "m2_controls: passed (every mutation failed its guarding test at the assertion under test)"
