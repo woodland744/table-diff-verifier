@@ -1,0 +1,91 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_lone_surrogate_is_a_bad_character_not_an_encoding_error[56575-parse_column] _
+
+reader = <function parse_column at 0x788b25c9d800>, surrogate = 56575
+
+    @pytest.mark.parametrize("reader", [parse_column, parse_relation, parse_key])
+    @pytest.mark.parametrize("surrogate", [0xDCFF, 0xD800, 0xDFFF])
+    def test_a_lone_surrogate_is_a_bad_character_not_an_encoding_error(reader, surrogate):
+        """argv bytes that are not UTF-8 arrive as lone surrogates; they must end as a usage error, never an uncaught exception."""
+        bad = chr(surrogate)
+        texts = {parse_column: [f"a{bad}b", f'"x{bad}"'], parse_relation: [f"a{bad}.b", f's."x{bad}"'], parse_key: [f"a,b{bad}", f'"{bad}"']}[reader]
+        for text in texts:
+            with pytest.raises(IdentifierError) as caught:
+>               reader(text)
+
+tests/test_identifiers.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/table_diff/identifiers.py:89: in parse_column
+    parts = parse_parts(text)
+            ^^^^^^^^^^^^^^^^^
+src/table_diff/identifiers.py:79: in parse_parts
+    name, position = read_part(text, position, stops)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 'a\udcffb', position = 3, stops = '.'
+
+    def read_part(text, position, stops):
+        """(name, position after it) of the name starting at `position`; `stops` are the characters that may end it."""
+        if position < len(text) and text[position] == '"':
+            out, position = [], position + 1
+            while True:
+                if position >= len(text):
+                    raise IdentifierError("unbalanced_quote")
+                if text[position] == '"':
+                    if text[position + 1:position + 2] == '"':
+                        out.append('"')
+                        position += 2
+                        continue
+                    position += 1
+                    break
+                out.append(text[position])
+                position += 1
+            name = "".join(out)
+            if "," in stops:                               # in a key list a quoted name may be followed by spaces
+                while text[position:position + 1] == " ":
+                    position += 1
+            if position < len(text) and text[position] not in stops:
+                raise IdentifierError("bad_character")
+        else:
+            start = position
+            while position < len(text) and text[position] not in stops:
+                position += 1
+            raw = text[start:position].strip(" ") if "," in stops else text[start:position]
+            if not raw:
+                raise IdentifierError("empty_name")
+            if UNQUOTED.match(raw) is None:
+                raise IdentifierError("bad_character")
+            name = fold(raw)
+        if "\x00" in name:
+            raise IdentifierError("nul_character")
+        if not name:
+            raise IdentifierError("empty_name")
+>       if len(name.encode("utf-8")) > LIMIT:
+               ^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'utf-8' codec can't encode character '\udcff' in position 1: surrogates not allowed
+
+src/table_diff/identifiers.py:63: UnicodeEncodeError
+=========================== short test summary info ============================
+FAILED tests/test_identifiers.py::test_a_lone_surrogate_is_a_bad_character_not_an_encoding_error[56575-parse_column]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.04s

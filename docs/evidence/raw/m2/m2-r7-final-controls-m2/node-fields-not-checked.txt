@@ -1,0 +1,42 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x797061c7ed80>
+
+    def test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not(loader):
+        """The scan itself, on a real rule: a tag or a field that is not on the list it is given makes the closure unparsed."""
+        build(loader, "CREATE TABLE nodes.t (id int, v text)", "CREATE VIEW nodes.v AS SELECT id, lower(v) AS v FROM nodes.t WHERE id > 0")
+        with connect("diff_reader") as reader:
+            oid = reader.execute("SELECT 'nodes.v'::regclass::int8").fetchone()[0]
+            assert catalog.read_closure(reader, oid).opaque == ()
+            assert catalog.read_closure(reader, oid, tags=sorted(catalog.ALLOWED_TAGS - {"OPEXPR"})).opaque == ("unparsed_rule",)
+>           assert catalog.read_closure(reader, oid, fields=sorted(catalog.ALLOWED_FIELDS - {"varattno"})).opaque == ("unparsed_rule",)
+E           AssertionError: assert () == ('unparsed_rule',)
+E             
+E             Right contains one more item: 'unparsed_rule'
+E             Use -v to get more diff
+
+tests/test_nodes.py:183: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_nodes.py::test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 1.79s

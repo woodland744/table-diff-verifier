@@ -1,0 +1,40 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus_is_allowed_or_explicitly_refused _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7c0d417df650>
+
+    def test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus_is_allowed_or_explicitly_refused(loader):
+        build_corpus(loader)
+        tags, fields = vocabulary(loader)
+        assert catalog.ALLOWED_TAGS.isdisjoint(catalog.REFUSED_TAGS)
+>       assert sorted(tags - catalog.ALLOWED_TAGS - catalog.REFUSED_TAGS) == [], "a tag that is neither allowed nor explicitly refused"
+E       AssertionError: a tag that is neither allowed nor explicitly refused
+E       assert ['JSONEXPR'] == []
+E         
+E         Left contains one more item: 'JSONEXPR'
+E         Use -v to get more diff
+
+tests/test_nodes.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_nodes.py::test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus_is_allowed_or_explicitly_refused
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.53s

@@ -1,0 +1,83 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7cb7939befc0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb7939bfb60>
+
+    def test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference(loader, monkeypatch):
+        build(loader, "CREATE TABLE shapes.a (id int, v text)", "INSERT INTO shapes.a VALUES (1, 'x'), (3, 'k')",
+              "CREATE TABLE shapes.b (id int, v text)", "INSERT INTO shapes.b VALUES (2, 'x'), (3, 'k')")
+        original = compare.read_examples
+        seen = {}
+    
+        def slow_examples(session, *args, **kwargs):
+            session.deadline = time.monotonic() + 0.3         # the time that remains when the examples start
+            try:
+                session.run("SELECT pg_catalog.pg_sleep(3)")   # the server cancels it: the transaction is now aborted
+            except compare.Timeout:
+                seen["cancelled"] = True
+                raise
+            return original(session, *args, **kwargs)
+        monkeypatch.setattr(compare, "read_examples", slow_examples)
+>       record = run("a", "b")
+                 ^^^^^^^^^^^^^
+
+tests/test_shapes.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_shapes.py:32: in run
+    return compare.compare(reader, (SCHEMA, before), (SCHEMA, after), ["id"], _hooks=hooks, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <psycopg.Connection [BAD] at 0x7cb7939bfef0>
+before = ('shapes', 'a'), after = ('shapes', 'b'), key = ['id'], exclude = ()
+max_examples = 20, timeout = 300.0, show_values = False, _hooks = None
+
+    def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXAMPLES, timeout=DEFAULT_TIMEOUT, show_values=False,
+                _hooks=None):
+        """The diff record of two relations ((schema, name) each) on `key`, read in one snapshot as the connection's role.
+    
+        The connection must be in autocommit mode: the engine begins and ends its own transaction. `exclude` names columns left out
+        of the value comparison, `max_examples` caps each kind of example (0 gives counts only), `timeout` is a deadline in seconds
+        for the whole run, and `show_values` adds the before and after values of changed examples."""
+        if not connection.autocommit:
+            raise EngineError("connection", "autocommit_required")
+        hooks = _hooks or {}
+        session = Session(connection, timeout, hooks)
+        try:
+            record, classes, relations = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
+            return record
+        except EngineError:
+            raise
+        except psycopg.errors.InsufficientPrivilege:
+            # PostgreSQL gives row-level security and a missing privilege the same SQLSTATE: the catalog tells them apart
+            session.finish()
+            raise EngineError("database", "row_security" if catalog.has_row_security(connection, session.oids) else "permission_denied") from None
+        except psycopg.Error:
+>           raise EngineError("database", "database_error") from None
+E           table_diff.errors.EngineError: database: database_error
+
+src/table_diff/compare.py:495: EngineError
+=========================== short test summary info ============================
+FAILED tests/test_shapes.py::test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.57s

@@ -1,0 +1,44 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+____ test_the_locks_listed_for_a_backend_must_include_every_recorded_member ____
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x753a584ba360>
+
+    def test_the_locks_listed_for_a_backend_must_include_every_recorded_member(loader):
+        build(loader, "CREATE TABLE types.t (id int, v text)")
+        with connect("diff_reader") as holder, connect("diff_reader") as second:
+            holder.execute("BEGIN")
+            holder.execute("LOCK TABLE types.t IN ACCESS SHARE MODE")
+            oid = holder.execute("SELECT 'types.t'::regclass::int8").fetchone()[0]
+            recorded = [catalog.Relation(SCHEMA, "t", "r", [], oid, catalog.read_closure(second, oid))]
+            pid = holder.execute("SELECT pg_backend_pid()").fetchone()[0]
+            assert catalog.missing_locks(second, pid, recorded) == []
+>           assert catalog.missing_locks(second, 0, recorded) == [oid]
+E           assert [] == [16391]
+E             
+E             Right contains one more item: 16391
+E             Use -v to get more diff
+
+tests/test_types.py:206: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_types.py::test_the_locks_listed_for_a_backend_must_include_every_recorded_member
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.79s

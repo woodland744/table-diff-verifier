@@ -1,0 +1,43 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t023536z-fb58e1-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[to_regclass] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x777095ad7b90>
+name = 'to_regclass'
+
+    @pytest.mark.parametrize("name", sorted(OPAQUE_VIEWS))
+    def test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete(loader, name):
+        view, expected = OPAQUE_VIEWS[name]
+        build(loader, "CREATE TYPE trust.te AS ENUM ('a', 'b', 'c')", *BASE, f"CREATE VIEW trust.cv AS {view}")
+        record = run("cv", "cref")
+        assert record["complete"] is False and record["rows"] is None
+>       assert classes(record) == sorted(expected), (name, classes(record))
+E       AssertionError: ('to_regclass', ['reg_type'])
+E       assert ['reg_type'] == ['reg_type', ...ble_function']
+E         
+E         Right contains one more item: 'stable_function'
+E         Use -v to get more diff
+
+tests/test_trust.py:77: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[to_regclass]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.23s
