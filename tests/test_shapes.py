@@ -127,7 +127,11 @@ def test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_differenc
     record = run("a", "b")
     assert seen == {"cancelled": True}
     assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True), record["not_compared"]
-    assert record["rows"]["only_before"] == 1 and record["rows"]["only_after"] == 1 and record["rows"]["paired"] == 1 and record["examples"] is None
+    assert record["rows"] == {"before": 2, "after": 2, "paired": 1, "only_before": 1, "only_after": 1, "unchanged": 1, "changed": 0,
+                              "duplicate_keys": {"before": 0, "after": 0}, "duplicate_rows": {"before": 0, "after": 0},
+                              "withheld_by_other_side": {"before": 0, "after": 0}, "null_key_rows": {"before": 0, "after": 0}}, record["rows"]
+    assert record["changed"] == {"v": 0}, record["changed"]
+    assert record["examples"] is None
 
 
 # --- P3-1: settings that enter the audited input functions are pinned ---------------------------------------------------------------------------
