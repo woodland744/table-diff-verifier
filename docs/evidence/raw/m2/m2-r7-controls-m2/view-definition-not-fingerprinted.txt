@@ -1,0 +1,50 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change[view-redefined] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x79823f8cf8c0>
+statements = ["CREATE OR REPLACE VIEW closure.v AS SELECT id, 'other'::text AS v FROM closure.t"]
+
+    @pytest.mark.parametrize("statements", [
+        ["CREATE OR REPLACE VIEW closure.v AS SELECT id, 'other'::text AS v FROM closure.t"],
+        ["ALTER TABLE closure.t RENAME TO t_new"],
+        ["TRUNCATE closure.t"],
+        ["ALTER TABLE closure.c INHERIT closure.t"],
+        ["DROP VIEW closure.v", "CREATE VIEW closure.v AS SELECT * FROM closure.t"],
+    ], ids=["view-redefined", "member-renamed", "member-truncated", "child-added", "view-recreated"])
+    def test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change(loader, statements):
+        sql_all(loader,
+                "CREATE TABLE closure.t (id int, v text)", "CREATE TABLE closure.c (id int, v text)",
+                "CREATE VIEW closure.v AS SELECT * FROM closure.t")
+        before = closure_of("v")
+        assert closure_of("v") == before                      # stable when nothing changed
+        ddl(*statements)
+        with connect("diff_reader") as reader:
+            found = reader.execute("SELECT to_regclass(%s)", [f"{SCHEMA}.v"]).fetchone()[0]
+>       assert found is not None and closure_of("v") != before
+E       AssertionError: assert ('closure.v' is not None and Closure(members=(Member(oid=16391, schema='closure', name='t', kind='r', filenode=16391, definition=None, children=(),...='v', filenode=0, definition=None, children=(), columns='4bae098329791aa86a9f6b06e6646587')), opaque=(), composites=()) != Closure(members=(Member(oid=16391, schema='closure', name='t', kind='r', filenode=16391, definition=None, children=(),...='v', filenode=0, definition=None, children=(), columns='4bae098329791aa86a9f6b06e6646587')), opaque=(), composites=()))
+E        +  where Closure(members=(Member(oid=16391, schema='closure', name='t', kind='r', filenode=16391, definition=None, children=(),...='v', filenode=0, definition=None, children=(), columns='4bae098329791aa86a9f6b06e6646587')), opaque=(), composites=()) = closure_of('v')
+
+tests/test_closure.py:284: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_closure.py::test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change[view-redefined]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 2.01s

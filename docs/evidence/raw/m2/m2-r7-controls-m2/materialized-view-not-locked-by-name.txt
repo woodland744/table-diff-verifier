@@ -1,0 +1,57 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+__ test_every_member_of_the_closure_is_locked_when_the_data_statements_start ___
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7fbccead3b90>
+
+    def test_every_member_of_the_closure_is_locked_when_the_data_statements_start(loader):
+        sql_all(loader,
+                "CREATE TABLE closure.t (id int, v text)", "CREATE TABLE closure.c () INHERITS (closure.t)",
+                "CREATE TABLE closure.p (id int, v text) PARTITION BY RANGE (id)",
+                "CREATE TABLE closure.p1 PARTITION OF closure.p FOR VALUES FROM (0) TO (10) PARTITION BY RANGE (id)",
+                "CREATE TABLE closure.p11 PARTITION OF closure.p1 FOR VALUES FROM (0) TO (5)",
+                "CREATE MATERIALIZED VIEW closure.m AS SELECT * FROM closure.t",
+                "CREATE VIEW closure.v1 AS SELECT t.id, p.v FROM closure.t JOIN closure.p ON p.id = t.id",
+                "CREATE VIEW closure.v2 AS SELECT * FROM closure.v1 UNION ALL SELECT id, v FROM closure.m",
+                "CREATE VIEW closure.v3 AS SELECT * FROM closure.v2")
+        seen = {}
+        with connect("diff_reader") as reader:
+            def look():
+                oid = reader.execute("SELECT 'closure.v3'::regclass::int8").fetchone()[0]
+                members = catalog.read_closure(reader, oid).members
+                held = {row[0] for row in reader.execute(
+                    "SELECT relation::int8 FROM pg_locks WHERE locktype = 'relation' AND pid = pg_backend_pid() AND mode = 'AccessShareLock'")}
+                seen["members"] = sorted(m.name for m in members)
+                seen["unlocked"] = sorted(m.name for m in members if m.oid not in held)
+            compare.compare(reader, (SCHEMA, "v3"), (SCHEMA, "v3"), ["id"], _hooks={"after_lock": look})
+>       assert seen["members"] == ["c", "m", "p", "p1", "p11", "t", "v1", "v2", "v3"] and seen["unlocked"] == []
+E       AssertionError: assert (['c', 'm', 'p...11', 't', ...] == ['c', 'm', 'p...11', 't', ...]
+E         
+E         Use -v to get more diff and ['m'] == []
+E         
+E         Left contains one more item: 'm'
+E         Use -v to get more diff)
+
+tests/test_closure.py:257: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_closure.py::test_every_member_of_the_closure_is_locked_when_the_data_statements_start
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.31s

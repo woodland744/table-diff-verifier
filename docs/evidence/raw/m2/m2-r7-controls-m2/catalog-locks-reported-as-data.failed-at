@@ -1,0 +1,1 @@
+>           assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]

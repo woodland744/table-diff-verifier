@@ -1,0 +1,198 @@
+ Network dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf_secrets"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf_pgdata"  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t011500z-eab8bf-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace
+configfile: pyproject.toml
+collecting ... collected 50 items
+
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[cast to a user type] PASSED [  2%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[cast to regclass] PASSED [  4%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[concat] PASSED [  6%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[current_setting] PASSED [  8%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[has_table_privilege] PASSED [ 10%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[information_schema] PASSED [ 12%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[pg_class] PASSED [ 14%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[pg_stat view] PASSED [ 16%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[random] PASSED [ 18%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[range frame] PASSED [ 20%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[statement_timestamp] PASSED [ 22%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[tablesample] PASSED [ 24%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[to_regclass] PASSED [ 26%]
+tests/test_trust.py::test_the_reviewers_live_catalog_input_is_incomplete_not_identical PASSED [ 28%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[aggregate] PASSED [ 30%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[casts] PASSED [ 32%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[generate_series] PASSED [ 34%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[join] PASSED [ 36%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[now and the date family] PASSED [ 38%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[operators] PASSED [ 40%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[row comparison] PASSED [ 42%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[string_agg and array_agg] PASSED [ 44%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[text functions] PASSED [ 46%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[timestamp text round trip] PASSED [ 48%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[view over view] PASSED [ 50%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[window] PASSED [ 52%]
+tests/test_trust.py::test_a_table_with_an_index_and_large_values_is_complete_the_locks_on_indexes_and_toast_are_not_foreign PASSED [ 54%]
+tests/test_trust.py::test_the_non_immutable_functions_the_tool_trusts_exist_with_the_volatility_the_audit_recorded PASSED [ 56%]
+tests/test_trust.py::test_the_rule_text_the_scan_reads_has_the_shape_the_scan_assumes PASSED [ 58%]
+tests/test_trust.py::test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_is_incomplete_not_an_error PASSED [ 60%]
+tests/test_trust.py::test_the_fingerprint_includes_the_columns_so_a_rename_swap_on_a_materialized_view_changes_it PASSED [ 62%]
+tests/test_trust.py::test_an_attach_in_the_window_and_a_detach_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 64%]
+tests/test_trust.py::test_an_inherit_in_the_window_and_a_no_inherit_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 66%]
+tests/test_trust.py::test_the_unforced_race_never_reports_identical_and_complete_for_relations_that_differ_in_every_committed_state 
+race outcomes over 30 runs and 205 attach/detach cycles: [(('different', True, ()), 13), (('incomplete', False, ('relation_changed',)), 17)]
+PASSED [ 68%]
+tests/test_trust.py::test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2 FAILED [ 70%]
+tests/test_trust.py::test_a_mismatch_that_no_change_of_the_relations_explains_is_still_an_engine_error_exit_3 PASSED [ 72%]
+tests/test_trust.py::test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not PASSED [ 74%]
+tests/test_shapes.py::test_an_attribute_added_to_a_composite_in_the_window_is_detected_and_the_final_state_differs PASSED [ 76%]
+tests/test_shapes.py::test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains PASSED [ 78%]
+tests/test_shapes.py::test_the_rowtype_of_a_table_used_as_a_column_type_is_covered_too_though_the_table_is_not_in_the_closure PASSED [ 80%]
+tests/test_shapes.py::test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change PASSED [ 82%]
+tests/test_shapes.py::test_a_nested_composite_is_covered PASSED          [ 84%]
+tests/test_shapes.py::test_a_composite_that_nobody_alters_is_complete_and_its_fingerprint_is_the_same_from_both_sessions PASSED [ 86%]
+tests/test_shapes.py::test_the_closure_lists_every_reached_composite_with_a_fingerprint_that_changes_with_each_kind_of_change PASSED [ 88%]
+tests/test_shapes.py::test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference PASSED [ 90%]
+tests/test_shapes.py::test_the_role_cannot_change_what_a_timezone_abbreviation_means PASSED [ 92%]
+tests/test_shapes.py::test_the_role_cannot_change_how_an_array_literal_reads_null PASSED [ 94%]
+tests/test_shapes.py::test_the_role_cannot_change_how_quote_ident_writes_a_name FAILED [ 96%]
+tests/test_shapes.py::test_the_settings_the_engine_pins_are_exactly_these FAILED [ 98%]
+tests/test_settings_audit.py::test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2 _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x79313fba9fd0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79313fba93a0>
+
+    def test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2(loader, monkeypatch):
+        """The structural guard fires (the counts do not add up to the totals) and the validation under the locks explains it: the
+        run is incomplete with `relation_changed`, as section 4 and section 7 row 3 promise, never exit 3 and never identical."""
+        partitioned(loader)
+        attach_between_the_totals_and_the_counts(monkeypatch)
+>       record = run("p", "pref")
+                 ^^^^^^^^^^^^^^^^
+
+tests/test_trust.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_trust.py:41: in run
+    return compare.compare(reader, (SCHEMA, before), (SCHEMA, after), list(key), _hooks=hooks, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/table_diff/compare.py:469: in compare
+    record, classes, relations = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/table_diff/compare.py:434: in execute
+    counts, changed = read_counts(session, plan, totals_before, totals_after)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_trust.py:260: in attach_then_read
+    return real(session, plan, totals_before, totals_after)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+session = <table_diff.compare.Session object at 0x79313fba9790>
+plan = <table_diff.compare.Plan object at 0x79313fbaf230>
+totals_before = (2, 0), totals_after = (3, 0)
+
+    def read_counts(session, plan, totals_before, totals_after):
+        row = session.run(plan.counts(), label="counts")[0]
+        dup_keys_b, dup_keys_a, dup_rows_b, dup_rows_a, held_b, held_a, paired, only_b, only_a, changed_rows, *per_column = row
+        counts = {
+            "before": totals_before[0], "after": totals_after[0], "paired": paired, "only_before": only_b, "only_after": only_a,
+            "unchanged": paired - changed_rows, "changed": changed_rows,
+            "duplicate_keys": {"before": dup_keys_b, "after": dup_keys_a}, "duplicate_rows": {"before": dup_rows_b, "after": dup_rows_a},
+            "withheld_by_other_side": {"before": held_b, "after": held_a}, "null_key_rows": {"before": totals_before[1], "after": totals_after[1]},
+        }
+        for side, only in (("before", "only_before"), ("after", "only_after")):
+            classes = (counts["paired"] + counts[only] + counts["duplicate_rows"][side] + counts["withheld_by_other_side"][side]
+                       + counts["null_key_rows"][side])
+            if classes != counts[side]:
+>               raise EngineError("engine", "partition_mismatch")
+E               table_diff.errors.EngineError: engine: partition_mismatch
+
+src/table_diff/compare.py:375: EngineError
+__________ test_the_role_cannot_change_how_quote_ident_writes_a_name ___________
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x79313fbf6a50>
+
+    def test_the_role_cannot_change_how_quote_ident_writes_a_name(loader):
+        build(loader, "CREATE TABLE shapes.qi (id int, s text)", "INSERT INTO shapes.qi VALUES (1, 'abc'), (2, 'Abc')",
+              "CREATE VIEW shapes.qv AS SELECT id, quote_ident(s) AS v FROM shapes.qi",
+              "CREATE TABLE shapes.qref (id int, v text)", "INSERT INTO shapes.qref VALUES (1, 'abc'), (2, '\"Abc\"')")
+        base = run("qv", "qref")
+        assert [item for item in base["not_compared"] if item["code"] == "opaque_dependency"] == [] and base["outcome"] == "identical"
+>       assert run("qv", "qref", connection_options={"options": "-c quote_all_identifiers=on"}) == base
+E       AssertionError: assert {'outcome': '...': False, ...} == {'outcome': '...': False, ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Differing items:
+E         {'outcome': 'different'} != {'outcome': 'identical'}
+E         {'rows': {'before': 2, 'after': 2, 'paired': 2, 'only_before': 0, ...}} != {'rows': {'before': 2, 'after': 2, 'paired': 2, 'only_before': 0, ...}}
+E         {'exit': 1} != {'exit': 0}
+E         {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}} != {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_shapes.py:160: AssertionError
+_____________ test_the_settings_the_engine_pins_are_exactly_these ______________
+
+    def test_the_settings_the_engine_pins_are_exactly_these():
+>       assert compare.SETTINGS == {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
+                                    "row_security": "off", "search_path": "pg_catalog, pg_temp", "jit": "off", "timezone_abbreviations": "Default",
+                                    "array_nulls": "on", "quote_all_identifiers": "off"}
+E       AssertionError: assert {'TimeZone': ...': 'hex', ...} == {'TimeZone': ...': 'hex', ...}
+E         
+E         Omitting 10 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'quote_all_identifiers': 'off'}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_shapes.py:164: AssertionError
+_ test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other _
+
+    def test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other():
+        with connect("diff_reader") as connection:
+            actual = {name.lower() for (name,) in connection.execute("SELECT name FROM pg_settings WHERE context = ANY(%s)", [list(CONTEXTS)])}
+        pinned = {name.lower() for name in compare.SETTINGS}
+>       listed = [name.lower() for _, names, _ in audit_rows(DECISION.read_text("utf-8")) for name in names]
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_settings_audit.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = "# 0009: M2 review round 6 (a fail-closed read of the stored rule; composites; the examples' savepoint)\n\nStatus: acc...n`relation_changed` (exit 2) if it finds a change, and keep the error only when it finds none (a real engine fault).\n"
+
+    def audit_rows(text):
+>       section = text.split("## Session settings audit", 1)[1].split("\n## ", 1)[0]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_settings_audit.py:16: IndexError
+=========================== short test summary info ============================
+FAILED tests/test_trust.py::test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2
+FAILED tests/test_shapes.py::test_the_role_cannot_change_how_quote_ident_writes_a_name
+FAILED tests/test_shapes.py::test_the_settings_the_engine_pins_are_exactly_these
+FAILED tests/test_settings_audit.py::test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other
+======================== 4 failed, 46 passed in 12.79s =========================

@@ -1,0 +1,41 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+___ test_ordinary_views_with_builtins_stay_complete[now and the date family] ___
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7bbbdb1b80b0>
+name = 'now and the date family'
+
+    @pytest.mark.parametrize("name", sorted(ORDINARY_VIEWS))
+    def test_ordinary_views_with_builtins_stay_complete(loader, name):
+        build(loader, *BASE, "CREATE VIEW trust.vbase AS SELECT id, v FROM trust.cb", f"CREATE VIEW trust.cv AS {ORDINARY_VIEWS[name]}")
+        record = run("cv", "cref")
+>       assert record["not_compared"] == [] and record["complete"] is True and record["rows"] is not None, (name, record["not_compared"])
+E       AssertionError: ('now and the date family', [{'code': 'opaque_dependency', 'side': 'before', 'class': 'stable_function'}])
+E       assert ([{'code': 'op...le_function'}] == []
+E         
+E         Left contains one more item: {'code': 'opaque_dependency', 'side': 'before', 'class': 'stable_function'}
+E         Use -v to get more diff)
+
+tests/test_trust.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[now and the date family]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.20s

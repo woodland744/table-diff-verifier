@@ -1,0 +1,47 @@
+F
+=================================== FAILURES ===================================
+_______________________ test_a_dirty_working_tree_fails ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_a_dirty_working_tree_fail0')
+
+    def test_a_dirty_working_tree_fails(tmp_path):
+        """The code is bind-mounted, so an image labelled with HEAD's tree says nothing about a dirty tree."""
+        facts = write_facts(tmp_path, VALID)
+        (facts / "host.json").write_text(json.dumps({**HOST, "git_dirty": True}), "utf-8")
+        result = run(facts)
+        assert result.returncode == 1
+>       assert "FAIL dirty_tree: the working tree is not clean" in result.stdout, result.stdout
+E       AssertionError: dev: 1.00 CPUs, 1280 MiB
+E         oracle: 0.20 CPUs, 256 MiB
+E         postgres: 1.00 CPUs, 1024 MiB
+E         tools: 2.20 CPUs, 2560 MiB
+E         secrets: 0.10 CPUs, 64 MiB
+E         containers: 3 checked
+E         running dc total: 2.20 CPUs, 2560 MiB
+E         negative bind_outside_repo: failed as expected (dev binds /home)
+E         negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])
+E         negative docker_socket: failed as expected (dev mounts /var/run/docker.sock)
+E         negative host_network: failed as expected (dev network_mode: host)
+E         negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+E         negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+E         negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+E         negative privileged: failed as expected (dev privileged: True)
+E         negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+E         negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+E         negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+E         negative unlabelled: failed as expected (service dev)
+E         negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+E         negative container_replaced: failed as expected
+E         negative dirty_tree: NOT rejected for dirty_tree (got nothing)
+E         negative stack_not_running: failed as expected
+E         negative stale_image_tree: failed as expected
+E         check_compose: failed
+E         
+E       assert 'FAIL dirty_tree: the working tree is not clean' in 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: failed\n'
+E        +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: failed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.8ll6oF/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: failed\n", stderr='').stdout
+
+tests/infra/test_check_compose.py:656: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_a_dirty_working_tree_fails - A...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.25s

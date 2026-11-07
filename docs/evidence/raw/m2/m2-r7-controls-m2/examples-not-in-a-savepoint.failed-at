@@ -1,0 +1,2 @@
+>       record = run("a", "b")
+>           raise EngineError("database", "database_error") from None

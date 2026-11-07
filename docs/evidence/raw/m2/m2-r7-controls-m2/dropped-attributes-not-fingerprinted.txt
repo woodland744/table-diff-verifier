@@ -1,0 +1,47 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x71c824afd040>
+
+    def test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains(loader):
+        composite_setup(loader)
+        hook = lambda: ddl("UPDATE shapes.cb SET c = ROW('q', 'y') WHERE id = 1", "ALTER TYPE shapes.comp ADD ATTRIBUTE z text", "ALTER TYPE shapes.comp DROP ATTRIBUTE z")  # noqa: E731
+>       changed(run("cv", "cref", {"after_lock": hook}))
+
+tests/test_shapes.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+
+    def changed(record):
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+E       assert ('different', 1, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_closure.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shapes.py::test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.28s

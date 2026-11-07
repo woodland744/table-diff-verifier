@@ -1,0 +1,51 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x748706dbbf80>
+
+    def test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not(loader):
+        """The exclusion must not be too wide: a data table is reported, its index, its toast table and the catalogs the queries
+        touched are not, and a relation that is recorded is not."""
+        build(loader, "CREATE TABLE trust.x (id int PRIMARY KEY, v text)", "INSERT INTO trust.x SELECT g, (SELECT string_agg(md5(random()::text || g::text || i::text), '') FROM generate_series(1, 400) i) FROM generate_series(1, 50) g",
+              "CREATE TABLE trust.y (id int)")
+        with connect("diff_reader") as holder_session, connect("diff_reader") as second:
+            holder_session.execute("BEGIN")
+            holder_session.execute("SELECT v FROM trust.x WHERE id = 7").fetchall()          # the primary key index and the catalogs
+            pid = holder_session.info.backend_pid
+            oid = lambda name: holder_session.execute("SELECT %s::regclass::int8", [f"trust.{name}"]).fetchone()[0]  # noqa: E731
+            x, y = oid("x"), oid("y")
+            held = {row[0] for row in holder_session.execute("SELECT relation::int8 FROM pg_locks WHERE pid = pg_backend_pid() AND locktype = 'relation'")}
+            kinds = {row[0] for row in second.execute("SELECT c.relkind::text FROM pg_class c WHERE c.oid::int8 = ANY(%s)", [list(held)])}
+            assert {"r", "i"} <= kinds                                            # the probe really locked the table and its index (a toast lock is released at once)
+            recorded_y = [catalog.Relation(SCHEMA, "y", "r", [], y, catalog.read_closure(second, y))]
+            recorded_x = [catalog.Relation(SCHEMA, "x", "r", [], x, catalog.read_closure(second, x))]
+>           assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]
+E           assert [] == [16391]
+E             
+E             Right contains one more item: 16391
+E             Use -v to get more diff
+
+tests/test_trust.py:302: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_trust.py::test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 1.28s

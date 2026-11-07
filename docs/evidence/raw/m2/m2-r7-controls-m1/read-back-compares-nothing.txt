@@ -1,0 +1,35 @@
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Created
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Created
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Started
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Started
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+______ test_the_read_back_notices_a_value_that_was_changed_after_loading _______
+
+loader_connection = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x741ff7dad3a0>
+
+    def test_the_read_back_notices_a_value_that_was_changed_after_loading(loader_connection):
+        case = loaded(loader_connection, "matrix-int4-value-changed")
+        schema, relation = load_fixtures.side_names(case, "before")
+        from psycopg import sql
+    
+        loader_connection.execute(sql.SQL("UPDATE {}.{} SET v = v + 1 WHERE id = 1").format(sql.Identifier(schema), sql.Identifier(relation)))
+>       with pytest.raises(load_fixtures.FixtureError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE FixtureError
+
+tests/test_fixtures.py:200: Failed
+=========================== short test summary info ============================
+FAILED tests/test_fixtures.py::test_the_read_back_notices_a_value_that_was_changed_after_loading
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.16s

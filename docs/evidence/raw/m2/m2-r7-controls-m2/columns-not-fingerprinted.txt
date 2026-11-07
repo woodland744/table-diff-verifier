@@ -1,0 +1,41 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_the_fingerprint_includes_the_columns_so_a_rename_swap_on_a_materialized_view_changes_it _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x77b5d5bdf920>
+
+    def test_the_fingerprint_includes_the_columns_so_a_rename_swap_on_a_materialized_view_changes_it(loader):
+        build(loader, "CREATE TABLE trust.t (id int, a text, b text)", "CREATE MATERIALIZED VIEW trust.m AS SELECT * FROM trust.t")
+    
+        def closure():
+            with connect("diff_reader") as reader:
+                return catalog.read_closure(reader, reader.execute("SELECT 'trust.m'::regclass::int8").fetchone()[0])
+        before = closure()
+        ddl("ALTER MATERIALIZED VIEW trust.m RENAME COLUMN a TO tmp", "ALTER MATERIALIZED VIEW trust.m RENAME COLUMN b TO a", "ALTER MATERIALIZED VIEW trust.m RENAME COLUMN tmp TO b")
+>       assert closure() != before
+E       AssertionError: assert Closure(members=(Member(oid=16396, schema='trust', name='m', kind='m', filenode=16402, definition='4065853e71e3ea70e83992d8ab3d16f5', children=(), columns=None),), opaque=(), composites=()) != Closure(members=(Member(oid=16396, schema='trust', name='m', kind='m', filenode=16402, definition='4065853e71e3ea70e83992d8ab3d16f5', children=(), columns=None),), opaque=(), composites=())
+E        +  where Closure(members=(Member(oid=16396, schema='trust', name='m', kind='m', filenode=16402, definition='4065853e71e3ea70e83992d8ab3d16f5', children=(), columns=None),), opaque=(), composites=()) = <function test_the_fingerprint_includes_the_columns_so_a_rename_swap_on_a_materialized_view_changes_it.<locals>.closure at 0x77b5d5a84ae0>()
+
+tests/test_trust.py:159: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_trust.py::test_the_fingerprint_includes_the_columns_so_a_rename_swap_on_a_materialized_view_changes_it
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 1.40s

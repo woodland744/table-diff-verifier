@@ -1,0 +1,2 @@
+>       refused(record, "before", "type")
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record

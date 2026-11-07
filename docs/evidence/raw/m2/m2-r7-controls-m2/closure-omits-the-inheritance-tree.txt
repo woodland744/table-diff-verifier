@@ -1,0 +1,48 @@
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+___ test_a_partition_of_a_partition_attached_after_the_snapshot_is_detected ____
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x761b469f41d0>
+
+    def test_a_partition_of_a_partition_attached_after_the_snapshot_is_detected(loader):
+        sql_all(loader,
+                "CREATE TABLE closure.p (id int, v text) PARTITION BY RANGE (id)",
+                "CREATE TABLE closure.p1 PARTITION OF closure.p FOR VALUES FROM (0) TO (10) PARTITION BY RANGE (id)",
+                "CREATE TABLE closure.p11 PARTITION OF closure.p1 FOR VALUES FROM (0) TO (5)",
+                "INSERT INTO closure.p VALUES (1, 'a')",
+                "CREATE TABLE closure.p12 (id int, v text)", "INSERT INTO closure.p12 VALUES (6, 'x')",
+                "CREATE TABLE closure.ref (id int, v text)", "INSERT INTO closure.ref VALUES (1, 'a'), (6, 'x')")
+>       changed(run("p", "ref", {"after_catalog": lambda: ddl("ALTER TABLE closure.p1 ATTACH PARTITION closure.p12 FOR VALUES FROM (5) TO (10)")}))
+
+tests/test_closure.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+
+    def changed(record):
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical', 0, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_closure.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_closure.py::test_a_partition_of_a_partition_attached_after_the_snapshot_is_detected
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.25s
