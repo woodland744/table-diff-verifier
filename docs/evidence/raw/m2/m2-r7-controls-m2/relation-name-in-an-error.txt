@@ -1,22 +1,22 @@
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 ________ test_anything_else_is_not_found_without_naming_the_input[seq] _________
 
-reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x76a8507e3da0>
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x784f19acb770>
 probe = 'catalog_probe', name = 'seq'
 
     @pytest.mark.parametrize("name", ["seq", "idx", "nothing", "parted_1_pkey", "Dropped", "wide.x"])
@@ -33,4 +33,4 @@ tests/test_catalog.py:85: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_catalog.py::test_anything_else_is_not_found_without_naming_the_input[seq]
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.14s
+1 failed in 0.15s

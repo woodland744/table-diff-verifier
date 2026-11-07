@@ -1,2 +1,0 @@
->       changed(record)
->       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record

@@ -1,22 +1,22 @@
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-composite-key] _
 
-reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x74e4f8c89e80>
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x734965b5ed80>
 loaded = True, name = 'hand-composite-key'
 
     @pytest.mark.parametrize("name", NAMES)
@@ -39,4 +39,4 @@ tests/test_cases_engine.py:55: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[hand-composite-key]
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 2.51s
+1 failed in 2.27s

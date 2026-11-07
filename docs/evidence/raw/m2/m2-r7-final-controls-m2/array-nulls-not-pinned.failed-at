@@ -1,1 +1,0 @@
->       assert run("av", "aref", connection_options={"options": "-c array_nulls=off"}) == base

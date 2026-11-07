@@ -1,27 +1,27 @@
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2 _
 
-loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x75f5429f3c80>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75f5429f3fb0>
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x74e38d5cfda0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74e38d5cf8c0>
 
     def test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2(loader, monkeypatch):
         """The structural guard fires (the counts do not add up to the totals) and the validation under the locks explains it: the
@@ -47,8 +47,8 @@ tests/test_trust.py:260: in attach_then_read
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-session = <table_diff.compare.Session object at 0x75f5429f0230>
-plan = <table_diff.compare.Plan object at 0x75f5429d3560>
+session = <table_diff.compare.Session object at 0x74e38d5cfce0>
+plan = <table_diff.compare.Plan object at 0x74e38d5e08c0>
 totals_before = (2, 0), totals_after = (3, 0)
 
     def read_counts(session, plan, totals_before, totals_after):
@@ -71,4 +71,4 @@ src/table_diff/compare.py:382: EngineError
 =========================== short test summary info ============================
 FAILED tests/test_trust.py::test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.23s
+1 failed in 0.21s

@@ -1,1 +1,0 @@
->       assert sorted(record["not_compared"], key=repr) == sorted([opaque(side, kind) for side in ("before", "after") for kind in ("function", "type")], key=repr), record["not_compared"]

@@ -1,8 +1,11 @@
-# generated at e44aabf by: git log --reverse --format='%h %s' 7b76479..e44aabf
+# generated at 1168a84 by: git log --reverse --format='%h %s' 7b76479..1168a84
 0bccba0 test(m2-r7): partition_mismatch is relation_changed when a change explains it and exit 3 when none does, quote_all_identifiers pinned, every setting a role can set is pinned or audited (red until the fixes)
 1c4bbe5 docs(m2-r7): decision 0009 (partition mismatch explained by the validation, the settings audit, quote_all_identifiers and gin_fuzzy_search_limit pinned, reasons corrected, item 2 corrected), rules section 7 row 3, evidence row 32 wording
 8ea97f2 fix(m2-r7): a partition mismatch is explained by the validation under the locks (relation_changed, exit 2) or stays an engine error; quote_all_identifiers and gin_fuzzy_search_limit pinned
 e44aabf test(m2-r7): controls for the partition mismatch branches, the two new pins and the settings audit; the allowlist names the rules row 3 edit
+df7647f docs(m2-r7): round-7 evidence on e44aabf with raw logs and every repeat run's log; the round-6 repeat logs committed; row 43 pending until the closing runs
+e9c2f01 docs(m2-r7): close the round-7 evidence with the closing runs on df7647f and pin row 43
+1168a84 test(m2-r7): the savepoint test asserts every count of the record exactly
 
 == allowlist (tests/infra/commit_order_allowlist.txt)
 d31fe05 The engine commit also edited docs/comparison-rules.md (one sentence on excluded key columns) and decision 12's timetz test wording; found by the M2 review (P3-4), accepted after checking that no expected value changed.

@@ -1,1 +1,0 @@
->       assert column.type_name == "text" and column.type_schema == probe and rules.family_of(column) is None

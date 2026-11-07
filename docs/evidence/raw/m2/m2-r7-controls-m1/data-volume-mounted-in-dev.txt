@@ -1,17 +1,17 @@
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Creating
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Created
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Creating
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Created
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Starting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Started
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Exited
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Starting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Started
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Exited
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Healthy
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Created
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Created
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Started
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Started
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 ___ test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs ____
@@ -21,7 +21,7 @@ ___ test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs ____
         lines = Path("/proc/self/mountinfo").read_text("utf-8").splitlines()
 >       assert not any("pgdata" in line for line in lines)
 E       assert not True
-E        +  where True = any(<generator object test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs.<locals>.<genexpr> at 0x7061af0e8450>)
+E        +  where True = any(<generator object test_dev_mounts_only_the_repo_the_secrets_volume_and_the_passfile_tmpfs.<locals>.<genexpr> at 0x744f100ec450>)
 
 tests/test_credentials.py:69: AssertionError
 =========================== short test summary info ============================

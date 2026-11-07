@@ -35,7 +35,7 @@ E         negative stale_image_tree: failed as expected
 E         check_compose: passed
 E         
 E       assert 'negative privileged: NOT rejected for privileged (got docker_socket)' in 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n'
-E        +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.8ll6oF/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n", stderr='').stdout
+E        +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.QMRnY1/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n", stderr='').stdout
 
 tests/infra/test_check_compose.py:772: AssertionError
 =========================== short test summary info ============================

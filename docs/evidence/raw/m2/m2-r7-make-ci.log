@@ -1,15 +1,15 @@
 bash scripts/run_project.sh ci ci-steps
-run_project: dc-table-diff-verifier-run-ci-20261209t011831z-846ab4
-make[1]: Entering directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+run_project: dc-table-diff-verifier-run-ci-20261209t030056z-106137
+make[1]: Entering directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 bash scripts/build_images.sh
-build_images: tree 87a1896dfa0e55f2e1cc57907d6b2f0276366467
+build_images: tree 60929ec8001ea63f6dcc5a2e5b02704631628262
 #0 building with "default" instance using docker driver
 
-#1 [oracle internal] load build definition from Dockerfile
+#1 [secrets internal] load build definition from Dockerfile
 #1 transferring dockerfile: 2.74kB done
 #1 DONE 0.0s
 
-#2 [secrets internal] load build definition from Dockerfile
+#2 [oracle internal] load build definition from Dockerfile
 #2 transferring dockerfile: 2.74kB done
 #2 DONE 0.0s
 
@@ -24,57 +24,62 @@ build_images: tree 87a1896dfa0e55f2e1cc57907d6b2f0276366467
 #5 transferring context: 318B done
 #5 DONE 0.0s
 
-#6 [oracle base 1/2] FROM docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
-#6 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 0.0s done
+#6 [oracle internal] load build context
 #6 DONE 0.0s
 
-#7 [secrets internal] load build context
-#7 transferring context: 1.16kB done
+#7 [oracle base 1/2] FROM docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#7 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#7 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 0.0s done
 #7 DONE 0.0s
 
-#8 [secrets secrets 1/2] RUN mkdir /secrets && chown "1000:1000" /secrets
-#8 CACHED
+#8 [secrets internal] load build context
+#8 transferring context: 1.16kB done
+#8 DONE 0.0s
 
-#9 [secrets secrets 2/2] COPY --chmod=0755 scripts/secrets.sh /usr/local/bin/secrets.sh
+#9 [secrets secrets 1/2] RUN mkdir /secrets && chown "1000:1000" /secrets
 #9 CACHED
 
-#10 [oracle internal] load build context
-#10 transferring context: 3.32kB done
-#10 DONE 0.0s
+#10 [secrets secrets 2/2] COPY --chmod=0755 scripts/secrets.sh /usr/local/bin/secrets.sh
+#10 CACHED
 
-#11 [oracle base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
+#6 [oracle internal] load build context
+#6 transferring context: 3.32kB done
+#6 DONE 0.0s
+
+#11 [oracle oracle 2/4] COPY oracle/manifest.py /opt/oracle-manifest.py
 #11 CACHED
 
-#12 [oracle oracle 2/4] COPY oracle/manifest.py /opt/oracle-manifest.py
+#12 [oracle oracle 3/4] RUN python /opt/oracle-manifest.py /opt/oracle-image.json /opt/oracle-env.json
 #12 CACHED
 
-#13 [oracle oracle 3/4] RUN python /opt/oracle-manifest.py /opt/oracle-image.json /opt/oracle-env.json
+#13 [oracle oracle 1/4] RUN mkdir /oracle
 #13 CACHED
 
-#14 [oracle oracle 1/4] RUN mkdir /oracle
+#14 [oracle base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
 #14 CACHED
 
 #15 [oracle oracle 4/4] WORKDIR /oracle
 #15 CACHED
 
-#16 [secrets] exporting to image
+#16 [oracle] exporting to image
 #16 exporting layers done
-#16 exporting manifest sha256:4b496c4599b1ee7379e5d26ae5b9fee472875b1a6d085b2dcd7876a606ab1c9a done
-#16 exporting config sha256:73dba21e4c62fc3b9783fb53295b4b00890713d80d7685b5129ff51fa810b0e4 done
-#16 exporting attestation manifest sha256:02fa7df594a811baca410da33e8371c7a0af645662006dd889e730a6930423cd 0.0s done
-#16 exporting manifest list sha256:63132a41201b340226347fb58567fa8b787247b1e4c0451cb9fdb8e22844effd done
-#16 naming to docker.io/library/dc-table-diff-verifier-secrets:local done
-#16 unpacking to docker.io/library/dc-table-diff-verifier-secrets:local done
+#16 exporting manifest sha256:ff46d375396c429dd70e49f4df9b67286f51b00334e308a8906c4c03397124db done
+#16 exporting config sha256:6217090631e241fac3230623558bd33b002593d7e1bd525b9982fad1fcb192c2 done
+#16 exporting attestation manifest sha256:df4ecdaa29841691868f3d03486e81fa59757d77794c1574cdcab8108c62b0ca 0.0s done
+#16 exporting manifest list sha256:027570a273d1715dd0f92b76deb4e950006ab6fc02289220c5eef522341ee7a9 done
+#16 naming to docker.io/library/dc-table-diff-verifier-oracle:local done
+#16 unpacking to docker.io/library/dc-table-diff-verifier-oracle:local
+#16 unpacking to docker.io/library/dc-table-diff-verifier-oracle:local 0.0s done
 #16 DONE 0.1s
 
-#17 [oracle] exporting to image
+#17 [secrets] exporting to image
 #17 exporting layers done
-#17 exporting manifest sha256:9bcaa0c83ea10f62897ce1166a2534f9f37886222cc4d60cc4fd2b3e0e4df46d done
-#17 exporting config sha256:6c55036744c8d8e2768f618c4432a6f1cbbb7134e59ff408678b9cd52a4bacb0 done
-#17 exporting attestation manifest sha256:e32dcd98325fc28b730e0a8e8663f1dbfc1866f6528409737e9ce67bc1f43b58 0.0s done
-#17 exporting manifest list sha256:ce96388b82ea099742f918737a2f1d7857fb3789eeb32519af5868e02bdf039c done
-#17 naming to docker.io/library/dc-table-diff-verifier-oracle:local done
-#17 unpacking to docker.io/library/dc-table-diff-verifier-oracle:local 0.0s done
+#17 exporting manifest sha256:165186e18f1a869ca48c62a76833aa84c40f9585cafed9bc0446453a27719704 0.0s done
+#17 exporting config sha256:48ad7c6ad3348ec39676d6c1044dc4907b18da58d97e3385f7f9d0528f62d2e7 done
+#17 exporting attestation manifest sha256:28c6fa1a81ff4ceaf126cf7bb4219d0317e67cf3a927e9cea398de534b3f52f8 0.0s done
+#17 exporting manifest list sha256:52e8900e89bb2ca6dff5f5ff6c6d37f2196bdd28a4507ec90bbe2d431d18c968 done
+#17 naming to docker.io/library/dc-table-diff-verifier-secrets:local done
+#17 unpacking to docker.io/library/dc-table-diff-verifier-secrets:local 0.0s done
 #17 DONE 0.1s
 
 #18 [secrets] resolving provenance for metadata file
@@ -88,57 +93,60 @@ build_images: tree 87a1896dfa0e55f2e1cc57907d6b2f0276366467
 #20 DONE 0.0s
 
 #3 [dev internal] load metadata for docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
-#3 DONE 0.0s
+#3 DONE 0.1s
 
 #21 [dev internal] load .dockerignore
 #21 transferring context: 318B done
 #21 DONE 0.0s
 
-#6 [dev base 1/2] FROM docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
-#6 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 done
-#6 DONE 0.0s
+#22 [dev internal] load build context
+#22 DONE 0.0s
+
+#7 [dev base 1/2] FROM docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#7 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 done
+#7 DONE 0.0s
 
 #22 [dev internal] load build context
 #22 transferring context: 19.78kB done
 #22 DONE 0.0s
 
-#23 [dev dev 2/5] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.lock && rm -f /tmp/requirements.lock
+#23 [dev dev 1/5] COPY requirements.lock /tmp/requirements.lock
 #23 CACHED
 
-#11 [dev base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
-#11 CACHED
-
-#24 [dev dev 1/5] COPY requirements.lock /tmp/requirements.lock
+#24 [dev dev 3/5] RUN printf '#!/bin/sh\nexec python -m table_diff "$@"\n' > /usr/local/bin/table-diff  && chmod 0755 /usr/local/bin/table-diff  && mkdir /run/pgpass /secrets && chown "1000:1000" /run/pgpass
 #24 CACHED
 
-#25 [dev dev 3/5] RUN printf '#!/bin/sh\nexec python -m table_diff "$@"\n' > /usr/local/bin/table-diff  && chmod 0755 /usr/local/bin/table-diff  && mkdir /run/pgpass /secrets && chown "1000:1000" /run/pgpass
+#25 [dev dev 2/5] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.lock && rm -f /tmp/requirements.lock
 #25 CACHED
 
 #26 [dev dev 4/5] COPY --chmod=0755 scripts/dev-entrypoint.sh /usr/local/bin/dev-entrypoint.sh
 #26 CACHED
+
+#14 [dev base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
+#14 CACHED
 
 #27 [dev dev 5/5] WORKDIR /workspace
 #27 CACHED
 
 #28 [dev] exporting to image
 #28 exporting layers done
-#28 exporting manifest sha256:aca278cf288c5f7c035eb7f6daefa4cc66cb45109aea88c6004373d8bee40e12 done
-#28 exporting config sha256:db37d65ac38534828696fb04367812a0e05133a0366851d5d1c343c9f3c64e88 done
-#28 exporting attestation manifest sha256:c182221984852d1f7e592693f6e2cab02b7e8bc4b4b6f7063692277a95377c0b 0.0s done
-#28 exporting manifest list sha256:d91c3ac50882bdcf0b527affc368b5b70d644bf3fdefed8ae06e7bfbf1380687 done
+#28 exporting manifest sha256:055a7e5702e0e0d4c6c2048af5f59ec7fa531c1220d1c13f9f2fe0a3fbd0c4ad done
+#28 exporting config sha256:4ab25e01a4ce6beab5104a4b02bc8dda55bcbe1ed5dc29e1be081c876e820ec9 done
+#28 exporting attestation manifest sha256:9a4326108120a8b8445e3e3e69659aef875896a1b43e6a1d565495b9625ae5e8 done
+#28 exporting manifest list sha256:6ffa995c1b67adb76e09d847cc23c9b82668fd571bb77b572ff64c2c527e7229 done
 #28 naming to docker.io/library/dc-table-diff-verifier-dev:local done
-#28 unpacking to docker.io/library/dc-table-diff-verifier-dev:local 0.0s done
-#28 DONE 0.1s
+#28 unpacking to docker.io/library/dc-table-diff-verifier-dev:local done
+#28 DONE 0.0s
 
 #29 [dev] resolving provenance for metadata file
 #29 DONE 0.0s
  dev  Built
  oracle  Built
  secrets  Built
-make stack-work-steps FACTS=docs/evidence/raw/facts-20261209T011831Z
-make[2]: Entering directory '/work/projects/tdv-r7-clone-20261209T011828Z'
-bash scripts/run_exclusive.sh --starts "dev oracle postgres" check-compose-and-test -- bash scripts/check_stack.sh docs/evidence/raw/facts-20261209T011831Z-stack \
-	env TDV_FACTS=docs/evidence/raw/facts-20261209T011831Z-stack python -m pytest
+make stack-work-steps FACTS=docs/evidence/raw/facts-20261209T030056Z
+make[2]: Entering directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
+bash scripts/run_exclusive.sh --starts "dev oracle postgres" check-compose-and-test -- bash scripts/check_stack.sh docs/evidence/raw/facts-20261209T030056Z-stack \
+	env TDV_FACTS=docs/evidence/raw/facts-20261209T030056Z-stack python -m pytest
 negative host_network: failed as expected (dev network_mode: host)
 negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
 negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
@@ -155,18 +163,18 @@ negative stack_not_running: failed as expected
 negative stale_image_tree: failed as expected
 check_compose: passed
 budget: 2.20 CPUs and 2560 MiB with the start (budget 3.00 CPUs, 5120 MiB)
-log: /work/projects/tdv-r7-clone-20261209T011828Z/docs/evidence/raw/check-compose-and-test-20261209T011832Z.log
+log: /work/projects/tdv-r7d-clone-20261209T030054Z/docs/evidence/raw/check-compose-and-test-20261209T030057Z.log
 exit: 0
-make[2]: Leaving directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Leaving directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 make test-host-steps
-make[2]: Entering directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Entering directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 bash scripts/run_exclusive.sh --starts "dev oracle postgres" test-host -- bash scripts/run_host_tests.sh
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Starting
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Started
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Waiting
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Waiting
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Exited
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Healthy
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Started
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Healthy
 ok: the oracle sees no secret volume, no PG variable, no passfile
 ok: dev and postgres see exactly the two login passwords
 ok: no password value or POSTGRES_PASSWORD in inspect_all
@@ -177,11 +185,11 @@ ok: control: POSTGRES_PASSWORD in a config is seen
 ok: control: a planted *.pw file in the oracle is found by the probe
 test_credentials: passed
 budget: 2.20 CPUs and 2560 MiB with the start (budget 3.00 CPUs, 5120 MiB)
-log: /work/projects/tdv-r7-clone-20261209T011828Z/docs/evidence/raw/test-host-20261209T012310Z.log
+log: /work/projects/tdv-r7d-clone-20261209T030054Z/docs/evidence/raw/test-host-20261209T030548Z.log
 exit: 0
-make[2]: Leaving directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Leaving directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 make oracle-check-steps
-make[2]: Entering directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Entering directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 bash scripts/run_exclusive.sh --starts oracle oracle-check -- docker compose run --rm --no-deps oracle
   "walk_problems": [],
   "manifest_entries": 5588,
@@ -199,49 +207,49 @@ bash scripts/run_exclusive.sh --starts oracle oracle-check -- docker compose run
   "result": "passed"
 }
 budget: 0.20 CPUs and 256 MiB with the start (budget 3.00 CPUs, 5120 MiB)
-log: /work/projects/tdv-r7-clone-20261209T011828Z/docs/evidence/raw/oracle-check-20261209T012556Z.log
+log: /work/projects/tdv-r7d-clone-20261209T030054Z/docs/evidence/raw/oracle-check-20261209T030842Z.log
 exit: 0
-make[2]: Leaving directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Leaving directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 make fixtures-check-steps
-make[2]: Entering directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Entering directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 bash scripts/run_exclusive.sh fixtures-check -- docker compose run --rm --no-deps dev sh -c 'python scripts/gen_matrix.py --check && python scripts/convert_streaming.py --check'
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_pgdata"  Created
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_secrets"  Creating
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_secrets"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_secrets"  Created
 gen_matrix: no drift (312 cases)
 convert_streaming: no drift (3 cases)
 budget: 1.00 CPUs and 1280 MiB with the start (budget 3.00 CPUs, 5120 MiB)
-log: /work/projects/tdv-r7-clone-20261209T011828Z/docs/evidence/raw/fixtures-check-20261209T012600Z.log
+log: /work/projects/tdv-r7d-clone-20261209T030054Z/docs/evidence/raw/fixtures-check-20261209T030846Z.log
 exit: 0
-make[2]: Leaving directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Leaving directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 make readme-check-steps
-make[2]: Entering directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Entering directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 bash scripts/run_exclusive.sh --starts "dev postgres" readme-check -- bash scripts/check_readme.sh README.md
 ok: command 1 exits 0 as documented
 ok: command 2 exits 0 as documented
 check_readme: passed (2 commands)
 budget: 2.00 CPUs and 2304 MiB with the start (budget 3.00 CPUs, 5120 MiB)
-log: /work/projects/tdv-r7-clone-20261209T011828Z/docs/evidence/raw/readme-check-20261209T012601Z.log
+log: /work/projects/tdv-r7d-clone-20261209T030054Z/docs/evidence/raw/readme-check-20261209T030847Z.log
 exit: 0
-make[2]: Leaving directory '/work/projects/tdv-r7-clone-20261209T011828Z'
-make evidence-header-steps FACTS=docs/evidence/raw/facts-20261209T011831Z STAMP=20261209T011831Z HEADER_FACTS=docs/evidence/raw/facts-20261209T011831Z-stack-after \
+make[2]: Leaving directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
+make evidence-header-steps FACTS=docs/evidence/raw/facts-20261209T030056Z STAMP=20261209T030056Z HEADER_FACTS=docs/evidence/raw/facts-20261209T030056Z-stack-after \
 	CHECKS="--check check-compose=passed --check test=passed --check test-host=passed --check oracle-check=passed --check fixtures-check=passed --check readme-check=passed"
-make[2]: Entering directory '/work/projects/tdv-r7-clone-20261209T011828Z'
+make[2]: Entering directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
 bash scripts/run_exclusive.sh evidence-header -- docker compose run --rm --no-deps dev python scripts/evidence.py header --expect-limits 1.00 1280 \
-	--facts docs/evidence/raw/facts-20261209T011831Z-stack-after --out docs/evidence/raw/header-20261209T011831Z.json --check check-compose=passed --check test=passed --check test-host=passed --check oracle-check=passed --check fixtures-check=passed --check readme-check=passed
- Network dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_default  Creating
- Network dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_default  Created
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_pgdata"  Created
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_secrets"  Creating
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_secrets"  Created
-evidence header: docs/evidence/raw/header-20261209T011831Z.json
+	--facts docs/evidence/raw/facts-20261209T030056Z-stack-after --out docs/evidence/raw/header-20261209T030056Z.json --check check-compose=passed --check test=passed --check test-host=passed --check oracle-check=passed --check fixtures-check=passed --check readme-check=passed
+ Network dc-table-diff-verifier-run-ci-20261209t030056z-106137_default  Creating
+ Network dc-table-diff-verifier-run-ci-20261209t030056z-106137_default  Created
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_secrets"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_pgdata"  Created
+evidence header: docs/evidence/raw/header-20261209T030056Z.json
 budget: 1.00 CPUs and 1280 MiB with the start (budget 3.00 CPUs, 5120 MiB)
-log: /work/projects/tdv-r7-clone-20261209T011828Z/docs/evidence/raw/evidence-header-20261209T012602Z.log
+log: /work/projects/tdv-r7d-clone-20261209T030054Z/docs/evidence/raw/evidence-header-20261209T030848Z.log
 exit: 0
-make[2]: Leaving directory '/work/projects/tdv-r7-clone-20261209T011828Z'
-make[1]: Leaving directory '/work/projects/tdv-r7-clone-20261209T011828Z'
-run_project: tearing down dc-table-diff-verifier-run-ci-20261209t011831z-846ab4
-teardown: project dc-table-diff-verifier-run-ci-20261209t011831z-846ab4 has no containers, networks or volumes left
-run_project: dc-table-diff-verifier-run-ci-20261209t011831z-846ab4 torn down (exit 0); run exit 0
+make[2]: Leaving directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
+make[1]: Leaving directory '/work/projects/tdv-r7d-clone-20261209T030054Z'
+run_project: tearing down dc-table-diff-verifier-run-ci-20261209t030056z-106137
+teardown: project dc-table-diff-verifier-run-ci-20261209t030056z-106137 has no containers, networks or volumes left
+run_project: dc-table-diff-verifier-run-ci-20261209t030056z-106137 torn down (exit 0); run exit 0

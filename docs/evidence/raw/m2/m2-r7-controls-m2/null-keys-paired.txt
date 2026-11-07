@@ -1,26 +1,26 @@
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-null-key-before] _
 
-reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7f340b76f170>
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7c09ff4bbb90>
 loaded = True, name = 'matrix-int4-key-null-key-before'
 
     @pytest.mark.parametrize("name", NAMES)
@@ -41,8 +41,8 @@ src/table_diff/compare.py:442: in execute
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-session = <table_diff.compare.Session object at 0x7f340b701550>
-plan = <table_diff.compare.Plan object at 0x7f340b701850>
+session = <table_diff.compare.Session object at 0x7c09ff0bf0b0>
+plan = <table_diff.compare.Plan object at 0x7c09ff0bf9b0>
 totals_before = (4, 1), totals_after = (3, 0)
 
     def read_counts(session, plan, totals_before, totals_after):
@@ -65,4 +65,4 @@ src/table_diff/compare.py:382: EngineError
 =========================== short test summary info ============================
 FAILED tests/test_cases_engine.py::test_the_engine_equals_the_hand_written_expectation_and_loses_nothing[matrix-int4-key-null-key-before]
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 2.76s
+1 failed in 2.44s

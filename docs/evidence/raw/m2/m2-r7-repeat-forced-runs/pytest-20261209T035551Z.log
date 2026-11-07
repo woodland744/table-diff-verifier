@@ -1,0 +1,32 @@
+ Network dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t035551z-b52f05-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace
+configfile: pyproject.toml
+collected 56 items
+
+tests/test_nodes.py .........................................            [ 73%]
+tests/test_shapes.py ............                                        [ 94%]
+tests/test_settings_audit.py .                                           [ 96%]
+tests/test_trust.py ..                                                   [100%]
+
+============================= 56 passed in 11.28s ==============================

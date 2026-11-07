@@ -1,1 +1,0 @@
->       assert record["rows"]["after"] == 2 and record["rows"]["only_after"] == 0 and record["outcome"] == "identical"

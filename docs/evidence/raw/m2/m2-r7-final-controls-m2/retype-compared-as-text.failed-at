@@ -1,2 +1,0 @@
->       record, before, after = engine(reader, name)
->           raise EngineError("database", "database_error") from None

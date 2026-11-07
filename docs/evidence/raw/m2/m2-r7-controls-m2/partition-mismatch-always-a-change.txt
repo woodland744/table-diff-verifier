@@ -1,27 +1,27 @@
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_a_mismatch_that_no_change_of_the_relations_explains_is_still_an_engine_error_exit_3 _
 
-loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x75f6eb4bf920>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75f6eb4bfbf0>
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x706047bf43b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x706047bf7f20>
 
     def test_a_mismatch_that_no_change_of_the_relations_explains_is_still_an_engine_error_exit_3(loader, monkeypatch):
         """The guard is also the check on the engine's own counting: when the validation finds nothing changed, the mismatch is a

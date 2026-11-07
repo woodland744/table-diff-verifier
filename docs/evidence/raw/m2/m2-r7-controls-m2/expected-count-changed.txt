@@ -14,4 +14,4 @@ tests/test_replay.py:31: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_replay.py::test_the_replay_reproduces_every_hand_written_expectation
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.13s
+1 failed in 0.12s

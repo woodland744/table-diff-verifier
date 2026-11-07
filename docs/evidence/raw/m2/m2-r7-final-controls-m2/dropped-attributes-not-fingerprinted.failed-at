@@ -1,2 +1,0 @@
->       changed(run("cv", "cref", {"after_lock": hook}))
->       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record

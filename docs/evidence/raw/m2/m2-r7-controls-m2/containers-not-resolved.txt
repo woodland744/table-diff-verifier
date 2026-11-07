@@ -1,26 +1,26 @@
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_secrets"  Created
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m2-20261209t012604z-716401_pgdata"  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Creating
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Created
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Starting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Started
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-secrets-1  Exited
- Container dc-table-diff-verifier-run-m2-20261209t012604z-716401-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with an enum] _
 
-loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x744955ab1dc0>
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7df59b6d6c30>
 name = 'composite with an enum'
 
     @pytest.mark.parametrize("name", sorted(CONTAINERS))
@@ -49,4 +49,4 @@ tests/test_types.py:45: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with an enum]
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.23s
+1 failed in 0.21s

@@ -1,1 +1,0 @@
->       assert run("qv", "qref", connection_options={"options": "-c quote_all_identifiers=on"}) == base

@@ -1,1 +1,0 @@
->       with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:

@@ -1,1 +1,0 @@
->           assert record["examples"]["only_before"] == [["19991"], ["19992"]] and record["examples"]["changed"]["v"] == [["1000"], ["2000"]]

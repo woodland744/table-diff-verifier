@@ -1,1 +1,0 @@
->       assert record["not_compared"] == [] and record["complete"] is True and record["rows"] is not None, (name, record["not_compared"])

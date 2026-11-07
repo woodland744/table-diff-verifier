@@ -36,11 +36,11 @@ E         negative stack_not_running: failed as expected
 E         negative stale_image_tree: failed as expected
 E         check_compose: passed
 E         
-E       assert 'FAIL container_restarted: dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-dev-1 restarted 2 time(s); memory.events were reset' in 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n'
-E        +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.8ll6oF/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n", stderr='').stdout
+E       assert 'FAIL container_restarted: dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-dev-1 restarted 2 time(s); memory.events were reset' in 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n'
+E        +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...negative stack_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.QMRnY1/repo/scripts/check_compos...ck_not_running: failed as expected\nnegative stale_image_tree: failed as expected\ncheck_compose: passed\n", stderr='').stdout
 
 tests/infra/test_check_compose.py:685: AssertionError
 =========================== short test summary info ============================
 FAILED tests/infra/test_check_compose.py::test_a_restarted_container_fails_with_its_count
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.24s
+1 failed in 0.23s

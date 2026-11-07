@@ -1,23 +1,23 @@
- Network dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b_default  Creating
- Network dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b_default  Created
- Volume "dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b_secrets"  Creating
- Volume "dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b_secrets"  Created
- Volume "dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b_pgdata"  Created
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-secrets-1  Creating
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-secrets-1  Created
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-postgres-1  Creating
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-postgres-1  Created
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-secrets-1  Starting
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-secrets-1  Started
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-secrets-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-secrets-1  Exited
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-postgres-1  Starting
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-postgres-1  Started
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-postgres-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-secrets-1  Waiting
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-secrets-1  Exited
- Container dc-table-diff-verifier-run-pytest-20261209t014153z-e6343b-postgres-1  Healthy
+ Network dc-table-diff-verifier-run-pytest-20261209t032459z-026427_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261209t032459z-026427_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t032459z-026427_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t032459z-026427_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t032459z-026427_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t032459z-026427_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t032459z-026427-postgres-1  Healthy
 ============================= test session starts ==============================
 platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
 cachedir: .pytest_cache
@@ -2770,7 +2770,7 @@ tests/test_trust.py::test_the_fingerprint_includes_the_columns_so_a_rename_swap_
 tests/test_trust.py::test_an_attach_in_the_window_and_a_detach_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 98%]
 tests/test_trust.py::test_an_inherit_in_the_window_and_a_no_inherit_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 98%]
 tests/test_trust.py::test_the_unforced_race_never_reports_identical_and_complete_for_relations_that_differ_in_every_committed_state 
-race outcomes over 30 runs and 209 attach/detach cycles: [(('different', True, ()), 15), (('incomplete', False, ('relation_changed',)), 15)]
+race outcomes over 30 runs and 194 attach/detach cycles: [(('different', True, ()), 13), (('incomplete', False, ('relation_changed',)), 17)]
 PASSED [ 99%]
 tests/test_trust.py::test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2 PASSED [ 99%]
 tests/test_trust.py::test_a_mismatch_that_no_change_of_the_relations_explains_is_still_an_engine_error_exit_3 PASSED [ 99%]
@@ -2800,4 +2800,4 @@ tests/test_types.py::test_a_view_over_a_materialized_view_the_role_cannot_select
 tests/test_types.py::test_validation_that_finds_none_of_the_engines_locks_fails_closed PASSED [ 99%]
 tests/test_types.py::test_the_locks_listed_for_a_backend_must_include_every_recorded_member PASSED [100%]
 
-======================= 2772 passed in 231.93s (0:03:51) =======================
+======================= 2772 passed in 207.90s (0:03:27) =======================

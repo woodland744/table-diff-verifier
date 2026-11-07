@@ -1,1 +1,0 @@
->           assert catalog.has_row_security(reader, [oids["guarded"]]) is True

@@ -1,1 +1,0 @@
->       assert (record["outcome"], record["complete"]) == ("identical", True), record

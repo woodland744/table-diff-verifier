@@ -1,0 +1,37 @@
+ Network dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t033901z-aebd4c-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace
+configfile: pyproject.toml
+collected 200 items
+
+tests/test_consistency.py ......................                         [ 11%]
+tests/test_closure.py ........................                           [ 23%]
+tests/test_trust.py .................................
+race outcomes over 30 runs and 209 attach/detach cycles: [(('different', True, ()), 14), (('incomplete', False, ('relation_changed',)), 16)]
+....                [ 41%]
+tests/test_compare.py ........................................           [ 61%]
+tests/test_types.py ........................                             [ 73%]
+tests/test_nodes.py .........................................            [ 94%]
+tests/test_shapes.py ............                                        [100%]
+
+============================= 200 passed in 55.69s =============================

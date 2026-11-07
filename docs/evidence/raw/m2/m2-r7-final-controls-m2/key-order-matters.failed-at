@@ -1,1 +1,0 @@
->       assert compare.compare(reader, before, after, case["key"], case.get("exclude") or ()) == base

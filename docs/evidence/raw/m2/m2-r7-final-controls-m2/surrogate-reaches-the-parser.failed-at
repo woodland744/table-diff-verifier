@@ -1,2 +1,0 @@
->               reader(text)
->       if len(name.encode("utf-8")) > LIMIT:

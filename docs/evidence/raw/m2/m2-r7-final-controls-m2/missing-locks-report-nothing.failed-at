@@ -1,1 +1,0 @@
->           assert catalog.missing_locks(second, 0, recorded) == [oid]

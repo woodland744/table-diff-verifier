@@ -6,7 +6,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 DOC = REPO / "docs" / "evidence" / "m2.md"
 ROW = re.compile(r"^\| (\d+) \| .*? \| \*\*(passed|failed|pending)\*\*", re.MULTILINE)
-EXPECTED = {n: "passed" for n in range(1, 44)}
+EXPECTED = {**{n: "passed" for n in range(1, 43)}, 43: "pending"}
 
 
 def statuses(text):

@@ -1,1 +1,0 @@
->       assert actual - pinned - set(listed) == set(), ("not audited", sorted(actual - pinned - set(listed)))

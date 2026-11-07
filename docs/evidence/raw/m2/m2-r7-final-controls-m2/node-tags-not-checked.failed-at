@@ -1,1 +1,0 @@
->           assert catalog.read_closure(reader, oid, tags=sorted(catalog.ALLOWED_TAGS - {"OPEXPR"})).opaque == ("unparsed_rule",)

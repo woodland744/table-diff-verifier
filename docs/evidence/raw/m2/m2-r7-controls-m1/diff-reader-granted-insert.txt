@@ -1,26 +1,26 @@
- Volume "dc-table-diff-verifier-run-m1-20261209t013901z-97ade6_secrets"  Creating
- Volume "dc-table-diff-verifier-run-m1-20261209t013901z-97ade6_secrets"  Created
- Volume "dc-table-diff-verifier-run-m1-20261209t013901z-97ade6_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-m1-20261209t013901z-97ade6_pgdata"  Created
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Creating
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Created
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Creating
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Created
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Starting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Started
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Exited
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Starting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Started
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Waiting
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-secrets-1  Exited
- Container dc-table-diff-verifier-run-m1-20261209t013901z-97ade6-postgres-1  Healthy
+ Volume "dc-table-diff-verifier-run-m1-20261209t032159z-ac6954_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261209t032159z-ac6954_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m1-20261209t032159z-ac6954_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261209t032159z-ac6954_pgdata"  Created
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Created
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Created
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Started
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Started
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261209t032159z-ac6954-postgres-1  Healthy
 F
 =================================== FAILURES ===================================
 _ test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[INSERT INTO roles_probe.t VALUES (2, 'two')] _
 
-reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7e15c05bb650>
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x740fd72d3680>
 probe_schema = 'roles_probe'
 statement = "INSERT INTO roles_probe.t VALUES (2, 'two')"
 
@@ -45,7 +45,7 @@ statement = "INSERT INTO roles_probe.t VALUES (2, 'two')"
 tests/test_roles.py:65: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-connection = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7e15c05bb650>
+connection = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x740fd72d3680>
 statement = "INSERT INTO roles_probe.t VALUES (2, 'two')"
 
     def refused(connection, statement):
@@ -58,4 +58,4 @@ tests/test_roles.py:20: Failed
 =========================== short test summary info ============================
 FAILED tests/test_roles.py::test_diff_reader_is_refused_every_write_and_every_temporary_object_with_42501[INSERT INTO roles_probe.t VALUES (2, 'two')]
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.13s
+1 failed in 0.08s

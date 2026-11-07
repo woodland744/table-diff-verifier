@@ -1,1 +1,0 @@
->           assert catalog.read_closure(reader, oid, fields=sorted(catalog.ALLOWED_FIELDS - {"varattno"})).opaque == ("unparsed_rule",)

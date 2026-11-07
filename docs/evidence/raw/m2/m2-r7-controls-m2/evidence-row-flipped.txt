@@ -13,4 +13,4 @@ tests/test_evidence_m2.py:24: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_evidence_m2.py::test_every_row_of_the_exit_check_table_has_its_pinned_status
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.03s
+1 failed in 0.04s

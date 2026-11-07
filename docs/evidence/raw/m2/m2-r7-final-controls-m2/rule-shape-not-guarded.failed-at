@@ -1,1 +1,0 @@
->       assert record["complete"] is False and record["rows"] is None

@@ -1,1 +1,0 @@
->       assert [name for name in opaque if not name.startswith("_")] == EXPECTED_OPAQUE, [name for name in opaque if not name.startswith("_")]

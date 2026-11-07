@@ -2,7 +2,7 @@ F
 =================================== FAILURES ===================================
 _ test_the_streaming_cases_regenerate_byte_identical_from_the_vendored_phases __
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x790bbd6dc590>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a3dd2a80470>
 
     def test_the_streaming_cases_regenerate_byte_identical_from_the_vendored_phases(monkeypatch):
         have = {str(p.relative_to(convert_streaming.CASES)): p.read_bytes() for p in sorted(convert_streaming.CASES.glob("streaming-*/case.json"))}
@@ -18,4 +18,4 @@ tests/test_fixtures.py:88: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_fixtures.py::test_the_streaming_cases_regenerate_byte_identical_from_the_vendored_phases
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed in 0.11s
+1 failed in 0.10s

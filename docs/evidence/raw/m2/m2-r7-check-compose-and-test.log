@@ -1,27 +1,27 @@
- Network dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_default  Creating
- Network dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_default  Created
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_secrets"  Creating
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_secrets"  Created
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_pgdata"  Creating
- Volume "dc-table-diff-verifier-run-ci-20261209t011831z-846ab4_pgdata"  Created
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Creating
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Created
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Creating
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Created
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Starting
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Started
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Waiting
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Exited
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Starting
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Started
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Waiting
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Waiting
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-secrets-1  Exited
- Container dc-table-diff-verifier-run-ci-20261209t011831z-846ab4-postgres-1  Healthy
+ Network dc-table-diff-verifier-run-ci-20261209t030056z-106137_default  Creating
+ Network dc-table-diff-verifier-run-ci-20261209t030056z-106137_default  Created
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261209t030056z-106137_secrets"  Created
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Creating
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Created
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Creating
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Created
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Started
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Started
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261209t030056z-106137-postgres-1  Healthy
 stack baseline:
-dev 6aef56640fc05cef79de42f7e0844ebf9ae89c674147e14e3804a1a119b77e47 2026-12-09T01:18:39.083738791Z 0
-oracle 33a2b5beaa02ae48231def953d3cde4651f4a6600708027acd70ce5a71791529 2026-12-09T01:18:39.338743451Z 0
-postgres f3c30df801148d0895d78978f7b0bddfc9ad588f5b96279f90fb85095b59baec 2026-12-09T01:18:33.27714298Z 0
+dev 806029f72997eea487fe7aba87b80dfcda96ff2a71b8d7bbc27759aaf73bceee 2026-12-09T03:01:04.580574382Z 0
+oracle 92b00a1c32f248b77ded4542ec860a528c755260bc15d912ee355cc083737b68 2026-12-09T03:01:04.996977342Z 0
+postgres 604a053ee631fc3a0ac44937e291d66ce7576522772ea2c42f9f3240782b6f9d 2026-12-09T03:00:58.687121632Z 0
 dev: 1.00 CPUs, 1280 MiB
 oracle: 0.20 CPUs, 256 MiB
 postgres: 1.00 CPUs, 1024 MiB
@@ -114,11 +114,11 @@ tests/test_settings_audit.py .                                           [ 97%]
 tests/test_shapes.py ............                                        [ 97%]
 tests/test_text_hygiene.py ...                                           [ 97%]
 tests/test_trust.py .................................
-race outcomes over 30 runs and 207 attach/detach cycles: [(('different', True, ()), 10), (('incomplete', False, ('relation_changed',)), 20)]
+race outcomes over 30 runs and 158 attach/detach cycles: [(('different', True, ()), 4), (('incomplete', False, ('relation_changed',)), 26)]
 ....                [ 99%]
 tests/test_types.py ........................                             [100%]
 
-======================= 2963 passed in 265.03s (0:04:25) =======================
+======================= 2963 passed in 276.78s (0:04:36) =======================
 dev: 1.00 CPUs, 1280 MiB
 oracle: 0.20 CPUs, 256 MiB
 postgres: 1.00 CPUs, 1024 MiB

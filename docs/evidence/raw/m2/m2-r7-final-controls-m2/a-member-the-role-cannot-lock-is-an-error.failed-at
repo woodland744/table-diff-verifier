@@ -1,2 +1,0 @@
->       record = run("vm", "cref")
->           raise EngineError("database", "row_security" if catalog.has_row_security(connection, session.oids) else "permission_denied") from None

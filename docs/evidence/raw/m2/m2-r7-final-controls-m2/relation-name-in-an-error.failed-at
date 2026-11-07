@@ -1,1 +1,0 @@
->       assert (caught.value.role, caught.value.code) == ("before", "relation_not_found") and name not in str(caught.value)

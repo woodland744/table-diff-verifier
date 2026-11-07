@@ -12,7 +12,7 @@ status = 'passed!'
 >       assert "status must be passed, failed, unavailable or 'pending: <reason>'" in result.stderr, result.stderr
 E       AssertionError: 
 E       assert "status must be passed, failed, unavailable or 'pending: <reason>'" in ''
-E        +  where '' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.8ll6oF/repo/scripts/evidence.py'...code=0, stdout='evidence header: /tmp/pytest-of-app/pytest-0/test_header_rejects_any_other_0/header.json\n', stderr='').stderr
+E        +  where '' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.QMRnY1/repo/scripts/evidence.py'...code=0, stdout='evidence header: /tmp/pytest-of-app/pytest-0/test_header_rejects_any_other_0/header.json\n', stderr='').stderr
 
 tests/infra/test_evidence.py:74: AssertionError
 =========================== short test summary info ============================
