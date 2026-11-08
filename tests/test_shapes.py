@@ -164,6 +164,21 @@ def test_the_role_cannot_change_how_quote_ident_writes_a_name(loader):
     assert run("qv", "qref", connection_options={"options": "-c quote_all_identifiers=on"}) == base
 
 
+def test_an_order_dependent_aggregate_in_a_view_can_change_with_the_plan_the_stated_limit_of_section_7_row_22(loader):
+    """A stated limit, shown so the statement stays true (reviewer P3-2): the value of `sum(float8)` depends on the order its rows
+    are read, and the order is the planner's. The same view gives a different record when the role's planner settings choose an index
+    scan. The engine pins no planner setting; a view of this kind is compared as what it returned on this run. If a later round
+    refuses these aggregates this test fails, and the row and the test are then changed together."""
+    build(loader, "CREATE TABLE shapes.fa (g int, k int, x float8)", "CREATE INDEX ON shapes.fa (g, k)",
+          "INSERT INTO shapes.fa VALUES (1, 2, 1e20), (1, 3, 1), (1, 1, -1e20)",
+          "CREATE VIEW shapes.fv AS SELECT g AS id, sum(x) AS v FROM shapes.fa GROUP BY g",
+          "CREATE TABLE shapes.fref (id int, v float8)", "INSERT INTO shapes.fref VALUES (1, 0)")
+    default = run("fv", "fref")
+    index_scan = run("fv", "fref", connection_options={"options": "-c enable_seqscan=off -c enable_bitmapscan=off"})
+    assert (default["outcome"], default["complete"]) == ("identical", True), default
+    assert (index_scan["outcome"], index_scan["complete"]) == ("different", True), index_scan
+
+
 def test_the_settings_the_engine_pins_are_exactly_these():
     assert compare.SETTINGS == {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
                                 "row_security": "off", "search_path": "pg_catalog, pg_temp", "jit": "off", "timezone_abbreviations": "Default",
