@@ -1,0 +1,1 @@
+>       assert run("tv", "tref", connection_options={"options": "-c timezone_abbreviations=India"}) == base

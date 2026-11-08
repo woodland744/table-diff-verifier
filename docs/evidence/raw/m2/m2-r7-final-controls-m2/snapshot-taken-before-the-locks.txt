@@ -1,0 +1,46 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_truncate_and_reload_that_commits_while_the_engine_waits_is_seen_as_the_state_it_made _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7a464220ab10>
+
+    def test_a_truncate_and_reload_that_commits_while_the_engine_waits_is_seen_as_the_state_it_made(loader):
+        before, after = pair(loader, [(1, "a"), (2, "b")], [(1, "CHANGED"), (3, "new")])
+        with holder() as writer:
+            writer.execute(f"TRUNCATE {SCHEMA}.b, {SCHEMA}.a")
+            writer.execute(f"INSERT INTO {SCHEMA}.b VALUES (9, 'z')")
+            writer.execute(f"INSERT INTO {SCHEMA}.a VALUES (9, 'z')")
+            engine = Engine(before, after)
+            engine.wait_until_blocked()
+            writer.commit()
+        record = engine.finish()
+>       assert (record["outcome"], record["complete"]) == ("identical", True), record
+E       AssertionError: {'outcome': 'incomplete', 'exit': 2, 'complete': False, 'timed_out': False, ...}
+E       assert ('incomplete', False) == ('identical', True)
+E         
+E         At index 0 diff: 'incomplete' != 'identical'
+E         Use -v to get more diff
+
+tests/test_consistency.py:101: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_consistency.py::test_a_truncate_and_reload_that_commits_while_the_engine_waits_is_seen_as_the_state_it_made
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.28s
