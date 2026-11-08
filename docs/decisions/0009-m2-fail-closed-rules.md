@@ -169,16 +169,24 @@ type and range over a user type.
 ## Session settings audit (round 7)
 
 Every setting that a role default, a database default or a connection request can set (`pg_settings.context` of `user`, `superuser`, `backend` or
-`superuser-backend`: 202 on the pinned server) is either pinned (the Settings table above) or named here with the reason it cannot change a compared
-value. Settings the server fixes at start (`postmaster`, `sighup`, `internal`) cannot be changed by a role. The audit found one setting that
-could: `quote_all_identifiers` (reviewer P3-1), which changes `quote_ident`, an immutable `pg_catalog` function. It also found
-`gin_fuzzy_search_limit`, which makes a GIN index scan return a random subset when it is not 0; it is pinned too (a defence in depth: no test
-reproduces a changed result). `tests/test_settings_audit.py` fails when the server has a setting that is neither pinned nor named here, or when a name
-here is not a setting of the server, so a new PostgreSQL release is audited before it is trusted.
+`superuser-backend`: 204 that a superuser sees on the pinned server, 202 of them shown to `diff_reader`, plus four that no role can list) is either
+pinned (the Settings table above) or named here with the reason it cannot change a compared value. Settings the server fixes at start (`postmaster`,
+`sighup`, `internal`) cannot be changed by a role. The audit found one setting that could change a value: `quote_all_identifiers` (reviewer P3-1), which
+changes `quote_ident`, an immutable `pg_catalog` function. It also found `gin_fuzzy_search_limit`, which makes a GIN index scan return a random subset
+when it is not 0; it is pinned too (a defence in depth: no test reproduces a changed result).
+
+What is checked, and what is not (corrected in round 7, reviewer P3-1; the round-7 text claimed more): `tests/test_settings_audit.py` reads `pg_settings`
+as `diff_reader` and fails for a shown setting that is neither pinned nor named here and for a name here that is no setting. `pg_settings` hides two
+groups from that role: superuser-only settings (`session_preload_libraries`, `dynamic_library_path`) and the settings flagged `NO_SHOW_ALL`, hidden from
+every role (`default_with_oids`, `role`, `seed`, `session_authorization`). `tests/infra/test_settings_universe.sh` reads the first group as the
+bootstrap superuser and compares the whole server with these tables. The four hidden from every role cannot be listed by any query: they are named in
+both tests (each must exist and must not show in `pg_settings`), the list comes from the PostgreSQL source and stops being complete if a release adds a
+`NO_SHOW_ALL` setting, which nothing here would notice. `local_preload_libraries` and `session_preload_libraries` name libraries that must already be in
+the server's plugin directory; that is the operator's trust, not audited further.
 
 | Category | Settings | Reason |
 |---|---|---|
-| Client Connection Defaults / Locale and Formatting | `client_encoding` | converts the text sent to the client; counts and comparisons are computed on the server |
+| Client Connection Defaults / Locale and Formatting | `client_encoding` | converts the text sent to the client; counts and comparisons are computed on the server. It does break runs, with errors and never a wrong verdict (reviewer P3-3, reproduced: `SQL_ASCII` gives `key: missing_column`, exit 3, because psycopg returns names as bytes; `LATIN1` with a key it cannot represent gives `database_error`). v0.1.1: connect with `client_encoding=UTF8` |
 | Client Connection Defaults / Locale and Formatting | `default_text_search_config` | read only by the stable text-search functions, which are refused; `tsvector` and `tsquery` are not transparent types |
 | Client Connection Defaults / Locale and Formatting | `icu_validation_level` | checks a collation's locale name when it is created |
 | Client Connection Defaults / Locale and Formatting | `lc_messages` | the language of messages; the engine reads no message |
@@ -194,15 +202,16 @@ here is not a setting of the server, so a new PostgreSQL release is audited befo
 | Client Connection Defaults / Statement Behavior | `xmlbinary`, `xmloption` | `xml` and its functions are refused |
 | Connections and Authentication / Authentication | `md5_password_warnings`, `password_encryption`, `scram_iterations` | how a password is hashed or warned about; no query reads them |
 | Connections and Authentication / TCP Settings | `client_connection_check_interval`, `tcp_keepalives_count`, `tcp_keepalives_idle`, `tcp_keepalives_interval`, `tcp_user_timeout` | the transport of the connection; no value is read through them |
-| Developer Options | `allow_in_place_tablespaces`, `allow_system_table_mods`, `backtrace_functions`, `debug_discard_caches`, `debug_logical_replication_streaming`, `debug_parallel_query`, `ignore_checksum_failure`, `jit_debugging_support`, `jit_dump_bitcode`, `jit_expressions`, `jit_profiling_support`, `jit_tuple_deforming`, `trace_notify`, `trace_sort`, `wal_consistency_checking`, `zero_damaged_pages` | debugging and testing aids of the server: they add checks, delays or logging, or allow what is already forbidden to a superuser, and no value of a read changes |
+| Developer Options | `allow_in_place_tablespaces`, `allow_system_table_mods`, `backtrace_functions`, `debug_discard_caches`, `debug_logical_replication_streaming`, `debug_parallel_query`, `jit_debugging_support`, `jit_dump_bitcode`, `jit_expressions`, `jit_profiling_support`, `jit_tuple_deforming`, `trace_notify`, `trace_sort`, `wal_consistency_checking` | debugging and testing aids of the server: they add checks, delays or logging, or allow what is already forbidden to a superuser, and no value of a read changes |
+| Developer Options | `ignore_checksum_failure`, `zero_damaged_pages` | **not harmless on a damaged page** (reviewer P3-4, reasoned, not reproduced: it needs corruption): the read then returns zeroed or unverified rows where it would have raised an error, so rows could vanish silently. Both are superuser settings, so the role cannot pin them with `set_config`. v0.1.1: read `current_setting` of both at the start of a run and refuse when either is on |
 | Developer Options | `ignore_system_indexes` | reads the catalogs without their indexes: the same rows, more slowly |
 | Developer Options | `post_auth_delay` | sleeps at connection start |
 | Error Handling | `exit_on_error` | ends the session at the first error: an error, never a value |
 | Lock Management | `deadlock_timeout` | how long a lock wait runs before the deadlock check; the outcome is a time-out or an error, never a different value |
-| Query Tuning / Genetic Query Optimizer | `geqo`, `geqo_effort`, `geqo_generations`, `geqo_pool_size`, `geqo_seed`, `geqo_selection_bias`, `geqo_threshold` | the choice of a plan; every plan returns the same rows for a deterministic query |
+| Query Tuning / Genetic Query Optimizer | `geqo`, `geqo_effort`, `geqo_generations`, `geqo_pool_size`, `geqo_seed`, `geqo_selection_bias`, `geqo_threshold` | the choice of a plan; every plan returns the same rows for a view whose value does not depend on the order the rows are read. One that does (an order-dependent aggregate: a float `sum`, `string_agg` or `array_agg` without `ORDER BY`) can change its value with the plan: a stated limit, section 7 row 22, reviewer P3-2, reproduced |
 | Query Tuning / Other Planner Options | `constraint_exclusion`, `cursor_tuple_fraction`, `default_statistics_target`, `from_collapse_limit`, `join_collapse_limit`, `plan_cache_mode`, `recursive_worktable_factor` | the choice of a plan, as above |
 | Query Tuning / Planner Cost Constants | `cpu_index_tuple_cost`, `cpu_operator_cost`, `cpu_tuple_cost`, `effective_cache_size`, `jit_above_cost`, `jit_inline_above_cost`, `jit_optimize_above_cost`, `min_parallel_index_scan_size`, `min_parallel_table_scan_size`, `parallel_setup_cost`, `parallel_tuple_cost`, `random_page_cost`, `seq_page_cost` | the choice of a plan, as above |
-| Query Tuning / Planner Method Configuration | `enable_async_append`, `enable_bitmapscan`, `enable_distinct_reordering`, `enable_gathermerge`, `enable_group_by_reordering`, `enable_hashagg`, `enable_hashjoin`, `enable_incremental_sort`, `enable_indexonlyscan`, `enable_indexscan`, `enable_material`, `enable_memoize`, `enable_mergejoin`, `enable_nestloop`, `enable_parallel_append`, `enable_parallel_hash`, `enable_partition_pruning`, `enable_partitionwise_aggregate`, `enable_partitionwise_join`, `enable_presorted_aggregate`, `enable_self_join_elimination`, `enable_seqscan`, `enable_sort`, `enable_tidscan` | the choice of a plan, as above (a nondeterministic view, one that reads `random()` or `LIMIT` without `ORDER BY`, is outside this audit) |
+| Query Tuning / Planner Method Configuration | `enable_async_append`, `enable_bitmapscan`, `enable_distinct_reordering`, `enable_gathermerge`, `enable_group_by_reordering`, `enable_hashagg`, `enable_hashjoin`, `enable_incremental_sort`, `enable_indexonlyscan`, `enable_indexscan`, `enable_material`, `enable_memoize`, `enable_mergejoin`, `enable_nestloop`, `enable_parallel_append`, `enable_parallel_hash`, `enable_partition_pruning`, `enable_partitionwise_aggregate`, `enable_partitionwise_join`, `enable_presorted_aggregate`, `enable_self_join_elimination`, `enable_seqscan`, `enable_sort`, `enable_tidscan` | the choice of a plan, as above (row 22 of section 7; a view that reads `random()` or uses `LIMIT` without `ORDER BY` is outside this audit) |
 | Replication / Sending Servers | `wal_sender_timeout` | a timeout of a walsender; not a query |
 | Reporting and Logging / Process Title | `update_process_title` | the process title |
 | Reporting and Logging / What to Log | `application_name`, `debug_pretty_print`, `debug_print_parse`, `debug_print_plan`, `debug_print_rewritten`, `log_connections`, `log_disconnections`, `log_duration`, `log_error_verbosity`, `log_lock_failures`, `log_lock_waits`, `log_parameter_max_length`, `log_parameter_max_length_on_error`, `log_replication_commands`, `log_statement`, `log_temp_files` | what the server writes to its log |
@@ -221,6 +230,11 @@ here is not a setting of the server, so a new PostgreSQL release is audited befo
 | Version and Platform Compatibility / Previous PostgreSQL Versions | `lo_compat_privileges` | large-object privileges |
 | Version and Platform Compatibility / Previous PostgreSQL Versions | `synchronize_seqscans` | the order a scan returns rows; the counts do not depend on it and the examples are ordered by key |
 | Write-Ahead Log / Settings | `commit_delay`, `commit_siblings`, `synchronous_commit`, `wal_compression`, `wal_init_zero`, `wal_recycle`, `wal_skip_threshold` | durability and write-ahead-log behaviour of a write; the run is read-only |
+| Hidden from `diff_reader` | `session_preload_libraries`, `dynamic_library_path` | superuser-only: the libraries a session loads and where the server looks for them; both need a file the operator installed (see above) |
+| Hidden from every role (`NO_SHOW_ALL`) | `default_with_oids` | a stub kept for old clients: `on` is refused |
+| Hidden from every role (`NO_SHOW_ALL`) | `role` | `SET ROLE`: changes the privileges of a run, which can end it with a permission error and never gives it a different value (`row_security` is off, so no policy filters) |
+| Hidden from every role (`NO_SHOW_ALL`) | `seed` | the seed of `random()`; a view that calls `random()` is refused |
+| Hidden from every role (`NO_SHOW_ALL`) | `session_authorization` | `SET SESSION AUTHORIZATION`, as `role`; a non-superuser cannot use it |
 
 ## Not done, on purpose (v0.1.1; added to the list of decision 0008)
 
@@ -228,6 +242,15 @@ here is not a setting of the server, so a new PostgreSQL release is audited befo
   the property (reviewer P3-2).
 - `:opfamilies` of a `ROWCOMPAREEXPR` are allowed but not judged (see the reasons table): require every oid to be in `pg_catalog`.
 - A behavioural test for `gin_fuzzy_search_limit` (only the pin is tested).
+- v0.1.1, from the round-7 delta check (all reproduced or reasoned there, none gives a wrong verdict except where said):
+  - refuse in a view the aggregates whose value depends on the order of the rows (those without `:aggorder`, and float `sum`/`avg`): section 7 row 22;
+  - P3-3: connect with `client_encoding=UTF8` (a `SQL_ASCII` or `LATIN1` role default gives a false `missing_column` or a `database_error`, exit 3);
+  - P3-4: read `zero_damaged_pages` and `ignore_checksum_failure` at the start of a run and refuse when either is on;
+  - P3-5 (infrastructure): `make build` retags the shared `dc-table-diff-verifier-*:local` images and the preflight does not guard builds, so a build
+    in one clone fails another runner's `make ci` with `stale_image_tree` (this is what failed the first round-7 `make ci`): tag the images per run
+    project, or take the exclusive lock in `scripts/build_images.sh`;
+  - tighten the `partition_mismatch` explanation: require the change the validation finds to be in a member's child list (a genuine counting fault
+    that coincides with an unrelated change of the closure is reported as `relation_changed` today).
 - A finer class than `type`, a connect timeout on the validation connection, and the `password=` caller (decision 0008).
 - Locking a composite's relation where it is a table (it would prevent the change instead of detecting it); needs the table in the
   closure.
@@ -252,4 +275,4 @@ lock the run holds that no recorded closure lists, and the children list is fing
 counting, and the `EngineError` stands (exit 3). The guard stays what it was for every other cause. Tests:
 `test_a_partition_attached_between_the_totals_and_the_counts_is_relation_changed_exit_2` (forced) and
 `test_a_mismatch_that_no_change_of_the_relations_explains_is_still_an_engine_error_exit_3` (forced, a total made wrong with no DDL);
-the unforced race test no longer accepts any error. Controls: `partition-mismatch-not-validated` and `partition-mismatch-always-changed`.
+the unforced race test no longer accepts any error. Controls: `partition-mismatch-not-validated` and `partition-mismatch-always-a-change`.
