@@ -566,5 +566,11 @@ db_control setting-not-audited docs/decisions/0009-m2-fail-closed-rules.md \
   tests/test_settings_audit.py::test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other \
   'assert actual - pinned - set(listed) == set()'
 
+db_control hidden-setting-not-named docs/decisions/0009-m2-fail-closed-rules.md \
+  '| `seed` |' \
+  '| |' \
+  tests/test_settings_audit.py::test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other \
+  'assert HIDDEN <= set(listed), sorted(HIDDEN - set(listed))'
+
 [ "$failures" -eq 0 ] || { echo "m2_controls: $failures control(s) did not fail as required" >&2; exit 1; }
 echo "m2_controls: passed (every mutation failed its guarding test at the assertion under test)"
