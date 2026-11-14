@@ -169,7 +169,7 @@ type and range over a user type.
 ## Session settings audit (round 7)
 
 Every setting that a role default, a database default or a connection request can set (`pg_settings.context` of `user`, `superuser`, `backend` or
-`superuser-backend`: 204 that a superuser sees on the pinned server, 202 of them shown to `diff_reader`, plus four that no role can list) is either
+`superuser-backend`: 206 that a superuser sees on the pinned server, 202 of them shown to `diff_reader`, plus four that no role can list) is either
 pinned (the Settings table above) or named here with the reason it cannot change a compared value. Settings the server fixes at start (`postmaster`,
 `sighup`, `internal`) cannot be changed by a role. The audit found one setting that could change a value: `quote_all_identifiers` (reviewer P3-1), which
 changes `quote_ident`, an immutable `pg_catalog` function. It also found `gin_fuzzy_search_limit`, which makes a GIN index scan return a random subset
@@ -177,7 +177,7 @@ when it is not 0; it is pinned too (a defence in depth: no test reproduces a cha
 
 What is checked, and what is not (corrected in round 7, reviewer P3-1; the round-7 text claimed more): `tests/test_settings_audit.py` reads `pg_settings`
 as `diff_reader` and fails for a shown setting that is neither pinned nor named here and for a name here that is no setting. `pg_settings` hides two
-groups from that role: superuser-only settings (`session_preload_libraries`, `dynamic_library_path`) and the settings flagged `NO_SHOW_ALL`, hidden from
+groups from that role: superuser-only settings (`session_preload_libraries`, `dynamic_library_path`, `extension_control_path`, `output_plugin_libraries`) and the settings flagged `NO_SHOW_ALL`, hidden from
 every role (`default_with_oids`, `role`, `seed`, `session_authorization`). `tests/infra/test_settings_universe.sh` reads the first group as the
 bootstrap superuser and compares the whole server with these tables. The four hidden from every role cannot be listed by any query: they are named in
 both tests (each must exist and must not show in `pg_settings`), the list comes from the PostgreSQL source and stops being complete if a release adds a
@@ -230,7 +230,7 @@ the server's plugin directory; that is the operator's trust, not audited further
 | Version and Platform Compatibility / Previous PostgreSQL Versions | `lo_compat_privileges` | large-object privileges |
 | Version and Platform Compatibility / Previous PostgreSQL Versions | `synchronize_seqscans` | the order a scan returns rows; the counts do not depend on it and the examples are ordered by key |
 | Write-Ahead Log / Settings | `commit_delay`, `commit_siblings`, `synchronous_commit`, `wal_compression`, `wal_init_zero`, `wal_recycle`, `wal_skip_threshold` | durability and write-ahead-log behaviour of a write; the run is read-only |
-| Hidden from `diff_reader` | `session_preload_libraries`, `dynamic_library_path` | superuser-only: the libraries a session loads and where the server looks for them; both need a file the operator installed (see above) |
+| Hidden from `diff_reader` | `session_preload_libraries`, `dynamic_library_path`, `extension_control_path`, `output_plugin_libraries` | superuser-only: the libraries a session loads, where the server looks for libraries and extension control files, and the logical-decoding plugins a slot may use; all need a file the operator installed (see above). Found by the first run of the host check, which reads them as the superuser |
 | Hidden from every role (`NO_SHOW_ALL`) | `default_with_oids` | a stub kept for old clients: `on` is refused |
 | Hidden from every role (`NO_SHOW_ALL`) | `role` | `SET ROLE`: changes the privileges of a run, which can end it with a permission error and never gives it a different value (`row_security` is off, so no policy filters) |
 | Hidden from every role (`NO_SHOW_ALL`) | `seed` | the seed of `random()`; a view that calls `random()` is refused |

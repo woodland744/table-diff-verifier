@@ -11,10 +11,11 @@ from conftest import connect
 from table_diff import compare
 
 DECISION = Path(__file__).resolve().parents[1] / "docs" / "decisions" / "0009-m2-fail-closed-rules.md"
-# What `pg_settings` does not show diff_reader (round 7, reviewer P3-1): GUC_SUPERUSER_ONLY settings (the first two) and GUC_NO_SHOW_ALL
-# settings (the other four, hidden from every role). tests/infra/test_settings_universe.sh reads the first two as the superuser and
+# What `pg_settings` does not show diff_reader (round 7, reviewer P3-1): GUC_SUPERUSER_ONLY settings (the first four) and GUC_NO_SHOW_ALL
+# settings (the other four, hidden from every role). tests/infra/test_settings_universe.sh reads the first four as the superuser and
 # checks the whole decision against the server; the last four cannot be listed by any query and are named here and there.
-HIDDEN = {"session_preload_libraries", "dynamic_library_path", "default_with_oids", "role", "seed", "session_authorization"}
+HIDDEN = {"session_preload_libraries", "dynamic_library_path", "extension_control_path", "output_plugin_libraries",
+          "default_with_oids", "role", "seed", "session_authorization"}
 CONTEXTS = ("user", "superuser", "backend", "superuser-backend")      # the contexts that ALTER ROLE/DATABASE SET or the connection can set
 
 

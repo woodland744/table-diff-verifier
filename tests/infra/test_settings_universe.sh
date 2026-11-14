@@ -2,7 +2,7 @@
 # Decision 0009 "Session settings audit", checked against the server as its superuser sees it: every setting that a role default,
 # a database default or a connection request can set (pg_settings.context user, superuser, backend, superuser-backend) is pinned
 # (the Settings table) or named in the audit table, and every name in those tables is a setting of the server. A superuser sees
-# the settings that diff_reader cannot (`session_preload_libraries`, `dynamic_library_path`), which tests/test_settings_audit.py
+# the settings that diff_reader cannot (`session_preload_libraries`, `dynamic_library_path`, `extension_control_path`, `output_plugin_libraries`), which tests/test_settings_audit.py
 # cannot read. Four settings are hidden from every role (GUC_NO_SHOW_ALL) and cannot be listed by any query; they are named
 # below, must be in the audit table, must exist (`current_setting` answers) and must not show in pg_settings, so the list stays
 # exactly what it claims to be. Controls: a name taken out of the tables, and a name that is no setting, must be found.
