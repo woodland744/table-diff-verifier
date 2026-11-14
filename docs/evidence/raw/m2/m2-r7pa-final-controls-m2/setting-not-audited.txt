@@ -1,0 +1,43 @@
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other _
+
+    def test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other():
+        with connect("diff_reader") as connection:
+            actual = {name.lower() for (name,) in connection.execute("SELECT name FROM pg_settings WHERE context = ANY(%s)", [list(CONTEXTS)])}
+        pinned = {name.lower() for name in compare.SETTINGS}
+        listed = [name.lower() for _, names, _ in audit_rows(DECISION.read_text("utf-8")) for name in names]
+        assert len(listed) == len(set(listed)), sorted(name for name in set(listed) if listed.count(name) > 1)
+        assert pinned <= actual, sorted(pinned - actual)
+        assert not pinned & set(listed), sorted(pinned & set(listed))
+>       assert actual - pinned - set(listed) == set(), ("not audited", sorted(actual - pinned - set(listed)))
+E       AssertionError: ('not audited', ['lc_time'])
+E       assert {'lc_time'} == set()
+E         
+E         Extra items in the left set:
+E         'lc_time'
+E         Use -v to get more diff
+
+tests/test_settings_audit.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_settings_audit.py::test_every_setting_a_role_can_change_is_pinned_or_audited_in_the_decision_and_no_other
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.06s

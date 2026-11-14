@@ -1,0 +1,45 @@
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+______ test_validation_that_finds_none_of_the_engines_locks_fails_closed _______
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7a80fdc06810>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a80fdc04d70>
+
+    def test_validation_that_finds_none_of_the_engines_locks_fails_closed(loader, monkeypatch):
+        """Behind a pooler the backend pid the client sees is not the server's: the second session would list no locks at all and the
+        check would pass vacuously. The pid is read inside the transaction, and the locks of every recorded member must be listed."""
+        build(loader, "CREATE TABLE types.t (id int, v text)", "INSERT INTO types.t VALUES (1, 'a')", "CREATE TABLE types.ref (id int, v text)",
+              "INSERT INTO types.ref VALUES (1, 'a')")
+        assert run("t", "ref")["outcome"] == "identical"
+        monkeypatch.setattr(compare.Session, "backend_pid", lambda self: 0, raising=False)
+        record = run("t", "ref")
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical', 0, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_types.py:193: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_types.py::test_validation_that_finds_none_of_the_engines_locks_fails_closed
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.27s
