@@ -169,7 +169,7 @@ type and range over a user type.
 ## Session settings audit (round 7)
 
 Every setting that a role default, a database default or a connection request can set (`pg_settings.context` of `user`, `superuser`, `backend` or
-`superuser-backend`: 206 that a superuser sees on the pinned server, 202 of them shown to `diff_reader`, plus four that no role can list) is either
+`superuser-backend`: 206 that a superuser sees on the pinned server, 202 of them shown to `diff_reader`, plus five that no role can list) is either
 pinned (the Settings table above) or named here with the reason it cannot change a compared value. Settings the server fixes at start (`postmaster`,
 `sighup`, `internal`) cannot be changed by a role. The audit found one setting that could change a value: `quote_all_identifiers` (reviewer P3-1), which
 changes `quote_ident`, an immutable `pg_catalog` function. It also found `gin_fuzzy_search_limit`, which makes a GIN index scan return a random subset
@@ -178,10 +178,16 @@ when it is not 0; it is pinned too (a defence in depth: no test reproduces a cha
 What is checked, and what is not (corrected in round 7, reviewer P3-1; the round-7 text claimed more): `tests/test_settings_audit.py` reads `pg_settings`
 as `diff_reader` and fails for a shown setting that is neither pinned nor named here and for a name here that is no setting. `pg_settings` hides two
 groups from that role: superuser-only settings (`session_preload_libraries`, `dynamic_library_path`, `extension_control_path`, `output_plugin_libraries`) and the settings flagged `NO_SHOW_ALL`, hidden from
-every role (`default_with_oids`, `role`, `seed`, `session_authorization`). `tests/infra/test_settings_universe.sh` reads the first group as the
-bootstrap superuser and compares the whole server with these tables. The four hidden from every role cannot be listed by any query: they are named in
-both tests (each must exist and must not show in `pg_settings`), the list comes from the PostgreSQL source and stops being complete if a release adds a
-`NO_SHOW_ALL` setting, which nothing here would notice. `local_preload_libraries` and `session_preload_libraries` name libraries that must already be in
+every role (`default_with_oids`, `role`, `seed`, `session_authorization`, `ssl_renegotiation_limit`). `tests/infra/test_settings_universe.sh` reads the first group as the
+bootstrap superuser and compares the whole server with these tables. The five hidden from every role cannot be listed by `pg_settings`: they are named in
+both tests (each must exist and must not show in `pg_settings`). The list was first written from the PostgreSQL source with four names and was already
+incomplete (M3 review of this decision, P3-A, reproduced with `pg_settings_get_flags` on 18.6): `ssl_renegotiation_limit` is `NO_SHOW_ALL`, role-settable
+and was named nowhere (its range is 0..0, so it is a no-op and no compared value can change). `is_superuser` is also `NO_SHOW_ALL` but is `internal`:
+no role can set it, so it is not in the lists. The list is therefore a reviewed enumeration, not a proof: a release that adds a `NO_SHOW_ALL` setting
+is not noticed (v0.1.1 below enumerates it mechanically). Two more classes never show in a fresh session's `pg_settings` and are not enumerated by the
+tests: custom placeholders (`ALTER ROLE ... SET app.x = ...`, flagged `NO_SHOW_ALL`) and the settings an extension defines (`plpgsql.*` appears only
+once the library is loaded in the session). Neither changes a compared value, because the rules refuse `current_setting` and every function outside
+`pg_catalog`. `local_preload_libraries` and `session_preload_libraries` name libraries that must already be in
 the server's plugin directory; that is the operator's trust, not audited further.
 
 | Category | Settings | Reason |
@@ -234,6 +240,7 @@ the server's plugin directory; that is the operator's trust, not audited further
 | Hidden from every role (`NO_SHOW_ALL`) | `default_with_oids` | a stub kept for old clients: `on` is refused |
 | Hidden from every role (`NO_SHOW_ALL`) | `role` | `SET ROLE`: changes the privileges of a run, which can end it with a permission error and never gives it a different value (`row_security` is off, so no policy filters) |
 | Hidden from every role (`NO_SHOW_ALL`) | `seed` | the seed of `random()`; a view that calls `random()` is refused |
+| Hidden from every role (`NO_SHOW_ALL`) | `ssl_renegotiation_limit` | accepted for old clients and range-limited to 0..0: a no-op (M3 review, P3-A) |
 | Hidden from every role (`NO_SHOW_ALL`) | `session_authorization` | `SET SESSION AUTHORIZATION`, as `role`; a non-superuser cannot use it |
 
 ## Not done, on purpose (v0.1.1; added to the list of decision 0008)
@@ -249,6 +256,9 @@ the server's plugin directory; that is the operator's trust, not audited further
   - P3-5 (infrastructure): `make build` retags the shared `dc-table-diff-verifier-*:local` images and the preflight does not guard builds, so a build
     in one clone fails another runner's `make ci` with `stale_image_tree` (this is what failed the first round-7 `make ci`): tag the images per run
     project, or take the exclusive lock in `scripts/build_images.sh`;
+  - P3-A: enumerate the `NO_SHOW_ALL` settings mechanically in `tests/infra/test_settings_universe.sh` (take every identifier-like string of the
+    server binary, pass each to `pg_settings_get_flags`, skip aliases such as `sort_mem`, `vacuum_mem` and `ssl_ecdh_curve`, and require
+    `NO_SHOW_ALL` and settable to equal the named list), instead of a list written by hand;
   - tighten the `partition_mismatch` explanation: require the change the validation finds to be in a member's child list (a genuine counting fault
     that coincides with an unrelated change of the closure is reported as `relation_changed` today).
 - A finer class than `type`, a connect timeout on the validation connection, and the `password=` caller (decision 0008).

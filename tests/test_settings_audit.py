@@ -12,10 +12,10 @@ from table_diff import compare
 
 DECISION = Path(__file__).resolve().parents[1] / "docs" / "decisions" / "0009-m2-fail-closed-rules.md"
 # What `pg_settings` does not show diff_reader (round 7, reviewer P3-1): GUC_SUPERUSER_ONLY settings (the first four) and GUC_NO_SHOW_ALL
-# settings (the other four, hidden from every role). tests/infra/test_settings_universe.sh reads the first four as the superuser and
-# checks the whole decision against the server; the last four cannot be listed by any query and are named here and there.
+# settings (the other five, hidden from every role). tests/infra/test_settings_universe.sh reads the first four as the superuser and
+# checks the whole decision against the server; the last five cannot be listed by any query and are named here and there.
 HIDDEN = {"session_preload_libraries", "dynamic_library_path", "extension_control_path", "output_plugin_libraries",
-          "default_with_oids", "role", "seed", "session_authorization"}
+          "default_with_oids", "role", "seed", "session_authorization", "ssl_renegotiation_limit"}
 CONTEXTS = ("user", "superuser", "backend", "superuser-backend")      # the contexts that ALTER ROLE/DATABASE SET or the connection can set
 
 
