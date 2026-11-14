@@ -1,0 +1,15 @@
+ok: the real tree is clean
+ok: a synthetic clean tree passes
+ok: a raw file outside raw/m<N>/ fails (found: docs/evidence/raw/m1-controls-20261203T234708Z/x.txt)
+ok: a loose raw log fails (found: docs/evidence/raw/check-compose.log)
+ok: a run lock fails (found: docs/evidence/raw/.run_exclusive.lock)
+ok: a facts directory fails (found: docs/evidence/raw/m3/facts-20261204T0/containers.json)
+ok: bytecode fails (found: src/pkg/__pycache__/a.cpython-312.pyc)
+FAIL: a lone .pyc fails: fails src/pkg/a.pyc: nothing
+ok: a pytest cache fails (found: .pytest_cache/v/cache/lastfailed)
+ok: a scratch directory fails (found: docs/evidence/raw/m3/scratch.AbC123/x)
+ok: a run-owner marker fails (found: docs/evidence/raw/m3/.run-owner/p)
+ok: a build output fails (found: build/lib/x.py)
+ok: an egg-info fails (found: src/x.egg-info/PKG-INFO)
+ok: a password file fails (found: docs/evidence/raw/m1/diff_reader.pw)
+ok: a passfile fails (found: .pgpass)

@@ -1,0 +1,1 @@
+>       assert "negative privileged: NOT rejected for privileged (got docker_socket)" in result.stdout, result.stdout

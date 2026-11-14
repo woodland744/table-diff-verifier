@@ -1,0 +1,18 @@
+F
+=================================== FAILURES ===================================
+__ test_the_matrix_crosses_every_supported_type_with_every_kind_that_applies ___
+
+    def test_the_matrix_crosses_every_supported_type_with_every_kind_that_applies():
+        declared = set(gen_matrix.SAMPLES)
+>       assert {fixture_types.split(t)[0] for t in declared} == set(fixture_types.SUPPORTED)
+E       AssertionError: assert {'bytea', 'ch..., 'int2', ...} == {'bool', 'byt...'float8', ...}
+E         
+E         Extra items in the right set:
+E         'bool'
+E         Use -v to get more diff
+
+tests/test_fixtures.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fixtures.py::test_the_matrix_crosses_every_supported_type_with_every_kind_that_applies
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.10s

@@ -1,0 +1,13 @@
+ok: the repository's own history has the expectations before any engine file
+ok: every edit of the expectations after the engine is in the allowlist, with a reason
+ok: control: expectations, oracle, then engine passes
+ok: control: an engine file committed first is found
+ok: control: an expectations commit that also adds engine code is found
+ok: control: expectations that were never committed fail
+ok: control: an edit named in the allowlist passes
+FAIL: control: an unlisted edit was not found: 
+FAIL: control: an unlisted edit of case.json after the engine was not found: 
+ok: control: an entry without a reason is found
+ok: control: an entry that names no edit is found
+FAIL: control: a short prefix was accepted: 
+test_commit_order: 3 failure(s)

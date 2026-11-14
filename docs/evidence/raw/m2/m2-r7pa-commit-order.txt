@@ -1,0 +1,5 @@
+# generated at 1623f52 by: git log --reverse --format='%h %s' b107667..1623f52
+ffcc66e test(m2-r7): the settings audit names what pg_settings hides from diff_reader and the host test checks the server as its superuser; section 7 row 22 pinned, the order-dependent aggregate limit shown (red until the documents)
+21162d9 docs(m2-r7): decision 0009 (the audit says what it checks and what pg_settings hides, planner reason corrected, client_encoding and damaged-page reasons, control name, v0.1.1 list), rules section 7 row 22
+835f34d test(m2-r7): control for a hidden setting left out of the audit; the allowlist names the rules row 22 edit
+1623f52 fix(m2-r7): the settings audit names extension_control_path and output_plugin_libraries too (found by the first run of the superuser check)
