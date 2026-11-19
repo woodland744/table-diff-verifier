@@ -11,5 +11,6 @@ if [ -r /secrets/fixture_loader.pw ] && [ -r /secrets/diff_reader.pw ]; then
     printf 'postgres:5432:diff:fixture_loader:%s\n' "$loader"
     printf 'postgres:5432:diff:diff_reader:%s\n' "$reader"
   } > /run/pgpass/pgpass
+  printf 'postgres:5432:diff:diff_reader:%s\n' "$reader" > /run/pgpass/reader   # the `table-diff` command's passfile: this role only
 fi
 exec "$@"

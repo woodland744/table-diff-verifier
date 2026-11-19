@@ -28,7 +28,9 @@ ENV PYTHONPATH=/workspace/src \
     PGPORT=5432 \
     PGDATABASE=diff \
     PGUSER=diff_reader
-RUN printf '#!/bin/sh\nexec python -m table_diff "$@"\n' > /usr/local/bin/table-diff \
+# The command reads a passfile that holds diff_reader's entry only (M1 review follow-up, decision 0010): the tests' passfile
+# also holds fixture_loader's, which the command must never be able to use.
+RUN printf '#!/bin/sh\nPGPASSFILE=/run/pgpass/reader\nexport PGPASSFILE\nexec python -m table_diff "$@"\n' > /usr/local/bin/table-diff \
  && chmod 0755 /usr/local/bin/table-diff \
  && mkdir /run/pgpass /secrets && chown "${UID}:${GID}" /run/pgpass
 COPY --chmod=0755 scripts/dev-entrypoint.sh /usr/local/bin/dev-entrypoint.sh
