@@ -1,0 +1,1685 @@
+ Network dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261210t163756z-d153a8-postgres-1  Healthy
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 16%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 32%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 49%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 65%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 82%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 98%]
+FFFFFF                                                                   [100%]
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_report.py _____________________
+ImportError while importing test module '/workspace/tests/test_report.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_report.py:15: in <module>
+    from table_diff import report
+E   ImportError: cannot import name 'report' from 'table_diff' (/workspace/src/table_diff/__init__.py)
+=================================== FAILURES ===================================
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   ImportError: cannot import name 'cli' from 'table_diff' (/workspace/src/table_diff/__init__.py)
+/workspace/tests/test_cli.py:92: ImportError: cannot import name 'cli' from 'table_diff' (/workspace/src/table_diff/__init__.py)
+E   AssertionError: ([], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: ([], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['only-one'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'only-one'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['only-one'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a', 'b'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a', 'b'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a', 'b'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a', 'b', '--key'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a', 'b', '--key'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a', 'b', '--key'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--key', 'id', '--nonsense'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--nonsense'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--key', 'id', '--nonsense'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--key', 'id', '--timeout', 'x'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--timeout', 'x'], returncode=1, stdout=b'', stderr=...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--key', 'id', '--timeout', 'x'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--key', 'id', '--timeout', '0'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--timeout', '0'], returncode=1, stdout=b'', stderr=...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--key', 'id', '--timeout', '0'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--key', 'id', '--timeout', 'nan'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--timeout', 'nan'], returncode=1, stdout=b'', stder...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--key', 'id', '--timeout', 'nan'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--key', 'id', '--max-examples', '-1'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--max-examples', '-1'], returncode=1, stdout=b'', s...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--key', 'id', '--max-examples', '-1'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--key', 'id', '--max-examples', '1.5'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--max-examples', '1.5'], returncode=1, stdout=b'', ...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--key', 'id', '--max-examples', '1.5'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--key', 'id', '--format', 'xml'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--format', 'xml'], returncode=1, stdout=b'', stderr...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--key', 'id', '--format', 'xml'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--key', 'id', '--show-values=1'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--show-values=1'], returncode=1, stdout=b'', stderr...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--key', 'id', '--show-values=1'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['a.b', 'c.d', '--ke', 'id'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--ke', 'id'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['a.b', 'c.d', '--ke', 'id'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: (['--key', 'id', 'a.b', 'c.d', 'e.f'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '--key', 'id', 'a.b', 'c.d', 'e.f'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:111: AssertionError: (['--key', 'id', 'a.b', 'c.d', 'e.f'], b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   assert (1 == 0)
+     +  where 1 = CompletedProcess(args=['table-diff', '--help'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:122: assert (1 == 0)
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   assert (1 == 3)
+     +  where 1 = CompletedProcess(args=['table-diff', b's.\xff\xfe', b's.t', '--key', 'id'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:135: assert (1 == 3)
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   assert (1 == 3)
+     +  where 1 = CompletedProcess(args=['/usr/local/bin/python', '-c', 'import sys\nimport table_diff.cli as cli\nimport table_diff.com...recent call last):\n  File "<string>", line 2, in <module>\nModuleNotFoundError: No module named \'table_diff.cli\'\n').returncode
+/workspace/tests/test_cli.py:154: assert (1 == 3)
+E   assert 1 == 3
+     +  where 1 = CompletedProcess(args=['/usr/local/bin/python', '-m', 'table_diff', '--key'], returncode=1, stdout=b'', stderr=b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:161: assert 1 == 3
+E   assert (1 == 3)
+     +  where 1 = CompletedProcess(args=['table-diff', '"s"."t"', '"s"."u"', '--key', 'id', '--format', 'json'], returncode=1, stdout=b'...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:172: assert (1 == 3)
+E   assert (1 == 3)
+     +  where 1 = CompletedProcess(args=['table-diff', '"s"."t"', '"s"."u"', '--key', 'id', '--format', 'json'], returncode=1, stdout=b'...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:179: assert (1 == 3)
+E   assert 1 == 0
+     +  where 1 = CompletedProcess(args=['table-diff', '"cli-passfile"."before"', '"cli-passfile"."after"', '--key', 'id'], returncode=1...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+     +    where CompletedProcess(args=['table-diff', '"cli-passfile"."before"', '"cli-passfile"."after"', '--key', 'id'], returncode=1...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n") = table_diff('"cli-passfile"."before"', '"cli-passfile"."after"', '--key', 'id')
+/workspace/tests/test_cli.py:185: assert 1 == 0
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-app/pytest-0/test_output_writes_the_report_0/report.json'
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-app/pytest-0/test_output_writes_the_report_0/report.json'
+E   assert (1 == 3)
+     +  where 1 = CompletedProcess(args=['table-diff', '"cli-output-bad"."before"', '"cli-output-bad"."after"', '--key', 'id', '--format...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:211: assert (1 == 3)
+E   assert (1 == 3)
+     +  where 1 = CompletedProcess(args=['table-diff', '"cli-full"."before"', '"cli-full"."after"', '--key', 'id'], returncode=1, stderr...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:221: assert (1 == 3)
+E   assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"s"."t"', '"s"."u"', '--key', 'id', '--format', 'json', '--output', '/tmp/pytest...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:228: assert 1 == 3
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   assert 1 == 2
+     +  where 1 = CompletedProcess(args=['table-diff', '"cli-human"."before"', '"cli-human"."after"', '--key', '"id"'], returncode=1, st...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_cli.py:249: assert 1 == 2
+E   assert ('CANARY7Q-key-value' in "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n")
+/workspace/tests/test_canary.py:31: assert ('CANARY7Q-key-value' in "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n")
+E   assert ('CANARY7Q-value-before' in "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n")
+/workspace/tests/test_canary.py:38: assert ('CANARY7Q-value-before' in "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n")
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/docs/evidence/raw/canary-output-test.json'
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: '/workspace/docs/evidence/raw/canary-output-test.json'
+E   assert (1 == 3)
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-schema"."before"', '"CANARY7Q-schema"."after"', '--key', '"CANARY7Q_ke...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:54: assert (1 == 3)
+E   AssertionError: ('unknown before', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-s"."CANARY7Q-t"', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_keyc...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('unknown before', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('unknown after', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-schema"."before"', '"CANARY7Q-s"."CANARY7Q-t"', '--key', 'CANARY7Q_key...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('unknown after', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('missing key column', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-schema"."before"', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_nok...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('missing key column', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('unknown exclude', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-schema"."before"', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_key...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('unknown exclude', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('key excluded', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-schema"."before"', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_key...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('key excluded', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('duplicate key column', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-schema"."before"', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_key...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('duplicate key column', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('bad identifier', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'CANARY7Qnoschema', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_keycol'], ret...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('bad identifier', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('unbalanced quote', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_keycol'], returncode...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('unbalanced quote', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('too many parts', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b.CANARY7Q', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_keycol'], returnc...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('too many parts', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('usage', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'CANARY7Q-positional', '--key', 'CANARY7Q-k', '--timeout', 'CANARY7Q'], returncod...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('usage', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('unknown option', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', 'a.b', 'c.d', '--key', 'id', '--CANARY7Q-option', 'CANARY7Q-v'], returncode=1, st...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('unknown option', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('connection', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-schema"."before"', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_key...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('connection', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: ('database', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      ")
+    assert 1 == 3
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-schema"."before"', '"CANARY7Q-schema"."after"', '--key', 'CANARY7Q_key...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:86: AssertionError: ('database', "/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   assert (1 == 3)
+     +  where 1 = CompletedProcess(args=['table-diff', '"CANARY7Q-locked"."before"', '"CANARY7Q-locked"."after"', '--key', 'id', '--form...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+/workspace/tests/test_canary.py:101: assert (1 == 3)
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+/usr/local/lib/python3.12/json/decoder.py:356: json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b''
+/workspace/tests/cli_helpers.py:43: AssertionError: b''
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-all-supported-types-identical"."before"', '"hand-all-supported-types-ident...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-float-nan-and-negative-zero"."before"', '"hand-float-nan-and-negative-zero...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-timestamptz-one-instant-in-two-zones"."before"', '"hand-timestamptz-one-in...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-duplicate-key-and-another-change"."before"', '"hand-duplicate-key-and-anot...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"σχήμα"."πίνακας"', '"σχήμα"."πίνακας_μετά"', '--key', '"ключ"', '--format', 'js...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-composite-key"."before"', '"hand-composite-key"."after"', '--key', '"day",...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-text-case-insensitive-collation"."before"', '"hand-text-case-insensitive-c...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"streaming-retro-correction-fct-booking"."before"', '"streaming-retro-correction...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-numeric10_2-value-changed"."before"', '"matrix-numeric10_2-value-changed...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-bytea-value-changed"."before"', '"matrix-bytea-value-changed"."after"', ...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-timestamptz-value-changed"."before"', '"matrix-timestamptz-value-changed...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-float8-value-changed"."before"', '"matrix-float8-value-changed"."after"'...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-all-supported-types-identical"."before"', '"hand-all-supported-types-ident...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-all-supported-types-identical"."before"', '"hand-all-supported-types-ident...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-all-supported-types-identical"."before"', '"hand-all-supported-types-ident...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-float-nan-and-negative-zero"."before"', '"hand-float-nan-and-negative-zero...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-float-nan-and-negative-zero"."before"', '"hand-float-nan-and-negative-zero...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-float-nan-and-negative-zero"."before"', '"hand-float-nan-and-negative-zero...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-timestamptz-one-instant-in-two-zones"."before"', '"hand-timestamptz-one-in...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-timestamptz-one-instant-in-two-zones"."before"', '"hand-timestamptz-one-in...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-timestamptz-one-instant-in-two-zones"."before"', '"hand-timestamptz-one-in...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-duplicate-key-and-another-change"."before"', '"hand-duplicate-key-and-anot...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-duplicate-key-and-another-change"."before"', '"hand-duplicate-key-and-anot...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-duplicate-key-and-another-change"."before"', '"hand-duplicate-key-and-anot...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"σχήμα"."πίνακας"', '"σχήμα"."πίνακας_μετά"', '--key', '"ключ"', '--format', 'js...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"σχήμα"."πίνακας"', '"σχήμα"."πίνακας_μετά"', '--key', '"ключ"', '--format', 'js...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"σχήμα"."πίνακας"', '"σχήμα"."πίνακας_μετά"', '--key', '"ключ"', '--format', 'js...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-composite-key"."before"', '"hand-composite-key"."after"', '--key', '"day",...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-composite-key"."before"', '"hand-composite-key"."after"', '--key', '"day",...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-composite-key"."before"', '"hand-composite-key"."after"', '--key', '"day",...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-text-case-insensitive-collation"."before"', '"hand-text-case-insensitive-c...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-text-case-insensitive-collation"."before"', '"hand-text-case-insensitive-c...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"hand-text-case-insensitive-collation"."before"', '"hand-text-case-insensitive-c...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"streaming-retro-correction-fct-booking"."before"', '"streaming-retro-correction...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"streaming-retro-correction-fct-booking"."before"', '"streaming-retro-correction...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"streaming-retro-correction-fct-booking"."before"', '"streaming-retro-correction...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-numeric10_2-value-changed"."before"', '"matrix-numeric10_2-value-changed...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-numeric10_2-value-changed"."before"', '"matrix-numeric10_2-value-changed...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-numeric10_2-value-changed"."before"', '"matrix-numeric10_2-value-changed...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-bytea-value-changed"."before"', '"matrix-bytea-value-changed"."after"', ...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-bytea-value-changed"."before"', '"matrix-bytea-value-changed"."after"', ...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-bytea-value-changed"."before"', '"matrix-bytea-value-changed"."after"', ...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-timestamptz-value-changed"."before"', '"matrix-timestamptz-value-changed...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-timestamptz-value-changed"."before"', '"matrix-timestamptz-value-changed...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-timestamptz-value-changed"."before"', '"matrix-timestamptz-value-changed...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-float8-value-changed"."before"', '"matrix-float8-value-changed"."after"'...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-float8-value-changed"."before"', '"matrix-float8-value-changed"."after"'...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+E   AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+      "
+    assert (1 in (0, 1, 2) and b"/usr/local/...ly executed\n" == b''
+     +  where 1 = CompletedProcess(args=['table-diff', '"matrix-float8-value-changed"."before"', '"matrix-float8-value-changed"."after"'...sr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed\n").returncode
+      
+      Use -v to get more diff)
+/workspace/tests/test_determinism.py:48: AssertionError: b"/usr/local/bin/python: No module named table_diff.__main__; 'table_diff' is a package and cannot be directly executed
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_ae3_an_integer_retype_with_equal_values_is_exit_1_with_no_value_change
+FAILED tests/test_cli.py::test_ae3_a_timestamp_to_timestamptz_retype_is_listed_not_compared_and_incomplete
+FAILED tests/test_cli.py::test_ae9_a_difference_only_in_an_excluded_column_is_identical_complete_exit_0_with_the_column_listed
+FAILED tests/test_cli.py::test_ae8_a_changed_value_shows_its_key_and_column_but_not_its_values_unless_asked
+FAILED tests/test_cli.py::test_a_difference_plus_a_duplicate_key_is_exit_1_and_incomplete
+FAILED tests/test_cli.py::test_only_a_duplicate_key_is_exit_2 - AssertionErro...
+FAILED tests/test_cli.py::test_an_unknown_relation_is_exit_3_whatever_else_would_be_found
+FAILED tests/test_cli.py::test_the_worst_exit_code_wins_in_the_order_3_1_2_0
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv0]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv1]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv2]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv3]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv4]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv5]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv6]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv7]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv8]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv9]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv10]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv11]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv12]
+FAILED tests/test_cli.py::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv13]
+FAILED tests/test_cli.py::test_help_and_version_exit_0_and_say_the_exit_order
+FAILED tests/test_cli.py::test_a_malformed_name_is_exit_3_naming_the_argument_and_the_rule_but_not_the_text
+FAILED tests/test_cli.py::test_an_argument_that_is_not_utf8_is_a_usage_error_not_a_crash
+FAILED tests/test_cli.py::test_a_forced_exception_is_exit_3_internal_error_naming_the_type_only
+FAILED tests/test_cli.py::test_an_exception_while_rendering_is_exit_3_and_a_keyboard_interrupt_too
+FAILED tests/test_cli.py::test_the_module_entry_point_gives_the_same_exit_codes_as_the_shim
+FAILED tests/test_cli.py::test_a_connection_that_fails_is_exit_3_with_the_role_connection_and_none_of_its_settings
+FAILED tests/test_cli.py::test_a_wrong_password_and_an_unknown_user_on_the_real_server_echo_nothing_either
+FAILED tests/test_cli.py::test_the_command_reads_the_passfile_of_diff_reader_only
+FAILED tests/test_cli.py::test_output_writes_the_report_atomically_to_the_file_and_nothing_to_stdout
+FAILED tests/test_cli.py::test_output_to_a_path_that_cannot_be_written_is_exit_3_naming_no_path
+FAILED tests/test_cli.py::test_a_full_stdout_is_exit_3_not_a_traceback_or_exit_120
+FAILED tests/test_cli.py::test_an_error_with_output_replaces_a_stale_report_so_ci_never_reads_an_old_verdict
+FAILED tests/test_cli.py::test_max_examples_0_gives_counts_and_no_keys_in_either_format
+FAILED tests/test_cli.py::test_the_human_text_names_the_outcome_the_exit_code_and_what_was_not_compared
+FAILED tests/test_canary.py::test_a_value_never_appears_in_any_output_without_the_flag_and_keys_and_names_do_by_design
+FAILED tests/test_canary.py::test_the_same_values_appear_with_the_flag_in_both_formats
+FAILED tests/test_canary.py::test_the_output_file_holds_no_value_without_the_flag
+FAILED tests/test_canary.py::test_the_password_is_never_read_from_the_command_line_and_never_echoed_from_the_environment
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[unknown before]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[unknown after]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[missing key column]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[unknown exclude]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[key excluded]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[duplicate key column]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[bad identifier]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[unbalanced quote]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[too many parts]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[usage]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[unknown option]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[connection]
+FAILED tests/test_canary.py::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[database]
+FAILED tests/test_canary.py::test_a_permission_error_from_the_server_is_a_code_and_not_the_server_s_text
+FAILED tests/test_canary.py::test_a_key_value_with_a_planted_marker_is_shown_but_the_marker_in_a_changed_value_of_a_retype_is_not
+FAILED tests/test_canary.py::test_the_report_validates_even_when_every_name_is_the_marker
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-adversarial-mixed-case]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-adversarial-quotes-and-dots]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-adversarial-reserved-words]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-adversarial-unicode]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-all-supported-types-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-char-padding-and-trailing-spaces]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-composite-key]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-duplicate-key-and-another-change]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-enum-and-domain-not-compared]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-excluded-column-differs-only]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-float-nan-and-negative-zero]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-jsonb-not-compared]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-numeric-scale-and-row-order]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-text-case-insensitive-collation]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-text-case-insensitive-keys]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-timestamp-as-written]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[hand-timestamptz-one-instant-in-two-zones]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bool-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-bytea-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-char5-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-date-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float4-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-float8-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int2-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int4-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-int8-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-numeric10_2-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-bool-to-int4-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-bytea-to-text-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-char3-to-text-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-date-to-text-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-date-to-timestamp-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-float4-to-float8-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-float8-to-numeric-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int2-to-int4-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int2-to-int4-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int2-to-int8-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int2-to-int8-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int4-to-float8-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int4-to-int8-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int4-to-int8-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int4-to-numeric12_2-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int4-to-numeric12_2-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int4-to-text-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int8-to-numeric-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-int8-to-numeric-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-numeric-to-float8-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-numeric10_2-to-int4-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-numeric10_2-to-int4-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-numeric10_2-to-numeric12_4-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-numeric10_2-to-numeric12_4-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-text-to-char3-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-text-to-int4-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-text-to-varchar10-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-text-to-varchar10-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-timestamp-to-timestamptz-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-timestamptz-to-timestamp-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-uuid-to-text-incomparable]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-varchar10-to-text-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-retype-varchar10-to-text-equal]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-text-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-time-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamp-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-timestamptz-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-unsupported-int4_array]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-unsupported-int4range]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-unsupported-interval]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-unsupported-json]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-unsupported-jsonb]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-unsupported-point]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-unsupported-timetz]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-uuid-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-column-added]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-column-excluded]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-column-order-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-column-removed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-identical]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-key-duplicate-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-key-duplicate-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-key-duplicate-before-and-another-key-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-key-duplicate-both]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-key-null-key-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-key-null-key-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-key-only-after]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-key-only-before]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-null-on-both-sides]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-null-to-value]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-value-changed]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[matrix-varchar10-value-to-null]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[streaming-retro-correction-dim-property-history]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[streaming-retro-correction-fct-booking]
+FAILED tests/test_cases_e2e.py::test_the_command_gives_the_hand_written_expectation_and_the_replay_for_the_case[streaming-retro-correction-mart-booking-daily]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[hand-all-supported-types-identical]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[hand-float-nan-and-negative-zero]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[hand-timestamptz-one-instant-in-two-zones]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[hand-duplicate-key-and-another-change]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[hand-adversarial-unicode]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[hand-composite-key]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[hand-text-case-insensitive-collation]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[streaming-retro-correction-fct-booking]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[matrix-numeric10_2-value-changed]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[matrix-bytea-value-changed]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[matrix-timestamptz-value-changed]
+FAILED tests/test_determinism.py::test_the_report_bytes_do_not_depend_on_the_hash_seed_the_time_zone_or_the_session_settings[matrix-float8-value-changed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-all-supported-types-identical-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-all-supported-types-identical-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-all-supported-types-identical-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-float-nan-and-negative-zero-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-float-nan-and-negative-zero-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-float-nan-and-negative-zero-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-timestamptz-one-instant-in-two-zones-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-timestamptz-one-instant-in-two-zones-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-timestamptz-one-instant-in-two-zones-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-duplicate-key-and-another-change-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-duplicate-key-and-another-change-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-duplicate-key-and-another-change-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-adversarial-unicode-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-adversarial-unicode-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-adversarial-unicode-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-composite-key-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-composite-key-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-composite-key-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-text-case-insensitive-collation-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-text-case-insensitive-collation-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[hand-text-case-insensitive-collation-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[streaming-retro-correction-fct-booking-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[streaming-retro-correction-fct-booking-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[streaming-retro-correction-fct-booking-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-numeric10_2-value-changed-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-numeric10_2-value-changed-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-numeric10_2-value-changed-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-bytea-value-changed-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-bytea-value-changed-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-bytea-value-changed-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-timestamptz-value-changed-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-timestamptz-value-changed-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-timestamptz-value-changed-columns-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-float8-value-changed-rows-reversed]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-float8-value-changed-rows-shuffled]
+FAILED tests/test_determinism.py::test_permuted_rows_and_columns_give_the_same_report_except_the_column_order_entry[matrix-float8-value-changed-columns-shuffled]
+ERROR tests/test_report.py
+437 failed, 1 passed, 1 error in 13.75s
