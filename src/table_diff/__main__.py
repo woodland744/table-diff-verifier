@@ -4,4 +4,8 @@ import sys
 
 from table_diff.cli import main
 
-sys.exit(main())
+try:
+    code = main()
+except BaseException:       # main never raises; this is for an import-time or interpreter-level failure only: the tool's own code, not 1
+    code = 3
+sys.exit(code)

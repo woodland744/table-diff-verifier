@@ -38,6 +38,17 @@ class Parser(argparse.ArgumentParser):
         raise UsageError
 
 
+class Once(argparse.Action):
+    """Store the value; a second occurrence is a usage error (argparse would silently keep the last, and `--key a --key b` is
+    ambiguous: one key of two columns, or the second?)."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, "_given_" + self.dest, False):
+            raise UsageError
+        setattr(namespace, "_given_" + self.dest, True)
+        setattr(namespace, self.dest, values)
+
+
 def worst(codes):
     """The code that wins among `codes` in the order 3, 1, 2, 0 (0 when there is none)."""
     return next((code for code in ORDER if code in set(codes)), 0)
@@ -60,15 +71,15 @@ def parser():
     p = Parser(prog="table-diff", description=DESCRIPTION, allow_abbrev=False, exit_on_error=False)
     p.add_argument("before", metavar="BEFORE", help="the before relation, schema.relation (PostgreSQL identifier syntax)")
     p.add_argument("after", metavar="AFTER", help="the after relation, schema.relation")
-    p.add_argument("--key", required=True, metavar="COL[,COL...]", help="the key columns, declared, never inferred")
+    p.add_argument("--key", action=Once, required=True, metavar="COL[,COL...]", help="the key columns, declared, never inferred")
     p.add_argument("--exclude", action="append", default=[], metavar="COL", help="a column left out of the value comparison (repeatable)")
     p.add_argument("--show-values", action="store_true", help="add the before and after values of changed examples (default: hidden)")
-    p.add_argument("--max-examples", type=example_cap, default=compare.DEFAULT_EXAMPLES, metavar="N",
+    p.add_argument("--max-examples", action=Once, type=example_cap, default=compare.DEFAULT_EXAMPLES, metavar="N",
                    help="examples per kind, default 20; 0 gives counts and no keys")
-    p.add_argument("--timeout", type=positive_seconds, default=compare.DEFAULT_TIMEOUT, metavar="SECONDS",
+    p.add_argument("--timeout", action=Once, type=positive_seconds, default=compare.DEFAULT_TIMEOUT, metavar="SECONDS",
                    help="a deadline for the whole run, default 300; a run that reaches it is incomplete")
-    p.add_argument("--format", choices=("human", "json"), default="human")
-    p.add_argument("--output", metavar="FILE", help="write the report to FILE (atomically) instead of stdout")
+    p.add_argument("--format", action=Once, choices=("human", "json"), default="human")
+    p.add_argument("--output", action=Once, metavar="FILE", help="write the report to FILE (atomically) instead of stdout")
     p.add_argument("--version", action="version", version=f"table-diff {__version__}")
     return p
 
@@ -112,16 +123,17 @@ def connect():
 def run(args):
     """The report of a comparison, from parsed arguments."""
     before, after, key, exclude = names_of(args)
+    show = args.show_values
     connection = connect()
     try:
         record = compare.compare(connection, before, after, key, exclude, max_examples=args.max_examples, timeout=args.timeout,
-                                 show_values=args.show_values)
+                                 show_values=show)
     finally:
         try:
             connection.close()
         except psycopg.Error:
             pass
-    return report.build(record, before, after, key, exclude, args.show_values, args.max_examples)
+    return report.build(record, before, after, key, exclude, show, args.max_examples)
 
 
 def render(built, form):
@@ -168,13 +180,16 @@ def silence_stdout():
 
 def fail(role, code, form, output, exception_type=None):
     """Report an error: fixed text on stderr, the error report where the report would have gone. Returns 3."""
-    sys.stderr.write(f"table-diff: error: {role}: {code}: {report.message(role, code)}\n")
-    sys.stderr.flush()
+    try:
+        sys.stderr.write(f"table-diff: error: {role}: {code}: {report.message(role, code)}\n")
+        sys.stderr.flush()
+    except (OSError, AttributeError, ValueError):       # a closed or full stderr: the exit code still says it
+        pass
     built = report.error_report(role, code, exception_type)
     try:
         if form == "json" or output is not None:
             deliver(built, form, output)
-    except OSError:
+    except (OSError, AttributeError, ValueError):       # an output that cannot be written, or no stdout at all
         silence_stdout()
     return 3
 
@@ -210,7 +225,7 @@ def main(argv=None):
         built = run(args)
         try:
             deliver(built, form, output)
-        except OSError:
+        except (OSError, AttributeError, ValueError):
             silence_stdout()
             return fail("output", "write_failed", "human", None)
         return worst([built["exit_code"]])

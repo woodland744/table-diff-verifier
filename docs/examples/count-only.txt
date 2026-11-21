@@ -1,0 +1,39 @@
+table-diff '"streaming-retro-correction-fct-booking"."before"' '"streaming-retro-correction-fct-booking"."after"' --key '"booking_id"' --max-examples 0   # exit 1
+table-diff 0.1.0: different (exit 1), complete
+before: "streaming-retro-correction-fct-booking"."before"
+after: "streaming-retro-correction-fct-booking"."after"
+key: "booking_id"
+excluded by request: none
+values: hidden (keys are shown; --show-values adds before and after values)
+schema:
+  added columns: none
+  removed columns: none
+  retyped columns: none
+  column order changed: no
+rows: before 3, after 3, in both 3 (unchanged 1, changed 2)
+  only before: 0
+  only after: 0
+  duplicate keys: before 0, after 0
+  duplicate rows: before 0, after 0
+  null-key rows: before 0, after 0
+  rows withheld by the other side: before 0, after 0
+changed values per column: "amount_minor" 0, "booked_at" 0, "booking_version" 0, "currency" 0, "customer_id" 0, "customer_segment" 0, "property_id" 0, "property_region" 2, "status" 0
+not compared:
+  nothing
+examples (key order, as PostgreSQL prints them):
+  only before: none
+  only after: none
+  duplicate before: none
+  duplicate after: none
+  null key before: none
+  null key after: none
+  changed "amount_minor": none
+  changed "booked_at": none
+  changed "booking_version": none
+  changed "currency": none
+  changed "customer_id": none
+  changed "customer_segment": none
+  changed "property_id": none
+  changed "property_region": none
+  changed "status": none
+notice: the list of examples for changed "property_region" was cut at the cap; the count above is exact (examples_truncated)

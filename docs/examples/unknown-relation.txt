@@ -1,0 +1,2 @@
+table-diff '"nowhere"."before"' '"nowhere"."after"' --key id   # exit 3
+table-diff: error: before: relation_not_found: the before relation does not exist or the role cannot see it

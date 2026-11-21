@@ -143,8 +143,9 @@ def python_main(patch, *argv):
 
 def test_a_forced_exception_is_exit_3_internal_error_naming_the_type_only():
     process = python_main("def boom(*a, **k): raise ValueError('CANARY-INTERNAL-TEXT')\ncompare.compare = boom", '"s"."t"', '"s"."u"', "--key", "id", *JSON)
+    assert process.returncode == 3, process.returncode
     data = as_json(process)
-    assert process.returncode == 3 and data["error"] == {"role": "internal", "code": "internal_error", "exception_type": "ValueError"}
+    assert data["error"] == {"role": "internal", "code": "internal_error", "exception_type": "ValueError"}
     assert b"CANARY" not in process.stdout + process.stderr and b"Traceback" not in process.stderr
 
 

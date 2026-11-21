@@ -86,7 +86,7 @@ oracle-check-steps:
 readme-check:
 	$(RUN_PROJECT) readme readme-check-steps
 readme-check-steps:
-	$(EXCLUSIVE) --starts "dev postgres" readme-check -- bash scripts/check_readme.sh README.md
+	$(EXCLUSIVE) --starts "dev oracle postgres" readme-check -- bash scripts/check_readme.sh README.md
 
 # Mutation controls in a scratch clone of HEAD (scripts/m<N>_controls.sh): make controls M=m1
 controls:

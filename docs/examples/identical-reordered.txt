@@ -1,0 +1,30 @@
+table-diff '"hand-numeric-scale-and-row-order"."before"' '"hand-numeric-scale-and-row-order"."after"' --key '"id"'   # exit 0
+table-diff 0.1.0: identical (exit 0), complete
+before: "hand-numeric-scale-and-row-order"."before"
+after: "hand-numeric-scale-and-row-order"."after"
+key: "id"
+excluded by request: none
+values: hidden (keys are shown; --show-values adds before and after values)
+schema:
+  added columns: none
+  removed columns: none
+  retyped columns: none
+  column order changed: no
+rows: before 3, after 3, in both 3 (unchanged 3, changed 0)
+  only before: 0
+  only after: 0
+  duplicate keys: before 0, after 0
+  duplicate rows: before 0, after 0
+  null-key rows: before 0, after 0
+  rows withheld by the other side: before 0, after 0
+changed values per column: "n" 0
+not compared:
+  nothing
+examples (key order, as PostgreSQL prints them):
+  only before: none
+  only after: none
+  duplicate before: none
+  duplicate after: none
+  null key before: none
+  null key after: none
+  changed "n": none

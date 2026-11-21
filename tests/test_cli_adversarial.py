@@ -50,7 +50,7 @@ def test_a_closed_stdout_or_stderr_is_exit_3_and_never_a_traceback_or_status_1()
     assert process.returncode == 3                                   # nowhere to write the report: an error, not a pass
 
 
-@pytest.mark.parametrize("repeated", [["--key", "id"], ["--format", "json"], ["--max-examples", "1"], ["--timeout", "5"], ["--output", "x"]])
+@pytest.mark.parametrize("repeated", [["--key", "id"], ["--format", "json"], ["--max-examples", "1"], ["--timeout", "5"], ["--output", "/tmp/table-diff-adversarial-twice.json"]])
 def test_an_option_given_twice_is_a_usage_error_not_a_silent_last_one_wins(repeated):
     process = table_diff('"s"."t"', '"s"."u"', "--key", "id", *repeated, *repeated)
     assert process.returncode == 3 and process.stderr.startswith(b"table-diff: error: usage: usage_error")

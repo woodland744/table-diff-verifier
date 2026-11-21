@@ -158,7 +158,7 @@ def render_human(built):
         error = built["error"]
         return f"table-diff {built['tool_version']}: error (exit 3)\n  {error['role']}: {error['code']}: {message(error['role'], error['code'])}\n"
     lines = [f"table-diff {built['tool_version']}: {built['outcome']} (exit {built['exit_code']}), "
-             f"{'complete' if built['complete'] else 'incomplete'}"]
+             f"{'complete' if built['complete'] else 'not complete'}"]
     lines.append(f"before: {q(built['before']['schema'])}.{q(built['before']['relation'])}")
     lines.append(f"after: {q(built['after']['schema'])}.{q(built['after']['relation'])}")
     lines.append(f"key: {names(built['key'])}")

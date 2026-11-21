@@ -44,3 +44,28 @@ Decisions the plan (KTD8, KTD9) left open, taken while building `src/table_diff/
     the argument's role and the rule (`missing_schema`, `unbalanced_quote`, ...), and a server error is `database_error` or
     `permission_denied`; no message contains the text. `tests/test_canary.py` plants a marker in every field the command reads and in
     the environment and searches every output for it.
+12. **An option given twice is a usage error** (`--key`, `--format`, `--output`, `--timeout`, `--max-examples`). argparse keeps the last
+    silently, and `--key a --key b` could mean one key of two columns. `--exclude` repeats by design; `--show-values` repeats harmlessly.
+    Found by the adversarial pass (`tests/test_cli_adversarial.py`).
+13. **No stream is trusted.** A closed or full stdout, a closed stderr and an unwritable `--output` are all exit 3 (`output:
+    write_failed`, or the plain code when stderr is gone); `__main__` maps even an import-time failure to 3. The exit code is the one
+    channel that cannot be closed, so it never says 0 for a report that went nowhere. Found by the adversarial pass.
+14. **The README shows real output.** `scripts/walkthrough.py` loads fixture cases, runs the command and compares each output with a
+    file of `docs/examples/` (the command line and the output); `--write` regenerates them, which is a deliberate step. The README embeds
+    those files verbatim in `text` fences and `tests/test_readme_examples.py` checks both directions (every fence is a file, every file is
+    shown, the files are the walkthrough's scenarios). The README check runs the walkthrough with `scripts/stack_run.sh`, so
+    `make readme-check` now starts the oracle service too (`--starts "dev oracle postgres"`, 2.20 CPUs of the 3.00 budget).
+15. **The tested size** is 1,000,000 rows per side and 20 columns (id plus five int4, three int8, three numeric, two float8, four text,
+    one timestamptz, one bool) with an exact planted difference set, key indexed and not indexed, measured by `scripts/bench.py` in a
+    child with a hard timeout inside the command's default 300 s deadline; the script asserts every count it quotes. The figures are in
+    `docs/evidence/m3.md`. No larger size is claimed.
+16. **The release checklist** (`docs/release-checklist.md`) maps R1-R21 and AE1-AE9 to named tests, plus gate rows (G1-G12). A test
+    checks that every named test and file exists and pins every status; a gate row has the status of the evidence row it cites. G9-G12
+    (the reviewer's fresh-clone `make ci`, the release review, the local merge, compound) stay pending: they are not the implementer's.
+17. **M3 controls** (`scripts/m3_controls.sh`): the exit order swapped in the engine and in the command, argparse's 2 and an uncaught
+    exception escaping, values kept without the flag (in the report, and in the command), escaping removed, the backslash not doubled,
+    unsorted JSON, a connection error and a command line echoed, an error report carrying more than a role and a code, a walkthrough
+    output that differs from its example, and a README that shows a different output. Each is run in a scratch clone and must fail at the
+    named assertion.
+18. **Not done, and why.** Truncating very long keys or values in a report is not done: a 100 MB text key would be printed whole. It is
+    on `docs/v0.1.1.md`; the tested size is about rows, not row width.
