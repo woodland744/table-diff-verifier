@@ -254,7 +254,7 @@ control duplicate-matrix-cases scripts/gen_matrix.py \
 clone_control readme-make-down-fails README.md \
   '    $ make down # exit 0' \
   '    $ make down # exit 1' \
-  'FAIL: command 2 exits 0, the README documents 1' \
+  'FAIL: command 3 exits 0, the README documents 1' \
   bash scripts/check_readme.sh
 
 db_control login-roles-reach-any-database db/init/00-hba.sh \

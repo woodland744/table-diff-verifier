@@ -93,7 +93,7 @@ controls:
 	test -n "$(M)" && [[ "$(M)" =~ ^m[1-3]$$ ]]
 	$(RUN_PROJECT) $(M) controls-steps M=$(M)
 controls-steps: facts
-	$(EXCLUSIVE) --starts "dev postgres" $(M)-controls -- bash scripts/$(M)_controls.sh $(FACTS)
+	$(EXCLUSIVE) --starts "dev oracle postgres" $(M)-controls -- bash scripts/$(M)_controls.sh $(FACTS)
 
 evidence-header:
 	$(RUN_PROJECT) header evidence-header-steps FACTS=$(FACTS) STAMP=$(STAMP) CHECKS="$(CHECKS)"
