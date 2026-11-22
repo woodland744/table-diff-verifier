@@ -27,12 +27,16 @@ db_control exit-order-swapped-in-the-command src/table_diff/cli.py \
   'assert cli.worst([0]) == 0 and cli.worst([0, 2]) == 2'
 
 # Python's own exit codes never escape (R11): argparse's 2 and an uncaught exception's 1
-# argparse exits with its own text and status 2 when its error() is not overridden; the command maps even that status to 3, so two
-# mutations (the override and the mapping) are needed to let status 2 out; with the override alone the text still leaks and the
-# usage test fails at its next line, which is the other control
+# Python's own status 2 (R11). With exit_on_error=False argparse raises ArgumentError and never calls error(); the command maps that to
+# usage_error. Status 2 gets out only when three things fail at once (the parser exits on its own, calls its own error(), and the
+# SystemExit it raises is not mapped), so the control makes all three mutations; each mutation alone is caught by the next control or
+# by the mapping behind it.
 mutate src/table_diff/cli.py \
   '            return 0 if stop.code in (0, None) else 3' \
   '            return stop.code'
+mutate src/table_diff/cli.py \
+  'allow_abbrev=False, exit_on_error=False)' \
+  'allow_abbrev=False)'
 db_control argparse-exit-2-escapes src/table_diff/cli.py \
   '    def error(self, message):
         raise UsageError' \
@@ -41,11 +45,11 @@ db_control argparse-exit-2-escapes src/table_diff/cli.py \
   "$TC::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv1]" \
   'assert process.returncode == 3, (argv, process.stderr)'
 
-db_control argparse-own-text-leaks src/table_diff/cli.py \
-  '    def error(self, message):
-        raise UsageError' \
-  '    def error(self, message):
-        super().error(message)' \
+db_control argparse-error-not-mapped-to-usage-error src/table_diff/cli.py \
+  '    except argparse.ArgumentError:
+        raise EngineError("usage", "usage_error") from None' \
+  '    except argparse.ArgumentError:
+        raise' \
   "$TC::test_argparse_misuse_is_exit_3_usage_error_and_never_python_s_exit_2[argv4]" \
   'assert process.stderr.startswith(b"table-diff: error: usage: usage_error")'
 
