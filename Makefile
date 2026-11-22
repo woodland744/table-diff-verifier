@@ -24,17 +24,25 @@ UV := uv==0.13.0
 M ?=
 HEADER_FACTS ?= $(FACTS)-stack
 REPEAT ?= 20
+# BUILD_FLAGS=--allow-dirty builds from an uncommitted tree for iteration (the compose check rejects such images).
+BUILD_FLAGS ?=
+# PYTEST_ARGS narrows `make test` to a selection while iterating (the evidence runs use none).
+PYTEST_ARGS ?=
 
 .PHONY: help build down facts check-compose check-compose-steps test test-steps test-host test-host-steps \
 	stack-work-steps oracle-check oracle-check-steps fixtures-check fixtures-check-steps readme-check readme-check-steps controls controls-steps \
-	evidence-header evidence-header-steps ci ci-steps lock vendor pytest pytest-steps py py-steps collect collect-steps
+	build-steps evidence-header evidence-header-steps ci ci-steps lock vendor pytest pytest-steps py py-steps collect collect-steps
 
 help:
 	@echo "build ci check-compose test test-host fixtures-check readme-check controls M=m1 lock vendor pytest ARGS=... down"
 
-# Images from the current clean tree, labelled with HEAD's tree hash (scripts/build_images.sh).
+# Images from the current clean tree, labelled with HEAD's tree hash and tagged with the run's own tag
+# (scripts/build_images.sh, decision 0011). Every *-steps target that starts containers depends on build-steps, which builds
+# once per run project; `make build` alone builds in a run project of its own and removes its tags again (a cache warm-up).
 build:
-	bash scripts/build_images.sh
+	$(RUN_PROJECT) build build-steps
+build-steps:
+	bash scripts/build_images.sh $(BUILD_FLAGS)
 
 # The interactive project only; run projects tear themselves down (scripts/run_project.sh).
 down:
@@ -53,58 +61,58 @@ facts:
 # dev container. The stack is removed afterwards, whatever happened.
 check-compose:
 	$(RUN_PROJECT) compose check-compose-steps
-check-compose-steps:
+check-compose-steps: build-steps
 	$(EXCLUSIVE) --starts "dev oracle postgres" check-compose -- bash scripts/check_stack.sh $(FACTS)-stack
 # pytest runs INSIDE that stack, against its postgres, and the stack is checked again afterwards
 # (scripts/check_stack.sh), so the containers that did the work are the ones judged. `make test` is this step.
-stack-work-steps:
+stack-work-steps: build-steps
 	$(EXCLUSIVE) --starts "dev oracle postgres" check-compose-and-test -- bash scripts/check_stack.sh $(FACTS)-stack \
-		env TDV_FACTS=$(FACTS)-stack python -m pytest
+		env TDV_FACTS=$(FACTS)-stack python -m pytest $(PYTEST_ARGS)
 test:
 	$(RUN_PROJECT) test test-steps
-test-steps: stack-work-steps
+test-steps: build-steps stack-work-steps
 
 # Host-side tests: they need the Docker CLI, so they cannot run in dev.
 test-host:
 	$(RUN_PROJECT) testhost test-host-steps
-test-host-steps:
+test-host-steps: build-steps
 	$(EXCLUSIVE) --starts "dev oracle postgres" test-host -- bash scripts/run_host_tests.sh
 
 # The matrix and the converted streaming cases regenerate byte-identical (the vendored hashes are pinned in pytest).
 fixtures-check:
 	$(RUN_PROJECT) fixtures fixtures-check-steps
-fixtures-check-steps:
+fixtures-check-steps: build-steps
 	$(EXCLUSIVE) fixtures-check -- $(DEV) sh -c 'python scripts/gen_matrix.py --check && python scripts/convert_streaming.py --check'
 
 # The oracle container (KTD10): isolation by content and the mount table, as composed, and the replay of every case.
 oracle-check:
 	$(RUN_PROJECT) oracle oracle-check-steps
-oracle-check-steps:
+oracle-check-steps: build-steps
 	$(EXCLUSIVE) --starts oracle oracle-check -- $(COMPOSE) run --rm --no-deps oracle
 
 # Every command the README shows, run verbatim, each exit code compared with the documented one.
 readme-check:
 	$(RUN_PROJECT) readme readme-check-steps
-readme-check-steps:
+readme-check-steps: build-steps
 	$(EXCLUSIVE) --starts "dev oracle postgres" readme-check -- bash scripts/check_readme.sh README.md
 
 # Mutation controls in a scratch clone of HEAD (scripts/m<N>_controls.sh): make controls M=m1
 controls:
 	test -n "$(M)" && [[ "$(M)" =~ ^m[1-3]$$ ]]
 	$(RUN_PROJECT) $(M) controls-steps M=$(M)
-controls-steps: facts
+controls-steps: build-steps facts
 	$(EXCLUSIVE) --starts "dev oracle postgres" $(M)-controls -- bash scripts/$(M)_controls.sh $(FACTS)
 
 evidence-header:
 	$(RUN_PROJECT) header evidence-header-steps FACTS=$(FACTS) STAMP=$(STAMP) CHECKS="$(CHECKS)"
-evidence-header-steps:
+evidence-header-steps: build-steps
 	$(EXCLUSIVE) evidence-header -- $(DEV) python scripts/evidence.py header --expect-limits 1.00 1280 \
 		--facts $(HEADER_FACTS) --out $(RAW)/header-$(STAMP).json $(CHECKS)
 
 # Local CI: each step must exit 0 before the next runs, so the header lists them as passed.
 ci:
 	$(RUN_PROJECT) ci ci-steps
-ci-steps: build
+ci-steps: build-steps
 	$(MAKE) stack-work-steps FACTS=$(FACTS)
 	$(MAKE) test-host-steps
 	$(MAKE) oracle-check-steps
@@ -127,16 +135,16 @@ lock:
 # pytest --collect-only in dev (no database), in a run project of its own: make collect ARGS="tests/x.py".
 collect:
 	$(RUN_PROJECT) collect collect-steps ARGS="$(ARGS)"
-collect-steps:
+collect-steps: build-steps
 	$(EXCLUSIVE) collect -- $(DEV) python -m pytest --collect-only -q $(ARGS)
 
 # Any pytest selection, or any Python file, in dev, against the database stack, in a run project of its own:
 #   make pytest ARGS="tests/test_roles.py -k temp"      make py ARGS="scripts/x.py"
 pytest:
 	$(RUN_PROJECT) pytest pytest-steps ARGS="$(ARGS)"
-pytest-steps:
+pytest-steps: build-steps
 	$(EXCLUSIVE) --starts "dev oracle postgres" pytest -- bash scripts/stack_run.sh python -m pytest $(ARGS)
 py:
 	$(RUN_PROJECT) py py-steps ARGS="$(ARGS)"
-py-steps:
+py-steps: build-steps
 	$(EXCLUSIVE) --starts "dev oracle postgres" py -- bash scripts/stack_run.sh python $(ARGS)

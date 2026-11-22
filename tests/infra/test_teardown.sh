@@ -55,5 +55,40 @@ else
   fail "leftover: status $status"
 fi
 
+# remove_run_images: exactly this project's three tags are removed, by name, and a bad project name or a tag that
+# stays fails. The shim keeps a set of existing refs: `image inspect` succeeds for those, `rmi` deletes one.
+cat > "$work/bin/docker" <<'SHIM'
+#!/usr/bin/env bash
+echo "$*" >> "$SHIM_CALLS"
+case "$1 $2" in
+  "image inspect") grep -qxF "$3" "$SHIM_REFS" ;;
+  "rmi "*) [ -n "${SHIM_KEEP:-}" ] && [ "$2" = "$SHIM_KEEP" ] || { grep -vxF "$2" "$SHIM_REFS" > "$SHIM_REFS.new" || true; mv "$SHIM_REFS.new" "$SHIM_REFS"; } ;;
+esac
+SHIM
+run_images() {  # run_images NAME PROJECT KEEP: prints the status; REFS holds this project's tags, another run's, and :local
+  export SHIM_CALLS="$work/$1.calls" SHIM_REFS="$work/$1.refs" SHIM_KEEP="$3"
+  local tag=run-ci-20261014t000000z-abcdef
+  printf '%s\n' dc-table-diff-verifier-{dev,oracle,secrets}:$tag dc-table-diff-verifier-{dev,oracle,secrets}:run-ci-20261014t000000z-111111 \
+    dc-table-diff-verifier-dev:local > "$SHIM_REFS"
+  : > "$SHIM_CALLS"
+  set +e
+  ( set -e; PATH="$work/bin:$PATH"; source "$repo/scripts/lib_teardown.sh"; remove_run_images "$2" "$work/$1.log" )
+  echo $?
+  set -e
+}
+mine=dc-table-diff-verifier-run-ci-20261014t000000z-abcdef
+status=$(run_images images "$mine" "")
+removed=$(grep '^rmi ' "$work/images.calls" | sort | tr '\n' ' ')
+want="rmi dc-table-diff-verifier-dev:run-ci-20261014t000000z-abcdef rmi dc-table-diff-verifier-oracle:run-ci-20261014t000000z-abcdef rmi dc-table-diff-verifier-secrets:run-ci-20261014t000000z-abcdef "
+if [ "$status" = 0 ] && [ "$removed" = "$want" ] && [ "$(wc -l < "$work/images.refs")" = 4 ] && grep -qxF dc-table-diff-verifier-dev:local "$work/images.refs"; then
+  pass "teardown removes exactly the run's three tags and leaves another run's and the shared tag"
+else
+  fail "images: status $status, removed '$removed'"
+fi
+status=$(run_images stays "$mine" "dc-table-diff-verifier-oracle:run-ci-20261014t000000z-abcdef")
+if [ "$status" = 1 ] && grep -q "is still there" "$work/stays.log"; then pass "a tag that stays fails the teardown"; else fail "stays: status $status"; fi
+status=$(run_images badname "dc-table-diff-verifier" "")
+if [ "$status" = 1 ] && ! grep -q '^rmi ' "$work/badname.calls"; then pass "a name that is not a run project removes nothing"; else fail "badname: status $status"; fi
+
 [ "$failures" = 0 ] || { echo "test_teardown: $failures failure(s)" >&2; exit 1; }
 echo "test_teardown: passed"

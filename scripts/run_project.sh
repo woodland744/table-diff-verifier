@@ -16,7 +16,8 @@
 # on the lock, so it refuses while anything of the run is alive. A project with no marker is
 # refused before any docker call. The teardown (scripts/lib_teardown.sh) stops every container of
 # the project, runs down, and fails unless no container, network or volume of it is left; its log,
-# docs/evidence/raw/teardown-<project>.log, is the teardown proof.
+# docs/evidence/raw/teardown-<project>.log, is the teardown proof. It then removes the run's own image tags
+# (dc-table-diff-verifier-<service>:run-<kind>-<stamp>-<nonce>) and nothing else.
 # Signals: make runs in its own process group in the background while this shell waits, so INT
 # and TERM reach the trap at once; the trap forwards the signal to make's group, waits for it
 # (TERM after 10 s), tears down with INT and TERM ignored, and re-raises the signal.
@@ -76,6 +77,11 @@ down() {  # down PROJECT TOKEN [external]: only a run project whose marker holds
   set -e
   tail -n 1 "$log" 2> /dev/null || true
   [ "$rc" -eq 0 ] || return 1
+  set +e
+  ( set -e; remove_run_images "$project" "$log" )
+  rc=$?
+  set -e
+  [ "$rc" -eq 0 ] || return 1
   rm -f "$markers/$project" "$markers/$project.lock"
 }
 
@@ -95,7 +101,8 @@ stamp=$(date -u +%Y%m%dt%H%M%Sz)
 nonce=$(od -An -N3 -tx1 /dev/urandom | tr -d ' \n')
 token=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
 project="$base-run-$kind-$stamp-$nonce"
-export COMPOSE_PROJECT_NAME=$project TDV_RUN_OWNER=$token
+# The run's images carry the run's own tag, so no other clone's build or teardown touches them (decision 0011).
+export COMPOSE_PROJECT_NAME=$project TDV_RUN_OWNER=$token TDV_IMAGE_TAG="run-$kind-$stamp-$nonce"
 
 status=1
 make_pid=""

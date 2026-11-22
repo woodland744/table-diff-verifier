@@ -5,7 +5,7 @@ name: dc-table-diff-verifier
 #
 # Budget (KTD2): postgres 1.00 CPU / 1024 MiB, dev 1.00 / 1280 MiB, oracle 0.20 / 256 MiB: 2.20 CPUs and 2560 MiB
 # together, within the track's 3 CPUs and 5 GiB, which scripts/check_compose.py enforces over every running
-# jobs.team=dc container. Swap is capped at the memory limit. `secrets` is a one-shot that exits before the rest runs.
+# jobs.team=dc container. Images are tagged per run (TDV_IMAGE_TAG, set by scripts/run_project.sh; decision 0011). Swap is capped at the memory limit. `secrets` is a one-shot that exits before the rest runs.
 # Only dev mounts the repo; postgres and oracle never mount its root.
 
 x-build-labels: &build-labels
@@ -33,7 +33,7 @@ services:
         UID: "${UID:-1000}"
         GID: "${GID:-1000}"
       labels: *build-labels
-    image: dc-table-diff-verifier-dev:local
+    image: dc-table-diff-verifier-dev:${TDV_IMAGE_TAG:-unset}
     profiles: [tools]
     user: "${UID:-1000}:${GID:-1000}"
     init: true
@@ -96,7 +96,7 @@ services:
         UID: "${UID:-1000}"
         GID: "${GID:-1000}"
       labels: *build-labels
-    image: dc-table-diff-verifier-secrets:local
+    image: dc-table-diff-verifier-secrets:${TDV_IMAGE_TAG:-unset}
     profiles: [tools]
     user: "${UID:-1000}:${GID:-1000}"
     cpus: 0.10
@@ -118,7 +118,7 @@ services:
         UID: "${UID:-1000}"
         GID: "${GID:-1000}"
       labels: *build-labels
-    image: dc-table-diff-verifier-oracle:local
+    image: dc-table-diff-verifier-oracle:${TDV_IMAGE_TAG:-unset}
     profiles: [tools]
     user: "${UID:-1000}:${GID:-1000}"
     init: true

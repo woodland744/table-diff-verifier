@@ -66,7 +66,7 @@ SECRETS_READERS = {"dev", "postgres"}
 # tests/infra/negative/<reason>.yaml, the fact-level ones from the stack's own facts (FACT_NEGATIVES).
 RENDERED_NEGATIVES = {"bind_outside_repo", "cap_add", "docker_socket", "host_network", "oracle_mounts",
                       "over_budget", "postgres_mounts", "privileged", "published_port_not_loopback", "repo_mount",
-                      "swap_not_capped", "unlabelled", "user_mismatch"}
+                      "shared_image_tag", "swap_not_capped", "unlabelled", "user_mismatch"}
 FACT_NEGATIVES = {"container_replaced", "dirty_tree", "stack_not_running", "stale_image_tree"}
 REQUIRED_NEGATIVES = RENDERED_NEGATIVES | FACT_NEGATIVES
 
@@ -207,6 +207,13 @@ def check_pinned_mounts(fail, name, svc, repo_root):
         fail(MOUNT_REASONS[name], f"the {name} service's mounts differ from the pinned set or its access modes")
 
 
+def run_image_tag(project):
+    """The tag a run project's built images carry (scripts/run_project.sh): run-<kind>-<stamp>-<nonce>, or None
+    for the interactive project, which has no run to own a tag."""
+    prefix = PROJECT + "-"
+    return project[len(prefix):] if str(project).startswith(prefix + "run-") else None
+
+
 def check_config(config, host, repo):
     violations = []
 
@@ -241,6 +248,10 @@ def check_config(config, host, repo):
         if name in PINNED_MOUNTS:
             check_pinned_mounts(fail, name, svc, host["repo_root"])
         if "build" in svc:
+            # Built images carry this run's tag, never one another clone's build can overwrite (decision 0011).
+            tag = str(svc.get("image", "")).rpartition(":")[2]
+            if run_image_tag(config.get("name")) is None or tag != run_image_tag(config.get("name")):
+                fail("shared_image_tag", f"{name} image {svc.get('image')} is not tagged with its run's tag")
             for image in dockerfile_unpinned(repo, svc["build"].get("dockerfile", "Dockerfile")):
                 fail("unpinned_image", f"{name} builds FROM {image}")
         elif "@sha256:" not in svc.get("image", ""):

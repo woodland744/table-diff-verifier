@@ -6,7 +6,7 @@ the tables identical. One offline Python command compares two relations of one P
 under a role that can only read.
 
 Version 0.1.0. Everything runs in Docker; the host needs only Docker, Compose and git. Run `export UID GID=$(id -g)` once in your
-shell first (bash sets `UID` without exporting it) and build the images with `make build`.
+shell first (bash sets `UID` without exporting it) and build the images with `make build` (every other `make` target builds the images it needs, tagged for its own run).
 
 ## Use
 

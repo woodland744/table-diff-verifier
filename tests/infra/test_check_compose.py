@@ -28,8 +28,8 @@ VALID = json.loads((FACTS / "compose.json").read_bytes())
 HOST = {**json.loads((FACTS / "host.json").read_bytes()), "git_dirty": False}
 ROOT = HOST["repo_root"]
 NEGATIVES = ["bind_outside_repo", "cap_add", "docker_socket", "host_network", "oracle_mounts", "over_budget",
-             "postgres_mounts", "privileged", "published_port_not_loopback", "repo_mount", "swap_not_capped",
-             "unlabelled", "user_mismatch"]
+             "postgres_mounts", "privileged", "published_port_not_loopback", "repo_mount", "shared_image_tag",
+             "swap_not_capped", "unlabelled", "user_mismatch"]
 FACT_NEGATIVES = ["container_replaced", "dirty_tree", "stack_not_running", "stale_image_tree"]
 # The live project: the interactive one, or this run's project (KTD2).
 LIVE = VALID["name"]
@@ -214,10 +214,18 @@ def all_negatives():
         "privileged": mutated(svc("dev", privileged=True)),
         "published_port_not_loopback": mutated(svc("postgres", ports=[{"target": 5432, "published": "5432", "protocol": "tcp"}])),
         "repo_mount": mutated(add_volume("postgres", ROOT, "/repo")),
+        "shared_image_tag": mutated(svc("dev", image="dc-table-diff-verifier-dev:local")),
         "swap_not_capped": mutated(svc("dev", memswap_limit=str(2 * 1280 * MIB))),
         "unlabelled": mutated(drop_labels),
         "user_mismatch": mutated(svc("dev", user="0:0")),
     }
+
+
+def test_the_live_config_tags_every_built_image_with_this_runs_tag():
+    tag = LIVE.removeprefix("dc-table-diff-verifier-")
+    assert tag.startswith("run-")
+    built = {n: s["image"] for n, s in VALID["services"].items() if "build" in s}
+    assert built == {n: f"dc-table-diff-verifier-{n}:{tag}" for n in ("dev", "oracle", "secrets")}
 
 
 def test_the_live_config_has_the_four_capped_services():
@@ -300,6 +308,10 @@ def test_the_required_negatives_are_the_rendered_overlays():
         ("swap_not_capped", lambda cfg: cfg["services"]["dev"].pop("memswap_limit")),
         ("swap_not_capped", svc("dev", memswap_limit=str(2 * 1280 * MIB))),
         ("swap_not_capped", svc("oracle", memswap_limit="-1")),
+        ("shared_image_tag", svc("dev", image="dc-table-diff-verifier-dev:local")),
+        ("shared_image_tag", svc("oracle", image="dc-table-diff-verifier-oracle:unset")),
+        ("shared_image_tag", svc("secrets", image="dc-table-diff-verifier-secrets")),
+        ("shared_image_tag", svc("dev", image="dc-table-diff-verifier-dev:run-ci-20261014t000000z-abcdef")),
         ("user_mismatch", svc("dev", user="0:0")),
         ("user_mismatch", svc("oracle", user="root")),
         ("user_mismatch", lambda cfg: cfg["services"]["dev"].pop("user")),
