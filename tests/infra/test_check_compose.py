@@ -785,15 +785,34 @@ def test_negative_control_failing_for_another_reason_fails_the_check(tmp_path):
     assert result.returncode == 1
 
 
-@pytest.mark.parametrize("name", ["dc-table-diff-verifier",
-                                  "dc-table-diff-verifier-run-ci-20261014t134129z-0a1b2c"])
-def test_interactive_and_run_project_names_pass(tmp_path, name):
+def named(name):
+    """VALID rendered as project `name`, its built images tagged for that project (as run_project.sh does)."""
     config = copy.deepcopy(VALID)
     config["name"] = name
+    tag = name.removeprefix("dc-table-diff-verifier-")
+    for service, spec in config["services"].items():
+        if "build" in spec:
+            spec["image"] = f"dc-table-diff-verifier-{service}:{tag}"
+    return config
+
+
+def test_a_run_project_name_passes_with_its_own_image_tags(tmp_path):
+    name = "dc-table-diff-verifier-run-ci-20261014t134129z-0a1b2c"
     containers = [container(service, project=name) for service in SERVICES]
-    result = run(write_facts(tmp_path, config, containers, [process_entry(c) for c in containers],
+    result = run(write_facts(tmp_path, named(name), containers, [process_entry(c) for c in containers],
                              baseline=baseline_of(containers, name)))
     assert result.returncode == 0, result.stdout
+
+
+def test_the_interactive_project_owns_no_run_tag_so_its_built_images_fail(tmp_path):
+    """Its name is valid, but a built image there would carry a shared tag: only run projects are checked as a stack."""
+    name = "dc-table-diff-verifier"
+    containers = [container(service, project=name) for service in SERVICES]
+    result = run(write_facts(tmp_path, named(name), containers, [process_entry(c) for c in containers],
+                             baseline=baseline_of(containers, name)))
+    assert result.returncode == 1
+    assert "FAIL shared_image_tag:" in result.stdout
+    assert "FAIL project_name" not in result.stdout
 
 
 def test_the_oracle_mounts_only_its_scripts_expectations_and_cases_read_only():
