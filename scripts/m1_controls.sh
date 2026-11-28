@@ -322,5 +322,19 @@ clone_control evidence-cites-an-untracked-file docs/evidence/m1.md \
   'FAIL: docs/evidence/m1.md cites a raw file that is not tracked' \
   bash tests/infra/test_evidence_files.sh
 
+# Run-tagged images (decision 0011): the compose check judges the tag, and teardown removes the run's own tags
+control image-tag-not-compared scripts/check_compose.py \
+  '            if run_image_tag(config.get("name")) is None or tag != run_image_tag(config.get("name")):' \
+  '            if False:' \
+  tests/infra/test_check_compose.py::test_the_interactive_project_owns_no_run_tag_so_its_built_images_fail \
+  'assert "FAIL shared_image_tag:" in result.stdout' \
+  "${compose_env[@]}"
+
+host_control run-tags-not-removed scripts/lib_teardown.sh \
+  '      docker rmi "$ref" >> "$log" 2>&1' \
+  '      true' \
+  'FAIL: images: status' \
+  bash tests/infra/test_teardown.sh
+
 [ "$failures" -eq 0 ] || { echo "m1_controls: $failures control(s) did not fail as required" >&2; exit 1; }
 echo "m1_controls: passed (every mutation failed its guarding test at the assertion under test)"
