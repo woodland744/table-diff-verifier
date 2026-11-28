@@ -78,7 +78,7 @@ down() {  # down PROJECT TOKEN [external]: only a run project whose marker holds
   tail -n 1 "$log" 2> /dev/null || true
   [ "$rc" -eq 0 ] || return 1
   set +e
-  ( set -e; remove_run_images "$project" "$log" )
+  ( set -e; remove_run_images "$project" "${log%.log}-images.log" )   # its own log: the teardown proof stays the last line of $log
   rc=$?
   set -e
   [ "$rc" -eq 0 ] || return 1

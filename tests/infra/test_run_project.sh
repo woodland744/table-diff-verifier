@@ -107,6 +107,8 @@ cat > "$work/bin/docker" <<'SHIM'
 #!/usr/bin/env bash
 echo "docker $*" >> "$SHIM_LOG"
 case "$*" in *" down -v "*) sleep "${SHIM_DOWN_DELAY:-0}" ;; esac
+# no image of the run exists (nothing was built), so the teardown's check for its tags finds none
+case "$*" in "image inspect "*) exit 1 ;; esac
 exit 0
 SHIM
 chmod +x "$work/bin/docker"
@@ -143,8 +145,8 @@ set -e
 project=$(project_of "$work/stub.log")
 downs=$(grep -c " down " "$work/shim.log" || true)
 if [ "$stub_status" -ne 0 ] && [[ "$project" =~ ^dc-table-diff-verifier-run-stub- ]] && [ "$downs" -eq 1 ] \
-   && grep -q -- "-p $project --profile \* down -v" "$work/shim.log"; then
-  pass "a failing run still tears down exactly its own project ($project)"
+   && grep -q -- "-p $project --profile \* down -v" "$work/shim.log" && ! grep -q "^docker rmi " "$work/shim.log"; then
+  pass "a failing run still tears down exactly its own project ($project) and removes no image it never built"
 else
   fail "stub run: exit $stub_status, project '$project', downs $downs: $(cat "$work/shim.log")"
 fi

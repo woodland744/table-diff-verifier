@@ -11,7 +11,7 @@ Replaces the shared `dc-table-diff-verifier-<service>:local` tags, which a build
    points at the cached layers, so it costs a cache lookup, not a rebuild. `make build` alone builds in a run project of its own and
    removes its tags again. `BUILD_FLAGS=--allow-dirty` builds from an uncommitted tree for iteration (the compose check rejects it).
 3. **Teardown removes only the run's tags.** `remove_run_images` (`scripts/lib_teardown.sh`), after the project's own teardown proof,
-   `docker rmi`s exactly `dc-table-diff-verifier-{dev,oracle,secrets}:<the project's tag>` and fails if one is still there. It never
+   `docker rmi`s exactly `dc-table-diff-verifier-{dev,oracle,secrets}:<the project's tag>` and fails if one is still there. It logs to `docs/evidence/raw/teardown-<project>-images.log`, so the project teardown proof stays the last line of `teardown-<project>.log`. It never
    removes by name pattern or by tree hash; an image another tag still references stays.
 4. **The compose check judges the tag.** New rendered negative `shared_image_tag`: a built service's image tag must equal the tag of
    the rendered project's name; `:local`, `:unset`, another run's tag and the interactive project all fail. The existing
