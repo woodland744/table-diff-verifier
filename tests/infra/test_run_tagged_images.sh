@@ -30,9 +30,12 @@ in_clone() {  # in_clone NAME COMMAND...: the command in clone NAME with that cl
   ( cd "$work/$name" && COMPOSE_PROJECT_NAME=${!project} TDV_IMAGE_TAG=${!tag} TDV_RUN_OWNER=$(printf '%032d' "$$") "$@" )
 }
 build() { in_clone "$1" bash scripts/build_images.sh > "$work/build-$1-$2.log" 2>&1; }
-build_under() {  # build_under CLONE TAG-OWNER: CLONE builds with TAG-OWNER's tag (the forced shared tag)
-  local project=project_$1 tag=tag_$2
-  ( cd "$work/$1" && COMPOSE_PROJECT_NAME=${!project} TDV_IMAGE_TAG=${!tag} bash scripts/build_images.sh > "$work/build-$1-under-$2.log" 2>&1 )
+build_under() {  # build_under CLONE TAG-OWNER: CLONE builds under TAG-OWNER's tag, as every clone did with the shared :local tag
+  # (compose directly: scripts/build_images.sh skips a tag that already exists, which is the point of the run tag)
+  local project=project_$1 tag=tag_$2 tree
+  tree=$(git -C "$work/$1" rev-parse 'HEAD^{tree}')
+  ( cd "$work/$1" && COMPOSE_PROJECT_NAME=${!project} TDV_IMAGE_TAG=${!tag} TDV_TREE=$tree \
+      docker compose --profile '*' build > "$work/build-$1-under-$2.log" 2>&1 )
 }
 checks=0
 check() {  # check NAME: the compose check of NAME's running stack; output in $work/check-N.log, status returned
