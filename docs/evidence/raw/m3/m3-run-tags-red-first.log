@@ -1,0 +1,39 @@
+# red-first for decision 0011: the new tests against the pre-change scripts/check_compose.py and scripts/lib_teardown.sh (3ed7490) in clone /work/projects/tdv-m3red2-clone-20261210T195423Z at 6e6ebae
+## test_teardown.sh
+ok: a running one-off is stopped before down, and a clean project passes
+ok: a network left after down fails the teardown
+tests/infra/test_teardown.sh: line 75: remove_run_images: command not found
+exit 1
+## make test PYTEST_ARGS=tests/infra/test_check_compose.py (exit 2; the old checker fails its own check of the new compose.yaml, so pytest never starts)
+
+
+ dev  Built
+ oracle  Built
+ secrets  Built
+bash scripts/run_exclusive.sh --starts "dev oracle postgres" check-compose-and-test -- bash scripts/check_stack.sh docs/evidence/raw/facts-20261210T195427Z-stack \
+	env TDV_FACTS=docs/evidence/raw/facts-20261210T195427Z-stack python -m pytest tests/infra/test_check_compose.py -q
+negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+negative privileged: failed as expected (dev privileged: True)
+negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+negative shared_image_tag: NOT rejected for shared_image_tag (got nothing)
+negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+negative unlabelled: failed as expected (service dev)
+negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+negative container_replaced: failed as expected
+negative dirty_tree: failed as expected
+negative stack_not_running: failed as expected
+negative stale_image_tree: failed as expected
+check_compose: failed
+budget: 2.20 CPUs and 2560 MiB with the start (budget 3.00 CPUs, 5120 MiB)
+log: /work/projects/tdv-m3red2-clone-20261210T195423Z/docs/evidence/raw/check-compose-and-test-20261210T195428Z.log
+exit: 1
+make[1]: *** [Makefile:69: stack-work-steps] Error 1
+make[1]: Leaving directory '/work/projects/tdv-m3red2-clone-20261210T195423Z'
+run_project: tearing down dc-table-diff-verifier-run-test-20261210t195427z-5e97a8
+teardown: project dc-table-diff-verifier-run-test-20261210t195427z-5e97a8 has no containers, networks or volumes left
+scripts/run_project.sh: line 81: remove_run_images: command not found
+run_project: dc-table-diff-verifier-run-test-20261210t195427z-5e97a8 torn down (exit 1); run exit 2
+make: *** [Makefile:72: test] Error 2
