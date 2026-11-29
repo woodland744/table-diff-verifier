@@ -27,7 +27,7 @@ tool=$(basename "$0")
 echo "$tool $*" >> "$SHIM_LOG"
 if [[ "$tool $*" =~ $SHIM_FAIL ]]; then exit 1; fi
 case "$tool $*" in
-  "docker image inspect"*) exit 1 ;;   # no image of the run exists, so the teardown's tag removal has nothing to do
+  "docker image inspect dc-table-diff-verifier-"*) exit 1 ;;   # no image of the run exists, so the teardown's tag removal has nothing to do
   "git rev-parse"*|*" rev-parse HEAD") echo 0123456789abcdef0123456789abcdef01234567 ;;
   "docker compose"*"config --format json"*)
     printf '{\n  "services": {\n    "dev": {\n      "cpus": 1,\n      "mem_limit": "1342177280"\n    }\n  }\n}\n' ;;
