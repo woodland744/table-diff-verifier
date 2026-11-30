@@ -323,6 +323,7 @@ clone_control evidence-cites-an-untracked-file docs/evidence/m1.md \
   bash tests/infra/test_evidence_files.sh
 
 # Run-tagged images (decision 0011): the compose check judges the tag, and teardown removes the run's own tags
+# (clone_control, not host_control: test_teardown.sh loads scripts/lib_teardown.sh from the clone it runs in)
 control image-tag-not-compared scripts/check_compose.py \
   '            if run_image_tag(config.get("name")) is None or tag != run_image_tag(config.get("name")):' \
   '            if False:' \
@@ -330,7 +331,7 @@ control image-tag-not-compared scripts/check_compose.py \
   'assert "FAIL shared_image_tag:" in result.stdout' \
   "${compose_env[@]}"
 
-host_control run-tags-not-removed scripts/lib_teardown.sh \
+clone_control run-tags-not-removed scripts/lib_teardown.sh \
   '      docker rmi "$ref" >> "$log" 2>&1' \
   '      true' \
   'FAIL: images: status' \
