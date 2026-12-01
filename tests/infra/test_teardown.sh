@@ -78,7 +78,7 @@ run_images() {  # run_images NAME PROJECT KEEP: prints the status; REFS holds th
 }
 mine=dc-table-diff-verifier-run-ci-20261014t000000z-abcdef
 status=$(run_images images "$mine" "")
-removed=$(grep '^rmi ' "$work/images.calls" | sort | tr '\n' ' ')
+removed=$(grep '^rmi ' "$work/images.calls" | sort | tr '\n' ' ' || true)
 want="rmi dc-table-diff-verifier-dev:run-ci-20261014t000000z-abcdef rmi dc-table-diff-verifier-oracle:run-ci-20261014t000000z-abcdef rmi dc-table-diff-verifier-secrets:run-ci-20261014t000000z-abcdef "
 if [ "$status" = 0 ] && [ "$removed" = "$want" ] && [ "$(wc -l < "$work/images.refs")" = 4 ] && grep -qxF dc-table-diff-verifier-dev:local "$work/images.refs"; then
   pass "teardown removes exactly the run's three tags and leaves another run's and the shared tag"
