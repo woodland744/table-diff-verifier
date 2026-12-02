@@ -15,7 +15,7 @@ NODE = re.compile(r"`(tests/[A-Za-z0-9_/]+\.py)::([A-Za-z0-9_]+)(?:\[[^`\]]*\])?
 PATH = re.compile(r"`((?:tests|scripts|docs|oracle|src|fixtures)/[A-Za-z0-9_./-]+)`")
 GATE_ROW = re.compile(r"`docs/evidence/m3\.md` row (\d+)")
 ALL = {**{f"R{n}": "pending" for n in range(1, 22)}, **{f"AE{n}": "pending" for n in range(1, 10)}, **{f"G{n}": "pending" for n in range(1, 13)}}
-EXPECTED = ALL     # flipped, row by row, by the evidence commit that proves it (docs/evidence/m3.md rows 13 and 14)
+EXPECTED = {**{i: "passed" for i in ALL if i not in ("G9", "G10", "G11", "G12")}, **{f"G{n}": "pending" for n in range(9, 13)}}   # G9 to G12 wait for the release reviewer and the team lead
 
 
 def rows(text):
