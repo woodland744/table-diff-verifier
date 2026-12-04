@@ -6,7 +6,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 DOC = REPO / "docs" / "evidence" / "m3.md"
 ROW = re.compile(r"^\| (\d+) \| .*? \| \*\*(passed|failed|pending)\*\*", re.MULTILINE)
-EXPECTED = {**{n: "passed" for n in range(1, 14)}, 14: "pending"}     # row 14 is flipped by the commit that records the closing runs
+EXPECTED = {n: "passed" for n in range(1, 15)}
 
 
 def statuses(text):
