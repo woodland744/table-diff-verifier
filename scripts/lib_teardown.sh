@@ -9,7 +9,7 @@ teardown_project() {  # teardown_project PROJECT REPO LOG
     # shellcheck disable=SC2086
     docker stop -t 10 $ids >> "$log" 2>&1
   fi
-  docker compose --project-directory "$repo" -f "$repo/compose.yaml" -p "$project" --profile '*' \
+  TDV_IMAGE_TAG=${TDV_IMAGE_TAG:-render-only} docker compose --project-directory "$repo" -f "$repo/compose.yaml" -p "$project" --profile '*' \
     down -v --remove-orphans --timeout 30 >> "$log" 2>&1
   left=$(docker ps -aq --filter "label=com.docker.compose.project=$project")
   left+=$(docker network ls -q --filter "label=com.docker.compose.project=$project")

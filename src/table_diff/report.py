@@ -94,6 +94,7 @@ def build(record, before, after, key, exclude, show_values, cap):
     examples = record["examples"]
     if examples is not None and not show_values:
         examples = {k: v for k, v in examples.items() if k != "changed_values"}
+    examples, null_key_cut = trim_null_key_examples(record["rows"], examples, cap)
     built = {
         "diff_version": DIFF_VERSION, "tool_version": __version__, "outcome": record["outcome"], "exit_code": record["exit"],
         "complete": record["complete"], "timed_out": record["timed_out"], "values_shown": bool(show_values),
@@ -101,17 +102,33 @@ def build(record, before, after, key, exclude, show_values, cap):
         "key": record["key"] if record["key"] is not None else sorted(key),
         "excluded": record["excluded"] if record["excluded"] is not None else sorted(set(exclude)),
         "schema": record["schema"], "columns": record["columns"], "rows": record["rows"], "changed": record["changed"],
-        "not_compared": record["not_compared"], "examples": examples, "notices": truncation_notices(record["rows"], record["changed"], examples),
+        "not_compared": record["not_compared"], "examples": examples,
+        "notices": truncation_notices(record["rows"], record["changed"], examples, null_key_cut),
     }
     validate(built)
     return built
 
 
-def truncation_notices(rows, changed, examples):
+def trim_null_key_examples(rows, examples, cap):
+    """(examples, the null-key kinds the cap cut). The count of a null-key kind is of rows, but its list holds distinct key tuples, so
+    a short list proves nothing. The engine reads one tuple more than the cap for these kinds: a list over the cap was cut, and is
+    trimmed here; with a cap of 0 nothing is read, so any null-key row means a cut."""
+    if rows is None or examples is None:
+        return examples, set()
+    trimmed, cut = dict(examples), set()
+    for kind in ("null_key_before", "null_key_after"):
+        if len(examples[kind]) > cap or (cap == 0 and COUNT_OF[kind](rows) > 0):
+            cut.add(kind)
+            trimmed[kind] = examples[kind][:cap]
+    return trimmed, cut
+
+
+def truncation_notices(rows, changed, examples, null_key_cut=frozenset()):
     """One notice for each list of examples shorter than the count it samples: the cap cut it (`--max-examples 0` cuts all)."""
     if rows is None or examples is None:
         return []
-    notices = [{"code": "examples_truncated", "kind": kind} for kind in KINDS if len(examples[kind]) < COUNT_OF[kind](rows)]
+    notices = [{"code": "examples_truncated", "kind": kind} for kind in KINDS
+               if (kind in null_key_cut if kind.startswith("null_key") else len(examples[kind]) < COUNT_OF[kind](rows))]
     notices += [{"code": "examples_truncated", "kind": "changed", "column": column}
                 for column, count in sorted(changed.items()) if len(examples["changed"].get(column, [])) < count]
     return notices

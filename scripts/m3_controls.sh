@@ -108,12 +108,41 @@ db_control error-echoes-the-command-line src/table_diff/cli.py \
   "$TK::test_an_error_names_the_role_and_the_rule_and_never_a_value_a_name_or_a_setting[unknown before]" \
   'assert MARK.lower() not in text.lower(), (label, text)'
 
+# The report is returned without its schema check and with the exception text added, so the test's own assertion on the error
+# object is what fails (a schema check that raised inside error_report would fail the test before it, P2-4 of the M3 review).
 db_control error-report-carries-the-exception-text src/table_diff/report.py \
-  '        error["exception_type"] = exception_type' \
-  '        error["exception_type"] = exception_type
-        error["detail"] = exception_type' \
+  '    validate(built)
+    return built
+
+
+def validate(built):' \
+  '    if exception_type is not None:
+        error["detail"] = exception_type
+    return built
+
+
+def validate(built):' \
   "$TR::test_the_error_report_carries_a_role_and_a_code_and_nothing_else" \
-  'internal = report.error_report("internal", "internal_error", "ValueError")'
+  'assert internal["error"] == {"role": "internal", "code": "internal_error", "exception_type": "ValueError"}'
+
+# A null-key list holds distinct tuples while its count is of rows: a short list is not a cut (P2-1 of the M3 review)
+db_control null-key-notice-from-the-row-count src/table_diff/report.py \
+  '               if (kind in null_key_cut if kind.startswith("null_key") else len(examples[kind]) < COUNT_OF[kind](rows))]' \
+  '               if len(examples[kind]) < COUNT_OF[kind](rows)]' \
+  "$TR::test_null_key_examples_list_distinct_key_tuples_so_two_null_key_rows_with_one_tuple_are_not_a_cut" \
+  'assert make(whole)["notices"] == []'
+
+# The command's passfile holds diff_reader only (decision 0010): the tool reading the tests' passfile would log in as fixture_loader
+db_control passfile-holds-diff_reader-only src/table_diff/__main__.py \
+  'from table_diff.cli import main
+' \
+  'import os
+
+os.environ["PGPASSFILE"] = "/run/pgpass/pgpass"
+from table_diff.cli import main
+' \
+  "tests/test_cli.py::test_the_command_reads_the_passfile_of_diff_reader_only" \
+  'assert process.returncode == 3 and as_json(process)["error"]["code"] == "connection_failed"'
 
 # The tested walkthrough and the README: a changed example must be found, in both directions
 clone_control walkthrough-output-differs-from-its-example docs/examples/retro-correction.txt \

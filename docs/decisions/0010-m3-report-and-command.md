@@ -69,3 +69,10 @@ Decisions the plan (KTD8, KTD9) left open, taken while building `src/table_diff/
     named assertion.
 18. **Not done, and why.** Truncating very long keys or values in a report is not done: a 100 MB text key would be printed whole. It is
     on `docs/v0.1.1.md`; the tested size is about rows, not row width.
+
+## Round 1 of the M3 review (P2-1)
+
+A null-key list holds distinct key tuples (`SELECT DISTINCT`), while `null_key_rows` counts rows, so comparing their lengths gave a false
+`examples_truncated` for two NULL-key rows with one tuple. The engine now reads one tuple more than the cap for the null-key kinds only;
+`report.build` trims the list to the cap and adds the notice exactly when the list was over the cap (or the cap is 0 and the side has null-key
+rows). The engine's record therefore holds up to cap + 1 entries for a null-key kind; the report never does. `docs/report-format.md` says so.

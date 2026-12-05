@@ -33,7 +33,7 @@ services:
         UID: "${UID:-1000}"
         GID: "${GID:-1000}"
       labels: *build-labels
-    image: dc-table-diff-verifier-dev:${TDV_IMAGE_TAG:-unset}
+    image: dc-table-diff-verifier-dev:${TDV_IMAGE_TAG:?run through make (scripts/run_project.sh sets the run's image tag)}
     profiles: [tools]
     user: "${UID:-1000}:${GID:-1000}"
     init: true
@@ -96,7 +96,7 @@ services:
         UID: "${UID:-1000}"
         GID: "${GID:-1000}"
       labels: *build-labels
-    image: dc-table-diff-verifier-secrets:${TDV_IMAGE_TAG:-unset}
+    image: dc-table-diff-verifier-secrets:${TDV_IMAGE_TAG:?run through make (scripts/run_project.sh sets the run's image tag)}
     profiles: [tools]
     user: "${UID:-1000}:${GID:-1000}"
     cpus: 0.10
@@ -118,7 +118,7 @@ services:
         UID: "${UID:-1000}"
         GID: "${GID:-1000}"
       labels: *build-labels
-    image: dc-table-diff-verifier-oracle:${TDV_IMAGE_TAG:-unset}
+    image: dc-table-diff-verifier-oracle:${TDV_IMAGE_TAG:?run through make (scripts/run_project.sh sets the run's image tag)}
     profiles: [tools]
     user: "${UID:-1000}:${GID:-1000}"
     init: true

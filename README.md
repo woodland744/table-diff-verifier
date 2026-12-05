@@ -323,12 +323,12 @@ The commands below are run verbatim by `scripts/check_readme.sh` (`make readme-c
 written after `# exit`. The walkthrough loads fixture cases, runs the command on them and compares every output above with the files in
 `docs/examples/` (a test checks that this README shows those files verbatim):
 
-    $ docker compose run --rm --no-deps dev python scripts/load_fixtures.py --list # exit 0
+    $ bash scripts/stack_run.sh python scripts/load_fixtures.py --list # exit 0
     $ bash scripts/stack_run.sh python scripts/walkthrough.py # exit 0
     $ make down # exit 0
 
-`docker compose run` leaves the project's network and its secrets volume behind; `make down` removes them (and the database volume, if
-a test run left one). Other targets: `make ci` (everything), `make test`, `make test-host`, `make controls M=m1|m2|m3`, `make oracle-check`,
+`make down` removes the interactive project's network and volumes (and the database volume, if a test run left one); no command here starts a
+bare `docker compose`, because the images are tagged per run and compose.yaml refuses to render without the run's tag. Other targets: `make ci` (everything), `make test`, `make test-host`, `make controls M=m1|m2|m3`, `make oracle-check`,
 `make fixtures-check`, `make pytest ARGS=...`, `make py ARGS=...`.
 
 ## Layout

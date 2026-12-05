@@ -31,7 +31,7 @@ the same dict. Every report is validated against the schema before it is written
 | `rows` | exact counts: `before`, `after`, `paired`, `only_before`, `only_after`, `unchanged`, `changed`, and per side `duplicate_keys`, `duplicate_rows`, `withheld_by_other_side`, `null_key_rows`; null when not computed |
 | `changed` | per compared column, the number of paired rows whose value changed |
 | `not_compared` | each item has a `code` and, as the code says, a `column`, a `side` or a `class` |
-| `examples` | `only_before`, `only_after`, `duplicate_before`, `duplicate_after`, `null_key_before`, `null_key_after` (lists of keys) and `changed` (per column, a list of keys), in key order, up to the cap; `changed_values` (per column: `key`, `before`, `after`) only with `--show-values`; null when not computed |
+| `examples` | `only_before`, `only_after`, `duplicate_before`, `duplicate_after`, `null_key_before`, `null_key_after` (lists of keys) and `changed` (per column, a list of keys), in key order, up to the cap (a null-key list holds distinct key tuples, while `null_key_rows` counts rows); `changed_values` (per column: `key`, `before`, `after`) only with `--show-values`; null when not computed |
 | `notices` | `examples_truncated` with a `kind` (and a `column`) for each list the cap cut: the count is still exact |
 | `values_shown` | true only when `--show-values` was given |
 

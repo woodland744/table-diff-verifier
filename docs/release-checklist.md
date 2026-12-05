@@ -44,7 +44,7 @@ each direction); a gate row (G) cites an evidence row of `docs/evidence/m3.md` a
 | G5 | The tested size is measured and stated | `docs/evidence/m3.md` row 5 | **passed** |
 | G6 | The README check passes, walkthrough included | `docs/evidence/m3.md` row 6 | **passed** |
 | G7 | The m3 controls fail at their assertions | `docs/evidence/m3.md` row 9 | **passed** |
-| G8 | `make ci` passes on a fresh clone of the implementer's evidence commit | `docs/evidence/m3.md` row 12 | **passed** |
+| G8 | `make ci` passes on a fresh clone of the implementer's evidence commit | `docs/evidence/m3.md` row 14 | **passed** |
 | G9 | `make ci` passes on the reviewer's fresh clone | the release reviewer | **pending** |
 | G10 | The release review finds nothing open | the release reviewer | **pending** |
 | G11 | The branch is merged to local master, with no tag, remote or push | the team lead | **pending** |

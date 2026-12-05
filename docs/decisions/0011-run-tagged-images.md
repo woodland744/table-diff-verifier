@@ -5,7 +5,7 @@ Replaces the shared `dc-table-diff-verifier-<service>:local` tags, which a build
 
 1. **The tag is the run's.** `scripts/run_project.sh` exports `TDV_IMAGE_TAG=run-<kind>-<stamp>-<nonce>`, the project name without
    its `dc-table-diff-verifier-` prefix; `compose.yaml` tags `dev`, `oracle` and `secrets` `dc-table-diff-verifier-<service>:${TDV_IMAGE_TAG:-unset}`.
-   `unset` exists only so `make down` can render the file; the compose check rejects it.
+   The tag is required: `compose.yaml` renders only with `TDV_IMAGE_TAG` set (`${TDV_IMAGE_TAG:?...}`), so a bare `docker compose run` can never build or reuse a tag shared between clones (M3 review round 1, P2-2; the earlier `:-unset` fallback did exactly that). `make down` and `teardown_project` pass the render-only tag `render-only` when no run tag is set; the compose check rejects it.
 2. **Every run builds its own images.** `build-steps` (`scripts/build_images.sh`, which refuses a tag that is not a run tag) is a
    prerequisite of every target that starts containers and builds once per run project (it skips when all three tags exist). The tag
    points at the cached layers, so it costs a cache lookup, not a rebuild. `make build` alone builds in a run project of its own and
@@ -20,3 +20,9 @@ Replaces the shared `dc-table-diff-verifier-<service>:local` tags, which a build
    stack's check passes while the other clone's images exist; the budget fits one stack at a time, so the second clone's stack starts
    after the first is judged), and a negative control that builds the second clone under the first one's tag, after which the
    first's check fails with `stale_image_tree`.
+
+6. **Round 1 of the M3 review (P2-3, P3-5).** The two-clone test no longer removes an image by ID unconditionally: the ID is shared with other
+   clones' tags at the same commit, so it is removed only when no tag points at it. In the negative control, `stale_image_tree` fires
+   because the running container's image ID is no longer among the images the check inspects by tag (the tag now points at B's image),
+   which is the same rule and message as a label mismatch; the test now asserts that B's build moved A's tag to B's tree, so the
+   control is known to have done what it claims. README commands go through `make` or `scripts/stack_run.sh`, never a bare compose.

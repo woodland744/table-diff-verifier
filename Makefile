@@ -46,7 +46,7 @@ build-steps:
 
 # The interactive project only; run projects tear themselves down (scripts/run_project.sh).
 down:
-	$(COMPOSE) --profile '*' down -v --remove-orphans
+	TDV_IMAGE_TAG=render-only $(COMPOSE) --profile '*' down -v --remove-orphans
 
 # Vendor the streaming fixtures read-only from the released repo: make vendor TDV_RELEASES=/path/to/Releases/DC
 vendor:

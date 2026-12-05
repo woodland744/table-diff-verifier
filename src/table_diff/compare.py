@@ -285,12 +285,13 @@ class Plan:
             texts=texts, vb=before_value, va=after_value, order=order, source=source)
 
     def example_statement(self, counts, changed, show_values):
-        """Every kind of example that has rows, from one WITH clause and one pass: [(statement, branch count)] or None."""
+        """Every kind of example that has rows, from one WITH clause and one pass: (statement, the kind of each branch) or None."""
         n = len(self.key)
-        sections = []
+        sections, kinds = [], []
 
         def add(kind, column, source, order, texts, values=None):
             sections.append(self.section(len(sections), kind, column, source, order, texts, values))
+            kinds.append(kind)
 
         for side, other, prefix in (("before", "ak", "bk"), ("after", "bk", "ak")):
             if counts[named("only", side)]:
@@ -312,7 +313,7 @@ class Plan:
         if not sections:
             return None
         statement = sql.SQL("{with_clause} {branches} ORDER BY s, r").format(with_clause=self.with_clause(), branches=join(sections, " UNION ALL "))
-        return statement, len(sections)
+        return statement, kinds
 
 
 def not_compared_items(classes, counts):
@@ -389,9 +390,11 @@ def read_examples(session, plan, counts, changed, cap, show_values):
     values = {}
     built = plan.example_statement(counts, changed, show_values) if cap > 0 else None
     if built:
-        statement, branches = built
+        statement, kinds = built
         key_count = len(plan.key)
-        for row in session.run(statement, [cap] * branches, label="examples"):
+        # a null-key list holds distinct tuples, not rows: one more than the cap lets the report tell a cut from a whole list
+        limits = [cap + 1 if kind.startswith("null_key") else cap for kind in kinds]
+        for row in session.run(statement, limits, label="examples"):
             kind, column, key = row[1], row[2], list(row[3:3 + key_count])
             if kind == "changed":
                 examples["changed"][column].append(key)
