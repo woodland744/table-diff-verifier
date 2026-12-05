@@ -193,8 +193,8 @@ db_control counts-dropped-when-the-examples-time-out src/table_diff/compare.py \
   'assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)'
 
 db_control examples-read-by-more-than-one-statement src/table_diff/compare.py \
-  '        for row in session.run(statement, [cap] * branches, label="examples"):' \
-  '        for row in session.run(statement, [cap] * branches, label="examples") + session.run(statement, [cap] * branches, label="examples"):' \
+  '        for row in session.run(statement, limits, label="examples"):' \
+  '        for row in session.run(statement, limits, label="examples") + session.run(statement, limits, label="examples"):' \
   tests/test_consistency.py::test_the_examples_of_every_kind_come_from_one_statement_and_nothing_is_run_for_a_kind_with_no_rows \
   'assert labels == ["totals", "totals", "counts", "examples"]'
 
