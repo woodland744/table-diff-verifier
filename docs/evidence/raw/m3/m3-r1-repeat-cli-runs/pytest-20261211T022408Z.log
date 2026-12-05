@@ -1,0 +1,32 @@
+ Network dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261211t022407z-1419fe-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace
+configfile: pyproject.toml
+collected 110 items
+
+tests/test_cli.py .....................................                  [ 33%]
+tests/test_cli_adversarial.py ...................                        [ 50%]
+tests/test_canary.py ....................                                [ 69%]
+tests/test_report.py ..................................                  [100%]
+
+======================== 110 passed in 84.15s (0:01:24) ========================

@@ -1,0 +1,6 @@
+ Volume "dc-table-diff-verifier-run-ci-20261211t004540z-b69dc5_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261211t004540z-b69dc5_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261211t004540z-b69dc5_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261211t004540z-b69dc5_secrets"  Created
+gen_matrix: no drift (312 cases)
+convert_streaming: no drift (3 cases)
