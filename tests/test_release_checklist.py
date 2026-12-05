@@ -56,8 +56,7 @@ def test_every_named_test_and_file_exists():
 
 
 def test_a_gate_row_has_the_status_of_the_evidence_row_it_cites():
-    if not EVIDENCE.is_file():
-        return
+    assert EVIDENCE.is_file()
     evidence = {int(n): s for n, s in EVIDENCE_ROW.findall(EVIDENCE.read_bytes().decode("utf-8"))}
     cited = 0
     for identifier, (_, proof, status) in rows(DOC.read_bytes().decode("utf-8")).items():

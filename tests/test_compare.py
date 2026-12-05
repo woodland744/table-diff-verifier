@@ -135,6 +135,15 @@ def test_null_keys_on_both_sides_are_counted_listed_and_never_paired_with_each_o
     assert record["examples"]["null_key_before"] == [[None]] and (record["outcome"], record["exit"]) == ("incomplete", 2)
 
 
+def test_null_key_examples_hold_one_more_than_the_cap_so_the_report_can_tell_a_cut_from_a_whole_list():
+    """P2-1: three distinct null-key tuples with a cap of 2 give 3 listed (the report trims to 2 and says so); one tuple on two rows gives 1."""
+    case = make_case("eng-nullkeys-cap", ([("a", INT), ("b", INT), ("v", TEXT)], [[None, 1, "x"], [None, 2, "x"], [None, 3, "x"]]),
+                     ([("a", INT), ("b", INT), ("v", TEXT)], [[None, 1, "x"], [None, 1, "y"]]), ["a", "b"])
+    record = run(case, max_examples=2)
+    assert record["rows"]["null_key_rows"] == {"before": 3, "after": 2}
+    assert len(record["examples"]["null_key_before"]) == 3 and len(record["examples"]["null_key_after"]) == 1
+
+
 def test_a_column_that_is_null_on_both_sides_is_unchanged():
     record = go(case_of("eng-nullval", [[1, None], [2, "x"]], [[1, None], [2, "x"]]))
     assert record["changed"] == {"v": 0} and record["outcome"] == "identical"

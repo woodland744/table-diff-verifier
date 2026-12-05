@@ -52,3 +52,9 @@ def test_the_checked_commands_include_the_walkthrough_and_every_command_has_its_
     commands = [l.strip() for l in README.split("\n") if l.strip().startswith("$ ")]
     assert any("scripts/walkthrough.py" in c for c in commands)
     assert all(re.search(r" # exit [0-9]+$", c) for c in commands)
+
+
+def test_no_checked_command_runs_docker_compose_bare():
+    """P2-2: a bare `docker compose run` would build or reuse a tag shared between clones; the commands go through make or stack_run.sh."""
+    commands = [line.strip() for line in (REPO / "README.md").read_bytes().decode("utf-8").split("\n") if line.strip().startswith("$ ")]
+    assert commands and not [c for c in commands if "docker compose" in c], commands

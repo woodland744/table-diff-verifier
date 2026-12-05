@@ -137,6 +137,21 @@ def test_a_list_shorter_than_its_count_gets_a_notice_and_a_complete_one_does_not
     assert make(whole)["notices"] == []
 
 
+def test_null_key_examples_list_distinct_key_tuples_so_two_null_key_rows_with_one_tuple_are_not_a_cut():
+    """P2-1: the count is of rows, the list is of distinct tuples; a notice needs a real cut by the cap."""
+    rows = {**a_record()["rows"], "before": 3, "null_key_rows": {"before": 2, "after": 0}}
+    whole = a_record(rows=rows, examples={**a_record()["examples"], "null_key_before": [[None]]})
+    assert make(whole)["notices"] == []
+    over = a_record(rows=rows, examples={**a_record()["examples"], "null_key_before": [[None, "a"], [None, "b"]]})
+    built = make(over, cap=1)
+    assert built["notices"] == [{"code": "examples_truncated", "kind": "null_key_before"}]
+    assert built["examples"]["null_key_before"] == [[None, "a"]]
+    exact = a_record(rows=rows, examples={**a_record()["examples"], "null_key_before": [[None, "a"]]})
+    assert make(exact, cap=1)["notices"] == []
+    none = a_record(rows=rows, examples={**a_record()["examples"], "null_key_before": []})
+    assert make(none, cap=0)["notices"] == [{"code": "examples_truncated", "kind": "null_key_before"}]
+
+
 def test_an_unfinished_record_keeps_its_nulls_and_validates():
     record = {"outcome": "incomplete", "exit": 2, "complete": False, "timed_out": True, "key": None, "excluded": None, "schema": None,
               "columns": None, "rows": None, "changed": None, "not_compared": [{"code": "timed_out"}], "examples": None}
@@ -162,8 +177,8 @@ def test_the_error_report_carries_a_role_and_a_code_and_nothing_else():
     jsonschema.validate(built, SCHEMA)
     assert built["error"] == {"role": "connection", "code": "connection_failed"} and built["exit_code"] == 3 and built["outcome"] == "error"
     internal = report.error_report("internal", "internal_error", "ValueError")
+    assert internal["error"] == {"role": "internal", "code": "internal_error", "exception_type": "ValueError"}
     jsonschema.validate(internal, SCHEMA)
-    assert internal["error"]["exception_type"] == "ValueError"
     with pytest.raises(jsonschema.ValidationError):
         report.validate(report.error_report("internal", "internal_error", "not a type name; rm -rf"))
 

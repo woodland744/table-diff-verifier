@@ -80,6 +80,17 @@ tree_b=$(git -C "$work/b" rev-parse 'HEAD^{tree}')
 new_run a
 new_run b
 
+# 0. The file renders only under a run's tag (P2-2): a bare `docker compose` command cannot build or reuse a shared tag.
+rendered=$work/render.log
+if ( cd "$repo" && env -u TDV_IMAGE_TAG docker compose --profile '*' config > "$rendered" 2>&1 ); then
+  fail "compose.yaml renders without TDV_IMAGE_TAG"
+elif grep -q "TDV_IMAGE_TAG" "$rendered"; then
+  pass "compose.yaml refuses to render without TDV_IMAGE_TAG"
+else
+  fail "the render failed, but not for the missing tag: $(tail -n 3 "$rendered" | tr '\n' ';')"
+fi
+if ( cd "$repo" && TDV_IMAGE_TAG=render-only docker compose --profile '*' config > "$rendered" 2>&1 ); then pass "compose.yaml renders with a render-only tag"; else fail "a render-only tag does not render"; fi
+
 # 1. A builds and runs; B builds while A runs; both tag sets exist; each image carries its own clone's tree.
 build a 1
 stack_up a
@@ -104,6 +115,7 @@ build a 2
 stack_up a
 old_id=$(docker image inspect -f '{{.Id}}' "dc-table-diff-verifier-dev:$tag_a")
 build_under b a
+if [ "$(label "$tag_a")" = "$tree_b" ]; then pass "B's build under A's tag retagged A's tag to B's tree"; else fail "A's tag was not retagged to B's tree: $(label "$tag_a")"; fi
 if check a; then
   fail "A's check passed although another clone retagged A's images"
 elif grep -q "FAIL stale_image_tree" "$last"; then
@@ -112,7 +124,8 @@ else
   fail "A's check failed, but not for stale_image_tree: $(tail -n 5 "$last" | tr '\n' ';')"
 fi
 stack_down a
-docker rmi "$old_id" > /dev/null 2>&1 || true   # the image A built, left untagged by B's build; kept if anything else uses it
+# the image A built, left untagged by B's build: removed by ID only when no tag of any clone points at it (a shared ID is another run's)
+if [ -z "$(docker image inspect -f '{{join .RepoTags ","}}' "$old_id" 2> /dev/null || true)" ]; then docker rmi "$old_id" > /dev/null 2>&1 || true; fi
 if [ -z "$(tags_of "$tag_a")" ]; then pass "the control's tags are removed"; else fail "control tags left: $(tags_of "$tag_a")"; fi
 
 [ "$failures" = 0 ] || { echo "test_run_tagged_images: $failures failure(s)" >&2; exit 1; }
