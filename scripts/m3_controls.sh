@@ -132,6 +132,18 @@ db_control null-key-notice-from-the-row-count src/table_diff/report.py \
   "$TR::test_null_key_examples_list_distinct_key_tuples_so_two_null_key_rows_with_one_tuple_are_not_a_cut" \
   'assert make(whole)["notices"] == []'
 
+# The engine half of the same rule: without the extra tuple a cut null-key list cannot be told from a whole one
+db_control null-key-limit-is-the-cap src/table_diff/compare.py \
+  '        limits = [cap + 1 if kind.startswith("null_key") else cap for kind in kinds]' \
+  '        limits = [cap for kind in kinds]' \
+  "tests/test_compare.py::test_null_key_examples_hold_one_more_than_the_cap_so_the_report_can_tell_a_cut_from_a_whole_list" \
+  'assert len(record["examples"]["null_key_before"]) == 3 and len(record["examples"]["null_key_after"]) == 1'
+db_control null-key-cut-lost-through-the-command src/table_diff/compare.py \
+  '        limits = [cap + 1 if kind.startswith("null_key") else cap for kind in kinds]' \
+  '        limits = [cap for kind in kinds]' \
+  "$TC::test_a_null_key_list_cut_by_the_cap_gets_its_notice_through_the_command_and_a_whole_one_does_not" \
+  'assert cut["notices"] == [{"code": "examples_truncated", "kind": "null_key_before"}]'
+
 # The command's passfile holds diff_reader only (decision 0010): the tool reading the tests' passfile would log in as fixture_loader
 db_control passfile-holds-diff_reader-only src/table_diff/__main__.py \
   'from table_diff.cli import main

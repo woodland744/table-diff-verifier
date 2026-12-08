@@ -234,6 +234,19 @@ def test_an_error_with_output_replaces_a_stale_report_so_ci_never_reads_an_old_v
 
 # --- the human text and the examples cap ---------------------------------------------------------------------------------------
 
+def test_a_null_key_list_cut_by_the_cap_gets_its_notice_through_the_command_and_a_whole_one_does_not():
+    """P3-2 of the M3 acceptance: the engine reads cap + 1 null-key tuples, the report trims to the cap and says so; two rows with one tuple say nothing."""
+    columns = [("a", "int4"), ("b", "int4"), ("v", "text")]
+    cut = as_json(run_case("cli-nullkey-cut", (columns, [[None, 1, "x"], [None, 2, "x"], [None, 3, "x"]]), (columns, [[None, 1, "x"], [None, 1, "y"]]),
+                           ["a", "b"], *JSON, "--max-examples", "2"))
+    assert cut["rows"]["null_key_rows"] == {"before": 3, "after": 2}
+    assert len(cut["examples"]["null_key_before"]) == 2 and len(cut["examples"]["null_key_after"]) == 1
+    assert cut["notices"] == [{"code": "examples_truncated", "kind": "null_key_before"}]
+    whole = as_json(run_case("cli-nullkey-cut", (columns, [[None, 1, "x"], [None, 2, "x"], [None, 3, "x"]]), (columns, [[None, 1, "x"], [None, 1, "y"]]),
+                             ["a", "b"], *JSON, "--max-examples", "3"))
+    assert len(whole["examples"]["null_key_before"]) == 3 and whole["notices"] == []
+
+
 def test_max_examples_0_gives_counts_and_no_keys_in_either_format():
     sides = (([("id", "int4"), ("v", "int4")], [[1, 1], [2, 2]]), ([("id", "int4"), ("v", "int4")], [[1, 9], [3, 3]]))
     data = as_json(run_case("cli-count-only", *sides, ["id"], *JSON, "--max-examples", "0"))
