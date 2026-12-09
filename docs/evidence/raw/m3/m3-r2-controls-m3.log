@@ -1,0 +1,20 @@
+ok: exit-order-incomplete-before-different fails at: assert codes(process) == ("different", 1, False)
+ok: exit-order-swapped-in-the-command fails at: assert cli.worst([0]) == 0 and cli.worst([0, 2]) == 2
+ok: argparse-exit-2-escapes fails at: assert process.returncode == 3, (argv, process.stderr)
+ok: argparse-error-not-mapped-to-usage-error fails at: assert process.stderr.startswith(b"table-diff: error: usage: usage_error")
+ok: uncaught-exception-escapes fails at: assert process.returncode == 3, process.returncode
+ok: values-kept-in-the-report-without-the-flag fails at: assert hidden["values_shown"] is False and "changed_values" not in hidden["examples"]
+ok: values-shown-without-the-flag fails at: assert BEFORE_VALUE not in text and AFTER_VALUE not in text
+ok: escaping-removed fails at: assert all(unicodedata.category(c)[0] not in "CZ" or c in " \n" for c in text)
+ok: backslash-not-doubled fails at: assert report.escape("a\\u0041") == "a\\\\u0041"
+ok: json-keys-not-sorted fails at: assert list(json.loads(first, object_pairs_hook=lambda pairs: [k for k, _ in pairs])) == sorted(keys)
+ok: connection-error-echoes-its-settings fails at: assert b"5d1e" not in process.stdout + process.stderr
+ok: error-echoes-the-command-line fails at: assert MARK.lower() not in text.lower(), (label, text)
+ok: error-report-carries-the-exception-text fails at: assert internal["error"] == {"role": "internal", "code": "internal_error", "exception_type": "ValueError"}
+ok: null-key-notice-from-the-row-count fails at: assert make(whole)["notices"] == []
+ok: null-key-limit-is-the-cap fails at: assert len(record["examples"]["null_key_before"]) == 3 and len(record["examples"]["null_key_after"]) == 1
+ok: null-key-cut-lost-through-the-command fails at: assert cut["notices"] == [{"code": "examples_truncated", "kind": "null_key_before"}]
+ok: passfile-holds-diff_reader-only fails at: assert process.returncode == 3 and as_json(process)["error"]["code"] == "connection_failed"
+ok: walkthrough-output-differs-from-its-example fails at: differs from docs/examples/retro-correction.txt
+ok: readme-shows-a-different-output fails at: assert sorted(fences) == sorted(EXAMPLES.values())
+m3_controls: passed (every mutation failed its guarding test at the assertion under test)

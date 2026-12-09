@@ -1,0 +1,164 @@
+bash scripts/run_project.sh pytest pytest-steps ARGS="-q -p no:cacheprovider tests/test_cli.py tests/test_compare.py tests/test_report.py tests/test_evidence_m3.py tests/test_release_checklist.py --no-header"
+run_project: dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5
+make[1]: Entering directory '/work/projects/tdv-m3r2-clone-20261211T030802Z'
+bash scripts/build_images.sh 
+build_images: tree e0668683c72983fa3afffeedcb7bdc84851502da
+#0 building with "default" instance using docker driver
+
+#1 [secrets internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.99kB done
+#1 DONE 0.0s
+
+#2 [oracle internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.99kB done
+#2 DONE 0.0s
+
+#3 [secrets internal] load metadata for docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#3 DONE 0.0s
+
+#4 [oracle internal] load .dockerignore
+#4 transferring context: 318B done
+#4 DONE 0.0s
+
+#5 [secrets internal] load .dockerignore
+#5 transferring context: 318B done
+#5 DONE 0.0s
+
+#6 [oracle base 1/2] FROM docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#6 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 0.0s done
+#6 DONE 0.0s
+
+#7 [secrets internal] load build context
+#7 transferring context: 1.16kB done
+#7 DONE 0.0s
+
+#8 [secrets secrets 1/2] RUN mkdir /secrets && chown "1000:1000" /secrets
+#8 CACHED
+
+#9 [secrets base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
+#9 CACHED
+
+#10 [secrets secrets 2/2] COPY --chmod=0755 scripts/secrets.sh /usr/local/bin/secrets.sh
+#10 CACHED
+
+#11 [oracle internal] load build context
+#11 transferring context: 3.32kB done
+#11 DONE 0.0s
+
+#12 [secrets] exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:23ad703f10189d0e5433cec95dc7a20a527c816502334237e0e9abf854a5200a
+#12 exporting manifest sha256:23ad703f10189d0e5433cec95dc7a20a527c816502334237e0e9abf854a5200a done
+#12 exporting config sha256:ec9fa47eba97ff0031729fa3465bcb12ebdf8b9521a60e2a8510fae7e32f3028 done
+#12 exporting attestation manifest sha256:472fe94678e0c0400fdbf98ddb456af8c63cd1ad207fe7cc2f3cf1a9e1900147 0.0s done
+#12 exporting manifest list sha256:c804760203a12b40d9b6ef0925f6731f1e5427148603118039c1c01cf05a2c4a done
+#12 naming to docker.io/library/dc-table-diff-verifier-secrets:run-pytest-20261211t030806z-d29cc5 done
+#12 unpacking to docker.io/library/dc-table-diff-verifier-secrets:run-pytest-20261211t030806z-d29cc5 done
+#12 DONE 0.0s
+
+#13 [oracle oracle 3/4] RUN python /opt/oracle-manifest.py /opt/oracle-image.json /opt/oracle-env.json
+#13 CACHED
+
+#14 [oracle oracle 2/4] COPY oracle/manifest.py /opt/oracle-manifest.py
+#14 CACHED
+
+#9 [oracle base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
+#9 CACHED
+
+#15 [oracle oracle 1/4] RUN mkdir /oracle
+#15 CACHED
+
+#16 [oracle oracle 4/4] WORKDIR /oracle
+#16 CACHED
+
+#17 [oracle] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:301a4973ef300ed972e3e2582928d6fe424c60d82b1355c8f3f0f5f3a6cafa99 done
+#17 exporting config sha256:6f972b2fca862d1a3d36165f6ce8423ebc208512dcd31c25462b26413c183b2f done
+#17 exporting attestation manifest sha256:981d6ed7319e0c1578a5aad64310d48b4c7fc1435b4ca3e8ae2f6be90d5c321a done
+#17 exporting manifest list sha256:96ac2de87fa89fbb46a4417391998edd58a13a25967e2768ff7e30d5ade1dfdb done
+#17 naming to docker.io/library/dc-table-diff-verifier-oracle:run-pytest-20261211t030806z-d29cc5 done
+#17 unpacking to docker.io/library/dc-table-diff-verifier-oracle:run-pytest-20261211t030806z-d29cc5 done
+#17 DONE 0.0s
+
+#18 [secrets] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [oracle] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [dev internal] load build definition from Dockerfile
+#20 transferring dockerfile: 2.99kB done
+#20 DONE 0.0s
+
+#3 [dev internal] load metadata for docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#3 DONE 0.0s
+
+#21 [dev internal] load .dockerignore
+#21 transferring context: 318B done
+#21 DONE 0.0s
+
+#6 [dev base 1/2] FROM docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#6 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 done
+#6 DONE 0.0s
+
+#22 [dev internal] load build context
+#22 transferring context: 19.92kB done
+#22 DONE 0.0s
+
+#23 [dev dev 2/5] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.lock && rm -f /tmp/requirements.lock
+#23 CACHED
+
+#24 [dev dev 4/5] COPY --chmod=0755 scripts/dev-entrypoint.sh /usr/local/bin/dev-entrypoint.sh
+#24 CACHED
+
+#25 [dev dev 3/5] RUN printf '#!/bin/sh\nPGPASSFILE=/run/pgpass/reader\nexport PGPASSFILE\nexec python -m table_diff "$@"\n' > /usr/local/bin/table-diff  && chmod 0755 /usr/local/bin/table-diff  && mkdir /run/pgpass /secrets && chown "1000:1000" /run/pgpass
+#25 CACHED
+
+#26 [dev dev 1/5] COPY requirements.lock /tmp/requirements.lock
+#26 CACHED
+
+#9 [dev base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
+#9 CACHED
+
+#27 [dev dev 5/5] WORKDIR /workspace
+#27 CACHED
+
+#28 [dev] exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:fb7ce8f83bc6923153cbe4f3e8866d82493afc688b85bbc5fd7a8c1c9b953af9 done
+#28 exporting config sha256:0c73f7a72c7247830d3a5ad1d7f5c2a7074f838876bddfcbe9eefc487e2bc842 done
+#28 exporting attestation manifest sha256:49bafa6a6c134aa7e9602f30dd036f49b138dc62f686ea3df64008547c31a59c done
+#28 exporting manifest list sha256:8f6b6654614951ddb48bc6c70c6e6116fb2890e3a5bcb908e5458b07bc63838d done
+#28 naming to docker.io/library/dc-table-diff-verifier-dev:run-pytest-20261211t030806z-d29cc5 done
+#28 unpacking to docker.io/library/dc-table-diff-verifier-dev:run-pytest-20261211t030806z-d29cc5 done
+#28 DONE 0.0s
+
+#29 [dev] resolving provenance for metadata file
+#29 DONE 0.0s
+ dev  Built
+ oracle  Built
+ secrets  Built
+bash scripts/run_exclusive.sh --starts "dev oracle postgres" pytest -- bash scripts/stack_run.sh python -m pytest -q -p no:cacheprovider tests/test_cli.py tests/test_compare.py tests/test_report.py tests/test_evidence_m3.py tests/test_release_checklist.py --no-header
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5-postgres-1  Healthy
+........................................................................ [ 59%]
+.................................................                        [100%]
+121 passed in 48.88s
+budget: 2.20 CPUs and 2560 MiB with the start (budget 3.00 CPUs, 5120 MiB)
+log: /work/projects/tdv-m3r2-clone-20261211T030802Z/docs/evidence/raw/pytest-20261211T030807Z.log
+exit: 0
+make[1]: Leaving directory '/work/projects/tdv-m3r2-clone-20261211T030802Z'
+run_project: tearing down dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5
+teardown: project dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5 has no containers, networks or volumes left
+run_project: dc-table-diff-verifier-run-pytest-20261211t030806z-d29cc5 torn down (exit 0); run exit 0
