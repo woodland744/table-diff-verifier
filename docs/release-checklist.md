@@ -45,7 +45,7 @@ each direction); a gate row (G) cites an evidence row of `docs/evidence/m3.md` a
 | G6 | The README check passes, walkthrough included | `docs/evidence/m3.md` row 6 | **passed** |
 | G7 | The m3 controls fail at their assertions | `docs/evidence/m3.md` row 9 | **passed** |
 | G8 | `make ci` passes on a fresh clone of the implementer's evidence commit | `docs/evidence/m3.md` row 14 | **passed** |
-| G9 | `make ci` passes on the reviewer's fresh clone | the release reviewer | **pending** |
-| G10 | The release review finds nothing open | the release reviewer | **pending** |
+| G9 | `make ci` passes on a fresh clone of the merge commit | `docs/evidence/m3.md` row 19: the implementer's release run on a fresh clone of the merge `c635b96`, per the verification tiers the user set on 2026-12-10. The release reviewer (rev-dc) read those logs and did not rerun `make ci` | **passed** |
+| G10 | The release review finds nothing open | the release reviewer (rev-dc release check, 2026-12-11: RELEASE-OK, no findings; the merge tree is the accepted branch plus round 2, row 19 verified) | **passed** |
 | G11 | The branch is merged to local master, with no tag, remote or push | the team lead | **passed** |
-| G12 | Compound (docs/solutions) is written once, at release | the team lead | **pending** |
+| G12 | Compound (docs/solutions) is written once, at release | the team lead: commit `b2b6193` (five learnings under `docs/solutions/`, and `CONCEPTS.md`) | **passed** |

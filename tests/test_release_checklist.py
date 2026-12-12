@@ -15,7 +15,7 @@ NODE = re.compile(r"`(tests/[A-Za-z0-9_/]+\.py)::([A-Za-z0-9_]+)(?:\[[^`\]]*\])?
 PATH = re.compile(r"`((?:tests|scripts|docs|oracle|src|fixtures)/[A-Za-z0-9_./-]+)`")
 GATE_ROW = re.compile(r"`docs/evidence/m3\.md` row (\d+)")
 ALL = {**{f"R{n}": "pending" for n in range(1, 22)}, **{f"AE{n}": "pending" for n in range(1, 10)}, **{f"G{n}": "pending" for n in range(1, 13)}}
-EXPECTED = {**{i: "passed" for i in ALL if i not in ("G9", "G10", "G12")}, **{f"G{n}": "pending" for n in (9, 10, 12)}}   # G9, G10 and G12 wait for the release reviewer and the team lead
+EXPECTED = {i: "passed" for i in ALL}   # G9 cites row 19 (the release run), G10 the release review, G12 the release compound
 
 
 def rows(text):
@@ -64,7 +64,7 @@ def test_a_gate_row_has_the_status_of_the_evidence_row_it_cites():
         if identifier.startswith("G") and match:
             cited += 1
             assert evidence[int(match.group(1))] == status, (identifier, evidence[int(match.group(1))], status)
-    assert cited == 8
+    assert cited == 9
 
 
 def table(items):
