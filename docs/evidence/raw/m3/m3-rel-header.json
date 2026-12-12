@@ -1,0 +1,129 @@
+{
+  "collected_at": "2026-12-11T03:28:54Z",
+  "git": {
+    "commit": "c635b96521746909abebe3b0e613aadd2aec3f36",
+    "tree": "4faa6adaea39ab16c6d9bd14fcc227733d97bf96",
+    "dirty": false
+  },
+  "host": {
+    "uid": 1000,
+    "gid": 1000,
+    "docker_version": "29.1.3",
+    "compose_version": "2.32.4",
+    "compose_project": "dc-table-diff-verifier-run-ci-20261211t031727z-dfd7ef"
+  },
+  "environment": {
+    "tz": {
+      "TZ": "UTC",
+      "tzname": [
+        "UTC",
+        "UTC"
+      ],
+      "utc_offset_seconds": 0
+    },
+    "python": "3.12.15",
+    "cgroup": {
+      "cpus": 1.0,
+      "memory_max_mib": 1280.0,
+      "swap_max_mib": 0.0,
+      "uid": 1000,
+      "gid": 1000
+    }
+  },
+  "pins": {
+    "base_images": [
+      "python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1"
+    ],
+    "locks": {
+      "requirements.lock": "39255571af8b05dd4044973d0356a00e4cb7e21a139bb6d3753c18007922bc5a"
+    },
+    "database_images": [
+      "postgres:18.6-trixie@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336"
+    ],
+    "tools": {
+      "jsonschema": "4.26.0",
+      "pytest": "9.2.0",
+      "psycopg": "3.3.9",
+      "psycopg-binary": "3.3.9"
+    }
+  },
+  "services": {
+    "dc-table-diff-verifier-run-ci-20261211t031727z-dfd7ef-oracle-stack": {
+      "service": "oracle",
+      "image": "dc-table-diff-verifier-oracle:run-ci-20261211t031727z-dfd7ef",
+      "image_id": "sha256:4a5c5301b1f6fc92d43c6852bdadeb810dd539d6744e44a5a79a7b45b7e8d279",
+      "repo_digests": [
+        "dc-table-diff-verifier-oracle@sha256:4a5c5301b1f6fc92d43c6852bdadeb810dd539d6744e44a5a79a7b45b7e8d279"
+      ],
+      "tree_label": "4faa6adaea39ab16c6d9bd14fcc227733d97bf96",
+      "user": "1000:1000",
+      "process_uids": [
+        1000
+      ],
+      "cpus": 0.2,
+      "memory_limit_mib": 256.0,
+      "swap_limit_mib": 256.0,
+      "cgroup_memory_current_mib": 0.6,
+      "memory_events": {
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "rss_mib": 2.5
+    },
+    "dc-table-diff-verifier-run-ci-20261211t031727z-dfd7ef-postgres-1": {
+      "service": "postgres",
+      "image": "postgres:18.6-trixie@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336",
+      "image_id": "sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336",
+      "repo_digests": [
+        "postgres@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336"
+      ],
+      "tree_label": null,
+      "user": "postgres",
+      "process_uids": [
+        999
+      ],
+      "cpus": 1.0,
+      "memory_limit_mib": 1024.0,
+      "swap_limit_mib": 1024.0,
+      "cgroup_memory_current_mib": 195.2,
+      "memory_events": {
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "rss_mib": 128.5
+    },
+    "dc-table-diff-verifier-run-ci-20261211t031727z-dfd7ef-dev-stack": {
+      "service": "dev",
+      "image": "dc-table-diff-verifier-dev:run-ci-20261211t031727z-dfd7ef",
+      "image_id": "sha256:aa939177330ec2dbad27d2b2a4351d99d8cdd42e989004f530ccb0a7b56305b0",
+      "repo_digests": [
+        "dc-table-diff-verifier-dev@sha256:aa939177330ec2dbad27d2b2a4351d99d8cdd42e989004f530ccb0a7b56305b0"
+      ],
+      "tree_label": "4faa6adaea39ab16c6d9bd14fcc227733d97bf96",
+      "user": "1000:1000",
+      "process_uids": [
+        1000
+      ],
+      "cpus": 1.0,
+      "memory_limit_mib": 1280.0,
+      "swap_limit_mib": 1280.0,
+      "cgroup_memory_current_mib": 67.6,
+      "memory_events": {
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "rss_mib": 2.6
+    }
+  },
+  "checks": {
+    "check-compose": "passed",
+    "test": "passed",
+    "test-host": "passed",
+    "oracle-check": "passed",
+    "fixtures-check": "passed",
+    "readme-check": "passed"
+  }
+}

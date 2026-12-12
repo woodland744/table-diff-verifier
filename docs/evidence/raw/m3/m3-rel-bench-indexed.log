@@ -1,0 +1,24 @@
+ Network dc-table-diff-verifier-run-py-20261211t040607z-8ae088_default  Creating
+ Network dc-table-diff-verifier-run-py-20261211t040607z-8ae088_default  Created
+ Volume "dc-table-diff-verifier-run-py-20261211t040607z-8ae088_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-py-20261211t040607z-8ae088_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-py-20261211t040607z-8ae088_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-py-20261211t040607z-8ae088_secrets"  Created
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-secrets-1  Creating
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-secrets-1  Created
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-postgres-1  Creating
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-postgres-1  Created
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-secrets-1  Starting
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-secrets-1  Started
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-secrets-1  Exited
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-postgres-1  Starting
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-postgres-1  Started
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-secrets-1  Exited
+ Container dc-table-diff-verifier-run-py-20261211t040607z-8ae088-postgres-1  Healthy
+bench: loaded 2 x 1000000 rows x 20 columns in 20.2 s
+bench: the command took 18.2 s (limit 300 s) and exited 1
+bench: rows {"after": 1000000, "before": 1000000, "changed": 10000, "only_after": 1000, "only_before": 1000, "paired": 999000, "unchanged": 989000}; changed t1 10000, n3 10000; examples capped at 20
+bench: passed (1000000 rows per side, 20 columns, key indexed)
