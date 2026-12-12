@@ -1,0 +1,6 @@
+ok: the repository's own history has the expectations before any engine file
+ok: control: expectations, oracle, then engine passes
+FAIL: control: an early engine file was not found: src/table_diff/compare.py is not committed after fixtures/cases/a/expected.json
+ok: control: an expectations commit that also adds engine code is found
+ok: control: expectations that were never committed fail
+test_commit_order: 1 failure(s)

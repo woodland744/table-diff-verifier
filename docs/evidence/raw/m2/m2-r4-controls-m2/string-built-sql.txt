@@ -1,0 +1,24 @@
+F
+=================================== FAILURES ===================================
+______ test_no_module_that_talks_to_the_database_builds_sql_from_strings _______
+
+    def test_no_module_that_talks_to_the_database_builds_sql_from_strings():
+        """Modules that never call `execute` (the error and the name parser, whose messages are f-strings) are out of scope; a
+        module that does is checked whole."""
+        checked = []
+        for path in sorted(SRC.glob("*.py")):
+            tree = ast.parse(path.read_text("utf-8"))
+            if touches_the_database(tree):
+                checked.append(path.name)
+>               assert violations(tree) == [], path.name
+E               AssertionError: compare.py
+E               assert ['f-string'] == []
+E                 
+E                 Left contains one more item: 'f-string'
+E                 Use -v to get more diff
+
+tests/test_no_string_built_sql.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_no_string_built_sql.py::test_no_module_that_talks_to_the_database_builds_sql_from_strings
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.05s

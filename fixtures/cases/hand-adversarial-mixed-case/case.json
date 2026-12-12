@@ -1,0 +1,6 @@
+{"case": "hand-adversarial-mixed-case", "kind": "hand", "covers": ["R21"],
+ "before": {"schema": "Public", "relation": "Booking", "columns": [{"name": "BookingId", "type": "int4"}, {"name": "Mixed Case", "type": "text"}],
+            "rows": [[1, "x"], [2, "y"]]},
+ "after": {"schema": "Public", "relation": "BOOKING", "columns": [{"name": "BookingId", "type": "int4"}, {"name": "Mixed Case", "type": "text"}],
+           "rows": [[1, "x"], [2, "y"]]},
+ "key": ["BookingId"], "exclude": []}

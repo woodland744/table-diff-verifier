@@ -1,0 +1,47 @@
+ok: swap-not-checked fails at: assert "FAIL swap_not_capped: dev memswap_limit 2684354560 != mem_limit 1342177280" in result.stdout
+ok: running-total-counts-only-this-project fails at: assert "FAIL over_budget_running: dc containers hold 3.10 CPUs and 5120 MiB" in result.stdout
+ok: budget-exclusive fails at: assert "FAIL over_budget_running" not in result.stdout
+ok: negative-any-reason fails at: assert "negative privileged: NOT rejected for privileged (got docker_socket)" in result.stdout
+ok: restart-ignored fails at: assert f"FAIL container_restarted: {LIVE}-dev-1 restarted 2 time(s); memory.events were reset" in result.stdout
+ok: identity-ignores-started-at fails at: assert "FAIL container_replaced: dev is [('" in result.stdout
+ok: tree-label-not-compared fails at: assert "FAIL stale_image_tree: dev runs an image whose jobs.tree label is not HEAD's tree hash" in result.stdout
+ok: upstream-image-judged-by-tree-label fails at: assert result.returncode == 0, result.stdout
+ok: exec-bootstrap-skipped-by-any-name fails at: assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (" in result.stdout
+ok: stack-not-required fails at: assert f"FAIL stack_not_running: {service}: 0 running container(s), expected 1" in result.stdout
+ok: no-network-service-allowed fails at: assert f"FAIL {reason}:" in result.stdout
+ok: fact-negative-vacuous fails at: assert "negative stale_image_tree: the real facts already show stale_image_tree" in result.stdout
+ok: hygiene-misses-line-separator fails at: assert result == [("x.md", 2, code)] and canary not in repr(result)
+ok: guard-ignores-splitlines fails at: assert violations(ast.parse(source)) == expected
+ok: status-prefix-match fails at: assert "status must be passed, failed, unavailable or 'pending: <reason>'" in result.stderr
+ok: facts-substitution-as-argument fails at: FAIL: docker_facts.sh recorded facts after git status failed
+ok: owned-in-a-condition fails at: FAIL: run_project.sh down went on after docker ps failed
+ok: vendored-fixture-byte-changed fails at: assert hashlib.sha256((REPO / entry["target"]).read_bytes()).hexdigest() == entry["sha256"]
+ok: generator-type-list-changed fails at: assert {fixture_types.split(t)[0] for t in declared} == set(fixture_types.SUPPORTED)
+ok: matrix-case-byte-changed fails at: assert gen_matrix.generate() == committed
+ok: streaming-conversion-changed fails at: assert convert_streaming.generate() == have and len(have) == 3
+ok: read-back-compares-nothing fails at: with pytest.raises(load_fixtures.FixtureError) as caught:
+ok: diff-reader-granted-insert fails at: with pytest.raises(psycopg.Error) as caught:
+ok: temporary-not-revoked fails at: assert reader.execute("SELECT has_database_privilege('diff_reader', 'diff', 'TEMPORARY')").fetchone() == (False,)
+ok: superuser-password-variable-in-dev fails at: assert "PASSWORD" not in name.upper() or name == "PGPASSFILE", name
+ok: large-object-writers-open fails at: with pytest.raises(psycopg.Error) as caught:
+ok: new-functions-executable-by-public fails at: with pytest.raises(psycopg.Error) as caught:
+ok: wal-message-writer-open fails at: with pytest.raises(psycopg.Error) as caught:
+ok: healthcheck-over-the-socket fails at: assert '["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "diff"]' in text
+ok: live-secrets-rule-keyed-on-the-path fails at: assert result.returncode == 1 and f"FAIL secrets_mounts: container {LIVE}-oracle-1 mounts the secrets volume outside its rights" in result.stdout
+ok: data-volume-mounted-in-dev fails at: assert not any("pgdata" in line for line in lines)
+ok: password-shaped-text-in-the-tree fails at: assert [str(p.relative_to(REPO)) for p in repo_files() if shape.search(p.read_bytes())] == []
+ok: duplicate-matrix-cases fails at: assert content not in seen, (relative, seen[content])
+ok: readme-make-down-fails fails at: FAIL: command 3 exits 0, the README documents 1
+ok: login-roles-reach-any-database fails at: with pytest.raises(psycopg.OperationalError) as caught:
+ok: stray-tracked-file-passes fails at: FAIL: a lone .pyc fails
+ok: readme-exit-code-differs fails at: FAIL: command 1 exits 0, the README documents 1
+ok: readme-command-cannot-run fails at: FAIL: command 1 exits
+ok: dirty-tree-accepted fails at: assert "FAIL dirty_tree: the working tree is not clean" in result.stdout, result.stdout
+ok: evidence-accepts-a-dirty-tree fails at: assert result.returncode == 1 and "the working tree is not clean" in result.stderr
+ok: check-stack-skips-the-second-check fails at: FAIL: unexpected sequence
+ok: exclusive-ignores-postgres fails at: FAIL: expected exit 3, got 0
+ok: evidence-row-flipped fails at: assert mismatches(DOC.read_bytes().decode("utf-8"), EXPECTED) == []
+ok: evidence-cites-an-untracked-file fails at: FAIL: docs/evidence/m1.md cites a raw file that is not tracked
+ok: image-tag-not-compared fails at: assert "FAIL shared_image_tag:" in result.stdout
+ok: run-tags-not-removed fails at: FAIL: images: status
+m1_controls: passed (every mutation failed its guarding test at the assertion under test)

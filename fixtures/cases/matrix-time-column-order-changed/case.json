@@ -1,0 +1,65 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "v",
+    "type": "time"
+   },
+   {
+    "name": "id",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    "10:00:00",
+    1
+   ],
+   [
+    "10:00:00",
+    2
+   ],
+   [
+    "10:00:00",
+    3
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "time"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    "10:00:00"
+   ],
+   [
+    2,
+    "10:00:00"
+   ],
+   [
+    3,
+    "10:00:00"
+   ]
+  ]
+ },
+ "case": "matrix-time-column-order-changed",
+ "covers": [
+  "R6"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

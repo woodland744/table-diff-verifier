@@ -1,0 +1,6 @@
+{"case": "hand-timestamptz-one-instant-in-two-zones", "kind": "hand", "covers": ["R7"],
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "t", "type": "timestamptz"}],
+            "rows": [[1, "2026-01-02T03:04:05+00:00"], [2, "2026-01-02T03:04:05+00:00"]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "t", "type": "timestamptz"}],
+           "rows": [[1, "2026-01-02T08:34:05+05:30"], [2, "2026-01-02T03:04:06+00:00"]]},
+ "key": ["id"], "exclude": []}

@@ -1,0 +1,7 @@
+ Network dc-table-diff-verifier-run-ci-20261208t234548z-890afe_default  Creating
+ Network dc-table-diff-verifier-run-ci-20261208t234548z-890afe_default  Created
+ Volume "dc-table-diff-verifier-run-ci-20261208t234548z-890afe_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261208t234548z-890afe_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261208t234548z-890afe_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261208t234548z-890afe_secrets"  Created
+evidence header: docs/evidence/raw/header-20261208T234548Z.json

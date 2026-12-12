@@ -1,0 +1,2 @@
+>       refused_by_row_security(*rls_pair(loader, policy="id = 1", force=True))
+>       assert (caught.value.role, caught.value.code) == ("database", "row_security") and SCHEMA not in str(caught.value)

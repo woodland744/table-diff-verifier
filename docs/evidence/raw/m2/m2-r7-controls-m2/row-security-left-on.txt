@@ -1,0 +1,43 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t030849z-428a6f_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t030849z-428a6f-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_select_policy_that_hides_rows_is_refused_not_read_as_a_smaller_table __
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x719853cddb50>
+
+    def test_a_select_policy_that_hides_rows_is_refused_not_read_as_a_smaller_table(loader):
+>       refused_by_row_security(*rls_pair(loader, policy="id = 1"))
+
+tests/test_consistency.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+before = ('consistency', 'b'), after = ('consistency', 'a')
+
+    def refused_by_row_security(before, after):
+        with connect("diff_reader") as reader:
+>           with pytest.raises(EngineError) as caught:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE EngineError
+
+tests/test_consistency.py:259: Failed
+=========================== short test summary info ============================
+FAILED tests/test_consistency.py::test_a_select_policy_that_hides_rows_is_refused_not_read_as_a_smaller_table
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.30s

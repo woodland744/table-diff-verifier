@@ -52,7 +52,7 @@ The queued `agentic-data-migration` project needs exactly this comparison as its
 - **A known difference outranks incompleteness in the exit code.** A found difference already proves the tables are not identical, which is what a migration evaluation rejects on. Incompleteness only says the list may be longer, and the report's completeness flag still carries it. This order (3, 1, 2, 0) deliberately differs from contract-impact-analyzer's (3, 2, 1, 0), where "something reached" is not a failure. The README says so, because someone using both tools will assume they match. Governs R11, R20.
 - **Non-key values are hidden unless asked for.** Tables hold personal data, and the toolkit redacts sample values by default. Keys and column names are shown so differences can be located; `--show-values` adds before and after values. This is a default taken under the user's standing preference for recommended defaults (Q1, 2026-12-04, relayed by the orchestrator); the user can overturn it. Governs R10, R20.
 - **Keys are shown by default, and that is a stated disclosure.** Keys can themselves be personal data. A count-only report is nearly free: the example cap set to zero gives counts with no keys, so no separate mode is built. Governs R10, R20.
-- **One read-only snapshot.** Both relations are read in one repeatable-read, read-only transaction, so the comparison never mixes two moments. A role that can only `SELECT` runs it. Governs R4, R15.
+- **One read-only snapshot.** Both relations are read in one repeatable-read, read-only transaction, so the comparison never mixes two moments, *provided the relations are locked first* (`LOCK TABLE ... IN ACCESS SHARE MODE` before the snapshot: `TRUNCATE` and table rewrites are not MVCC-safe) and row security is off; a snapshot alone is not the guarantee (decision 0006, rules section 7). A role that can only `SELECT` runs it. Governs R4, R15.
 
 ### Requirements
 
@@ -200,7 +200,7 @@ The brainstorm's "Deferred to Planning" items are resolved by KTD2 (connection a
   - **Resolving.** Names resolve against `pg_catalog` with bound parameters. Every SQL statement is composed with psycopg's `sql.Identifier` and `sql.Literal` only; no f-string reaches the database (a test greps for it).
   - **Adversarial names** (quotes, a dot inside a quoted name, mixed case, Unicode, reserved words such as `select`) are part of the matrix.
 - KTD5. **Comparison in one read-only snapshot, inside the database (R4, R7-R9, R13).**
-  1. Start a `REPEATABLE READ READ ONLY` transaction with `SET LOCAL` for `TimeZone = 'UTC'`, `DateStyle = 'ISO'`, `extra_float_digits = 1`, `bytea_output = 'hex'` and `IntervalStyle = 'postgres'`. Before each statement, set `statement_timeout` to the run's remaining budget (KTD6).
+  1. Start a `REPEATABLE READ READ ONLY` transaction, `LOCK TABLE` both relations in `ACCESS SHARE` mode before any query (decision 0006), then set `row_security = off`, `search_path = pg_catalog, pg_temp` and the settings `TimeZone = 'UTC'`, `DateStyle = 'ISO'`, `extra_float_digits = 1`, `bytea_output = 'hex'` and `IntervalStyle = 'postgres'`. Before each statement, set `statement_timeout` to the run's remaining budget (KTD6).
   2. Read both relations' columns and types from the catalog (relation kinds: tables, views, materialized views, partitioned tables).
   3. Compute key problems per side: duplicate keys (`GROUP BY` key `HAVING count(*) > 1`) and null keys.
   4. Withhold every key that is duplicated on either side from pairing on both sides. Its rows count only as duplicate keys, never as only before, only after or in both. Null-key rows are withheld likewise. Pair the remaining rows with a full outer join on key equality.
@@ -210,7 +210,7 @@ The brainstorm's "Deferred to Planning" items are resolved by KTD2 (connection a
   6. Fetch examples per kind, ordered by key under `COLLATE "C"`, limited by the cap.
 
   No temporary objects, no writes, no hashing, and nothing is fetched beyond counts and capped examples.
-- KTD6. **Limits (R13).** The time limit is `--timeout` (default 300 s), a deadline for the whole run, not for each statement. Before each statement the engine sets `statement_timeout` to the remaining budget, and records `timed_out` when the budget is spent or a statement is cancelled. `timed_out` makes the result incomplete, and counts already computed are not presented as final. The example cap is `--max-examples` (default 20 per kind), and 0 gives a count-only report with no keys. M3 measures a tested size in the dev budget (target: 1,000,000 rows per side and 20 columns within the default limit) and the README states it.
+- KTD6. **Limits (R13).** The time limit is `--timeout` (default 300 s), a deadline for the whole run, not for each statement. Before each statement the engine sets `statement_timeout` to the remaining budget, and records `timed_out` when the budget is spent or a statement is cancelled. `timed_out` makes the result incomplete (`complete` false); counts whose statement finished are exact and kept, and a difference they show gives `different` (decision 0006 item 5, superseding the earlier rule that dropped them); counts not computed are never presented. The example cap is `--max-examples` (default 20 per kind), and 0 gives a count-only report with no keys. M3 measures a tested size in the dev budget (target: 1,000,000 rows per side and 20 columns within the default limit) and the README states it.
 - KTD7. **Type allowlist and equality rules (R7, R8).**
   - **Allowlisted base types:** `int2`, `int4`, `int8`, `numeric`, `float4`, `float8`, `text`, `varchar`, `bpchar`, `bool`, `date`, `time`, `timestamp`, `timestamptz`, `uuid`, `bytea`.
   - **Comparable retypes:** within `{int2, int4, int8, numeric}`, compared through `numeric`, and within `{text, varchar}`, compared as text `COLLATE "C"`.
@@ -324,6 +324,12 @@ table-diff-verifier/
 | psycopg or PostgreSQL text output changes between versions | Exact pins (KTD1); report bytes are compared in tests, so drift is visible |
 | Identifier handling lets SQL through | Only `sql.Identifier`/`sql.Literal` composition, a grep test for string-built SQL, and adversarial-name cases in the matrix |
 | M1 grows past contract-impact-analyzer's M1 | Infrastructure is adapted, not rebuilt (KTD3); cuts go to Scope Boundaries |
+
+### Follow-ups from the M1 review
+
+- **M3, command path:** `table-diff` connects as `diff_reader` only, from a runtime passfile holding that one entry (today's `dev` passfile also holds `fixture_loader`'s, which the tests need).
+- **M3, README security notes:** keys are shown by default (already required); a role can `ALTER ROLE` itself, including its password, so the role's defaults are not the guarantee (decision 0003, items 10-13); advisory locks and `NOTIFY` are side effects, not data writes.
+- **M2, engine:** sets its own session settings and its own READ ONLY, repeatable-read transaction every run, and never relies on the role's defaults; a test shows it with the role's defaults changed.
 
 ### Deferred to Implementation
 

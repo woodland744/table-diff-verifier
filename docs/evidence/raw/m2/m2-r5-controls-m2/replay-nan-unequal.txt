@@ -1,0 +1,17 @@
+F
+=================================== FAILURES ===================================
+__________ test_the_replay_reproduces_every_hand_written_expectation ___________
+
+    def test_the_replay_reproduces_every_hand_written_expectation():
+        problems, count = replay.run(str(EXPECTED), str(CASES))
+>       assert (problems, count) == ([], 332)
+E       AssertionError: assert (['hand-float...iffers'], 332) == ([], 332)
+E         
+E         At index 0 diff: ['hand-float-nan-and-negative-zero: rows differs', 'hand-float-nan-and-negative-zero: changed differs', 'hand-float-nan-and-negative-zero: examples differs'] != []
+E         Use -v to get more diff
+
+tests/test_replay.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_replay.py::test_the_replay_reproduces_every_hand_written_expectation
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.14s

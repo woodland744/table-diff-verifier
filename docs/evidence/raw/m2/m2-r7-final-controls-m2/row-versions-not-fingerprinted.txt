@@ -1,0 +1,48 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7a7674b71700>
+
+    def test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change(loader):
+        composite_setup(loader)
+        hook = lambda: ddl("UPDATE shapes.cb SET c = ROW('q', 'y') WHERE id = 1", "ALTER TYPE shapes.comp RENAME ATTRIBUTE y TO yy",  # noqa: E731
+                           "ALTER TYPE shapes.comp RENAME ATTRIBUTE yy TO y")
+>       changed(run("cv", "cref", {"after_lock": hook}))
+
+tests/test_shapes.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+
+    def changed(record):
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+E       assert ('different', 1, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_closure.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shapes.py::test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.19s

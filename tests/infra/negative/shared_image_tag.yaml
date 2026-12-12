@@ -1,0 +1,4 @@
+# Negative control: a built image under a shared tag that another clone's build overwrites.
+services:
+  dev:
+    image: dc-table-diff-verifier-dev:local

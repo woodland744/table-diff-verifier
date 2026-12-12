@@ -1,0 +1,39 @@
+ Volume "dc-table-diff-verifier-run-m2-20261204t191652z-9358b1_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t191652z-9358b1_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261204t191652z-9358b1_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t191652z-9358b1_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t191652z-9358b1-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_counts_that_already_prove_a_difference_survive_a_time_out_in_the_examples _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7cc69f7a2bd0>
+
+    def test_counts_that_already_prove_a_difference_survive_a_time_out_in_the_examples(loader):
+        before, after = slow_pair(loader)
+        with connect("diff_reader") as reader:
+            record = compare.compare(reader, before, after, ["id"], timeout=1.5)
+>       assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)
+E       AssertionError: assert ('incomplete', 2, False, True) == ('different', 1, False, True)
+E         
+E         At index 0 diff: 'incomplete' != 'different'
+E         Use -v to get more diff
+
+tests/test_consistency.py:368: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_consistency.py::test_counts_that_already_prove_a_difference_survive_a_time_out_in_the_examples
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 1.69s

@@ -1,0 +1,30 @@
+ Network dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261208t215853z-a92b43-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace
+configfile: pyproject.toml
+collected 52 items
+
+tests/test_shapes.py ...........                                         [ 21%]
+tests/test_nodes.py .........................................            [100%]
+
+============================= 52 passed in 10.62s ==============================

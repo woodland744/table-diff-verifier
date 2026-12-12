@@ -1,0 +1,1 @@
+>       assert HIDDEN <= set(listed), sorted(HIDDEN - set(listed))

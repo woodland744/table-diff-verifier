@@ -1,0 +1,1 @@
+>           assert compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})["timed_out"] is True

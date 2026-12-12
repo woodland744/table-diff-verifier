@@ -1,0 +1,7 @@
+# The build context holds only what the images copy (the lock, the oracle's manifest walk and the two
+# small scripts the dev image installs); the repo itself is bind-mounted at run time.
+*
+!requirements.lock
+!oracle/manifest.py
+!scripts/secrets.sh
+!scripts/dev-entrypoint.sh

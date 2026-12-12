@@ -1,0 +1,9 @@
+{"case": "streaming-retro-correction-mart-booking-daily", "expected_version": 1, "result": {
+ "outcome": "different", "exit": 1, "complete": true, "timed_out": false, "key": ["currency", "date", "region"], "excluded": [],
+ "schema": {"added": [], "removed": [], "retyped": [], "order_changed": false},
+ "columns": {"key": ["currency", "date", "region"], "compared": ["active_booking_value_minor", "bookings", "cancelled_bookings"], "excluded": [], "one_side": [], "not_compared": []},
+ "rows": {"before": 3, "after": 3, "paired": 1, "only_before": 2, "only_after": 2, "unchanged": 1, "changed": 0, "duplicate_keys": {"before": 0, "after": 0}, "duplicate_rows": {"before": 0, "after": 0}, "withheld_by_other_side": {"before": 0, "after": 0}, "null_key_rows": {"before": 0, "after": 0}},
+ "changed": {"active_booking_value_minor": 0, "bookings": 0, "cancelled_bookings": 0}, "not_compared": [],
+ "examples": {"only_before": [["EUR", "2026-01-05", "north"], ["EUR", "2026-02-10", "north"]],
+              "only_after": [["EUR", "2026-01-05", "south"], ["EUR", "2026-02-10", "south"]], "duplicate_before": [], "duplicate_after": [],
+              "null_key_before": [], "null_key_after": [], "changed": {"active_booking_value_minor": [], "bookings": [], "cancelled_bookings": []}}}}

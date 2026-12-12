@@ -1,0 +1,47 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+___ test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited ____
+
+    def test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited():
+        """The classification of every pg_catalog type, pinned for the PostgreSQL the tool is pinned to (decision 0008): a type
+        whose input or output function is not immutable and is not on the audited list, and the reg* types, by oid."""
+        with connect("diff_reader") as reader:
+            opaque = sorted(row[0] for row in catalog.pg_catalog_types(reader, transparent=False))
+            reg = sorted(row[0] for row in reader.execute("SELECT t.typname::text FROM pg_catalog.pg_type t WHERE t.oid = ANY(%s::oid[])",
+                                                          [list(catalog.reg_oids(reader))]))
+            stable_but_audited = sorted(row[0] for row in reader.execute(
+                "SELECT t.typname::text FROM pg_catalog.pg_type t JOIN pg_catalog.pg_proc p ON p.oid IN (t.typinput, t.typoutput) "
+                "WHERE t.typnamespace = 'pg_catalog'::regnamespace AND p.provolatile <> 'i' AND t.typtype IN ('b', 'p', 'r', 'm') "
+                "AND p.proname::text = ANY(%s::text[]) AND t.typname::text !~ '^_' GROUP BY 1", [sorted(catalog.AUDITED_IO)]))
+        assert reg == sorted(catalog.REG_TYPES)
+>       assert [name for name in opaque if not name.startswith("_")] == EXPECTED_OPAQUE, [name for name in opaque if not name.startswith("_")]
+E       AssertionError: ['aclitem', 'anyarray', 'anycompatiblearray', 'anycompatiblemultirange', 'anycompatiblerange', 'anyenum', ...]
+E       assert ['aclitem', '...anyenum', ...] == ['aclitem', '...anyenum', ...]
+E         
+E         At index 8 diff: 'regclass' != 'money'
+E         Right contains one more item: 'xml'
+E         Use -v to get more diff
+
+tests/test_types.py:155: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_types.py::test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.09s

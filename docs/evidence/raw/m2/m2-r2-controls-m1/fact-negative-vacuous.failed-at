@@ -1,0 +1,1 @@
+>       assert "negative stale_image_tree: the real facts already show stale_image_tree" in result.stdout

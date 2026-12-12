@@ -1,0 +1,71 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "int4"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    10,
+    1
+   ],
+   [
+    20,
+    99
+   ],
+   [
+    30,
+    99
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "int4"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    10,
+    1
+   ],
+   [
+    20,
+    2
+   ],
+   [
+    30,
+    3
+   ],
+   [
+    10,
+    9
+   ]
+  ]
+ },
+ "case": "matrix-int4-key-duplicate-before-and-another-key-changed",
+ "covers": [
+  "R3",
+  "R12",
+  "AE2"
+ ],
+ "exclude": [],
+ "key": [
+  "k"
+ ],
+ "kind": "matrix"
+}

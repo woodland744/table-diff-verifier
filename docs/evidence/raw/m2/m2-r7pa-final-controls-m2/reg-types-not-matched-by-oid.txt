@@ -1,0 +1,55 @@
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x718f069e6330>
+
+    def test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical(loader):
+        build(loader, "CREATE TABLE types.x1 (z int)", "CREATE TABLE types.x2 (z int)", "CREATE TABLE types.y (z int)",
+              "CREATE TABLE types.rb (id int, r regclass[])", "INSERT INTO types.rb VALUES (1, ARRAY['types.x1'::regclass])",
+              "CREATE VIEW types.rv AS SELECT id, r::text AS v FROM types.rb", "CREATE TABLE types.rref (id int, v text)",
+              "INSERT INTO types.rref VALUES (1, '{types.x2}')")
+        hook = lambda: ddl("UPDATE types.rb SET r = ARRAY['types.y'::regclass] WHERE id = 1", "ALTER TABLE types.x2 RENAME TO x9",  # noqa: E731
+                           "ALTER TABLE types.x1 RENAME TO x2")
+        record = run("rv", "rref", {"after_catalog": hook})
+        assert final_state("SELECT (SELECT v FROM types.rv WHERE id = 1), (SELECT v FROM types.rref WHERE id = 1)") == ("{types.y}", "{types.x2}")
+>       refused(record, "before", "reg_type")
+
+tests/test_types.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'reg_type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_types.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_types.py::test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.22s

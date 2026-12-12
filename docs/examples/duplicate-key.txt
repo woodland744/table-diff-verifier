@@ -1,0 +1,30 @@
+table-diff '"hand-duplicate-key-and-another-change"."before"' '"hand-duplicate-key-and-another-change"."after"' --key '"id"'   # exit 1
+table-diff 0.1.0: different (exit 1), not complete
+before: "hand-duplicate-key-and-another-change"."before"
+after: "hand-duplicate-key-and-another-change"."after"
+key: "id"
+excluded by request: none
+values: hidden (keys are shown; --show-values adds before and after values)
+schema:
+  added columns: none
+  removed columns: none
+  retyped columns: none
+  column order changed: no
+rows: before 4, after 3, in both 2 (unchanged 1, changed 1)
+  only before: 0
+  only after: 0
+  duplicate keys: before 1, after 0
+  duplicate rows: before 2, after 0
+  null-key rows: before 0, after 0
+  rows withheld by the other side: before 0, after 1
+changed values per column: "v" 1
+not compared:
+  duplicate_key side before
+examples (key order, as PostgreSQL prints them):
+  only before: none
+  only after: none
+  duplicate before: ("1")
+  duplicate after: none
+  null key before: none
+  null key after: none
+  changed "v": ("2")

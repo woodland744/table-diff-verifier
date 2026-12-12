@@ -1,0 +1,68 @@
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261209t041620z-55c32b_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261209t041620z-55c32b-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_is_incomplete_not_an_error _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x78bf88efa330>
+
+    def test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_is_incomplete_not_an_error(loader):
+        build(loader, *BASE, "CREATE MATERIALIZED VIEW trust.m AS SELECT * FROM trust.cb", "CREATE VIEW trust.vm AS SELECT * FROM trust.m",
+              "REVOKE SELECT ON trust.m FROM diff_reader")
+>       record = run("vm", "cref")
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_trust.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_trust.py:41: in run
+    return compare.compare(reader, (SCHEMA, before), (SCHEMA, after), list(key), _hooks=hooks, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <psycopg.Connection [BAD] at 0x78bf88ef77d0>
+before = ('trust', 'vm'), after = ('trust', 'cref'), key = ['id'], exclude = ()
+max_examples = 20, timeout = 300.0, show_values = False, _hooks = None
+
+    def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXAMPLES, timeout=DEFAULT_TIMEOUT, show_values=False,
+                _hooks=None):
+        """The diff record of two relations ((schema, name) each) on `key`, read in one snapshot as the connection's role.
+    
+        The connection must be in autocommit mode: the engine begins and ends its own transaction. `exclude` names columns left out
+        of the value comparison, `max_examples` caps each kind of example (0 gives counts only), `timeout` is a deadline in seconds
+        for the whole run, and `show_values` adds the before and after values of changed examples."""
+        if not connection.autocommit:
+            raise EngineError("connection", "autocommit_required")
+        hooks = _hooks or {}
+        session = Session(connection, timeout, hooks)
+        try:
+            record, classes, relations = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
+            return record
+        except EngineError:
+            raise
+        except psycopg.errors.InsufficientPrivilege:
+            # PostgreSQL gives row-level security and a missing privilege the same SQLSTATE: the catalog tells them apart
+            session.finish()
+>           raise EngineError("database", "row_security" if catalog.has_row_security(connection, session.oids) else "permission_denied") from None
+E           table_diff.errors.EngineError: database: permission_denied
+
+src/table_diff/compare.py:493: EngineError
+=========================== short test summary info ============================
+FAILED tests/test_trust.py::test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_is_incomplete_not_an_error
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.23s

@@ -1,0 +1,1 @@
+>       assert record["not_compared"] == [opaque("after", "function"), opaque("before", "function")]

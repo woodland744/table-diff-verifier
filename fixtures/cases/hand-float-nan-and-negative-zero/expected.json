@@ -1,0 +1,7 @@
+{"case": "hand-float-nan-and-negative-zero", "expected_version": 1, "result": {
+ "outcome": "different", "exit": 1, "complete": true, "timed_out": false, "key": ["id"], "excluded": [],
+ "schema": {"added": [], "removed": [], "retyped": [], "order_changed": false},
+ "columns": {"key": ["id"], "compared": ["f"], "excluded": [], "one_side": [], "not_compared": []},
+ "rows": {"before": 5, "after": 5, "paired": 5, "only_before": 0, "only_after": 0, "unchanged": 4, "changed": 1, "duplicate_keys": {"before": 0, "after": 0}, "duplicate_rows": {"before": 0, "after": 0}, "withheld_by_other_side": {"before": 0, "after": 0}, "null_key_rows": {"before": 0, "after": 0}},
+ "changed": {"f": 1}, "not_compared": [],
+ "examples": {"only_before": [], "only_after": [], "duplicate_before": [], "duplicate_after": [], "null_key_before": [], "null_key_after": [], "changed": {"f": [["5"]]}}}}

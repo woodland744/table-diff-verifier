@@ -1,0 +1,21 @@
+F
+=================================== FAILURES ===================================
+________________ test_header_rejects_any_other_status[passed!] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_header_rejects_any_other_0')
+status = 'passed!'
+
+    @pytest.mark.parametrize("status", ["ok", "PASSED", "passed!", "passed\n", "pending", "pending: ", "pending:x", ""])
+    def test_header_rejects_any_other_status(tmp_path, status):
+        out = tmp_path / "header.json"
+        result = run("header", "--facts", str(write_facts(tmp_path)), "--out", str(out), "--check", f"compose={status}")
+>       assert "status must be passed, failed, unavailable or 'pending: <reason>'" in result.stderr, result.stderr
+E       AssertionError: 
+E       assert "status must be passed, failed, unavailable or 'pending: <reason>'" in ''
+E        +  where '' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.aX7PwQ/repo/scripts/evidence.py'...code=0, stdout='evidence header: /tmp/pytest-of-app/pytest-0/test_header_rejects_any_other_0/header.json\n', stderr='').stderr
+
+tests/infra/test_evidence.py:74: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_evidence.py::test_header_rejects_any_other_status[passed!]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.28s

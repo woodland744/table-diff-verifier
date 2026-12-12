@@ -1,0 +1,1 @@
+>           assert result == [("x.md", 2, code)] and canary not in repr(result)

@@ -1,0 +1,2 @@
+>       record = run("p", "pref")
+>               raise EngineError("engine", "partition_mismatch")

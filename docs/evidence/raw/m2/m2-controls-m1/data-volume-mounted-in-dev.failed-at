@@ -1,0 +1,1 @@
+>       assert not any("pgdata" in line for line in lines)

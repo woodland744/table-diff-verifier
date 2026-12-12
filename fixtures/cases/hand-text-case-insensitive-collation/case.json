@@ -1,0 +1,7 @@
+{"case": "hand-text-case-insensitive-collation", "kind": "hand", "covers": ["R7", "AE5"],
+ "collations": {"ci": {"locale": "und-u-ks-level2"}},
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "v", "type": "text", "collation": "ci"}],
+            "rows": [[1, "A"], [2, "same"]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "v", "type": "text", "collation": "ci"}],
+           "rows": [[1, "a"], [2, "same"]]},
+ "key": ["id"], "exclude": []}

@@ -1,0 +1,2 @@
+>               record = compare.compare(shadowed, before, after, ["id"])
+>               raise EngineError("engine", "partition_mismatch")

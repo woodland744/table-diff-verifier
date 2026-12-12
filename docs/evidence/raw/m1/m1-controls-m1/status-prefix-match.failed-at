@@ -1,0 +1,1 @@
+>       assert "status must be passed, failed, unavailable or 'pending: <reason>'" in result.stderr, result.stderr

@@ -1,0 +1,17 @@
+{
+  "hardening_problems": [],
+  "walk_problems": [],
+  "manifest_entries": 5588,
+  "mounts": [
+    "bin",
+    "cases",
+    "expected"
+  ],
+  "mounts_ok": true,
+  "packages_importable": [],
+  "forbidden_paths": [],
+  "replay_cases": 332,
+  "replay_problems": [],
+  "uid": 1000,
+  "result": "passed"
+}

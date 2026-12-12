@@ -1,0 +1,31 @@
+ Network dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4_secrets"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4_pgdata"  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261211t020019z-4d9ed4-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_trust.py 
+race outcomes over 30 runs and 210 attach/detach cycles: [(('different', True, ()), 14), (('incomplete', False, ('relation_changed',)), 16)]
+.                                                    [100%]
+
+============================== 1 passed in 2.25s ===============================

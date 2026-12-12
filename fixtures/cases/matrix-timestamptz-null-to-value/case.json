@@ -1,0 +1,65 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "timestamptz"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    "2026-01-02T03:04:05.123456+00:00"
+   ],
+   [
+    2,
+    "2026-01-02T03:04:05.123456+00:00"
+   ],
+   [
+    3,
+    "2026-01-02T03:04:05.123456+00:00"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "timestamptz"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    "2026-01-02T03:04:05.123456+00:00"
+   ],
+   [
+    2,
+    "2026-01-02T03:04:05.123456+00:00"
+   ],
+   [
+    3,
+    null
+   ]
+  ]
+ },
+ "case": "matrix-timestamptz-null-to-value",
+ "covers": [
+  "R7"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

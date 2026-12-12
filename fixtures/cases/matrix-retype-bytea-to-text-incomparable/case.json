@@ -1,0 +1,52 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "text"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    "ab"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "bytea"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    {
+     "hex": "6162"
+    }
+   ]
+  ]
+ },
+ "case": "matrix-retype-bytea-to-text-incomparable",
+ "covers": [
+  "R8",
+  "R12"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

@@ -1,0 +1,41 @@
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_ae6_a_comparison_over_its_time_limit_is_incomplete_with_the_time_out_reason_and_no_final_counts _
+
+slow = (('eng_slow', 'before_v'), ('eng_slow', 'base'))
+
+    def test_ae6_a_comparison_over_its_time_limit_is_incomplete_with_the_time_out_reason_and_no_final_counts(slow):
+        before, after = slow
+        started = time.monotonic()
+        with connect("diff_reader") as reader:
+            record = compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})
+        assert time.monotonic() - started < 5
+>       assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, True)
+E       AssertionError: assert ('identical', 0, False, True) == ('incomplete', 2, False, True)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_compare.py:347: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_compare.py::test_ae6_a_comparison_over_its_time_limit_is_incomplete_with_the_time_out_reason_and_no_final_counts
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 1.45s

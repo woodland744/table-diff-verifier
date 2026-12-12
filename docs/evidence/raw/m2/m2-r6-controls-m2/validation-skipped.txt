@@ -1,0 +1,47 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t235334z-92f395_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t235334z-92f395-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_a_materialized_view_refreshed_during_the_run_is_detected_and_nothing_is_reported_as_final[vm] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x7a1320eccad0>
+relation = 'vm'
+
+    @pytest.mark.parametrize("relation", ["m", "vm"])
+    def test_a_materialized_view_refreshed_during_the_run_is_detected_and_nothing_is_reported_as_final(loader, relation):
+        matview_pair(loader)
+    
+        def refresh():
+            with connect("fixture_loader") as other:
+                other.execute(f"DELETE FROM {SCHEMA}.t WHERE id = 2")
+                other.execute(f"REFRESH MATERIALIZED VIEW {SCHEMA}.m")
+    
+        with connect("diff_reader") as reader:
+            record = compare.compare(reader, (SCHEMA, relation), (SCHEMA, "t"), ["id"], _hooks={"after_catalog": refresh})
+>       assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, False)
+E       AssertionError: assert ('different', 1, True, False) == ('incomplete'... False, False)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         Use -v to get more diff
+
+tests/test_consistency.py:217: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_consistency.py::test_a_materialized_view_refreshed_during_the_run_is_detected_and_nothing_is_reported_as_final[vm]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.21s

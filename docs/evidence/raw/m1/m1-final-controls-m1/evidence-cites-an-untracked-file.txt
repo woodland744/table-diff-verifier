@@ -1,0 +1,5 @@
+FAIL: docs/evidence/m1.md cites a raw file that is not tracked
+ok: control: a cited file that does not exist fails
+ok: control: a cited file that exists but is untracked fails
+ok: control: a document citing nothing fails
+test_evidence_files: 1 failure(s)

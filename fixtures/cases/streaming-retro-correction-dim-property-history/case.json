@@ -1,0 +1,104 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "natural_key",
+    "type": "text"
+   },
+   {
+    "name": "revision",
+    "type": "int4"
+   },
+   {
+    "name": "valid_from",
+    "type": "timestamptz"
+   },
+   {
+    "name": "valid_to",
+    "type": "timestamptz"
+   },
+   {
+    "name": "is_current",
+    "type": "bool"
+   },
+   {
+    "name": "region",
+    "type": "text"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    "P1",
+    1,
+    "2025-06-01T00:00:00.000000Z",
+    "2026-01-01T00:00:00.000000Z",
+    false,
+    "north"
+   ],
+   [
+    "P1",
+    2,
+    "2026-01-01T00:00:00.000000Z",
+    "9999-12-31T00:00:00.000000Z",
+    true,
+    "south"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "natural_key",
+    "type": "text"
+   },
+   {
+    "name": "revision",
+    "type": "int4"
+   },
+   {
+    "name": "valid_from",
+    "type": "timestamptz"
+   },
+   {
+    "name": "valid_to",
+    "type": "timestamptz"
+   },
+   {
+    "name": "is_current",
+    "type": "bool"
+   },
+   {
+    "name": "region",
+    "type": "text"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    "P1",
+    1,
+    "2025-06-01T00:00:00.000000Z",
+    "9999-12-31T00:00:00.000000Z",
+    true,
+    "north"
+   ]
+  ]
+ },
+ "case": "streaming-retro-correction-dim-property-history",
+ "covers": [
+  "R18"
+ ],
+ "exclude": [],
+ "key": [
+  "natural_key",
+  "revision"
+ ],
+ "kind": "streaming",
+ "origin": {
+  "after_phase": 2,
+  "before_phase": 1,
+  "file": "fixtures/streaming/retro-correction.json",
+  "table": "dim_property_history"
+ }
+}

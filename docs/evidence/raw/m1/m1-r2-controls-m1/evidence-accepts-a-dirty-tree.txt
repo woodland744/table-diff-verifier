@@ -1,0 +1,21 @@
+F
+=================================== FAILURES ===================================
+___________________ test_header_refuses_a_dirty_working_tree ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_header_refuses_a_dirty_wo0')
+
+    def test_header_refuses_a_dirty_working_tree(tmp_path):
+        facts = write_facts(tmp_path)
+        host = json.loads((facts / "host.json").read_text("utf-8"))
+        (facts / "host.json").write_text(json.dumps({**host, "git_dirty": True}), "utf-8")
+        out = tmp_path / "header.json"
+        result = run("header", "--facts", str(facts), "--out", str(out))
+>       assert result.returncode == 1 and "the working tree is not clean" in result.stderr
+E       AssertionError: assert (0 == 1)
+E        +  where 0 = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.OzDfLb/repo/scripts/evidence.py'...code=0, stdout='evidence header: /tmp/pytest-of-app/pytest-0/test_header_refuses_a_dirty_wo0/header.json\n', stderr='').returncode
+
+tests/infra/test_evidence.py:48: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_evidence.py::test_header_refuses_a_dirty_working_tree
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.30s

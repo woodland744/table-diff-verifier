@@ -1,0 +1,1 @@
+>       assert {item["class"] for item in record["not_compared"] if item["side"] == "before"} >= {"function"}

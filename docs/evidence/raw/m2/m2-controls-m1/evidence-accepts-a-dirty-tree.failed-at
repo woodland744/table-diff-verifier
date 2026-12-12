@@ -1,0 +1,1 @@
+>       assert result.returncode == 1 and "the working tree is not clean" in result.stderr

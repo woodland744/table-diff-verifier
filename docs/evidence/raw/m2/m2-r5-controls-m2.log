@@ -1,0 +1,68 @@
+ok: collation-not-forced fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: key-collation-not-forced fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: duplicates-paired fails at: raise EngineError("engine", "partition_mismatch")
+ok: one-side-duplicate-paired-on-the-other-side fails at: raise EngineError("engine", "partition_mismatch")
+ok: null-keys-paired fails at: raise EngineError("engine", "partition_mismatch")
+ok: unchanged-miscounted fails at: assert rows["paired"] == rows["unchanged"] + rows["changed"]
+ok: duplicate-key-not-reported fails at: assert {k: got[k] for k in got} == {k: want[k] for k in got}
+ok: retype-compared-as-text fails at: raise EngineError("database", "database_error") from None
+ok: values-compared-as-text fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: unsupported-type-compared fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: a-borrowed-type-name-trusted fails at: assert column.type_name == "text" and column.type_schema == probe and rules.family_of(column) is None
+ok: join-drops-unpaired-rows fails at: raise EngineError("engine", "partition_mismatch")
+ok: snapshot-not-repeatable-read fails at: assert record["rows"]["after"] == 2 and record["rows"]["only_after"] == 0 and record["outcome"] == "identical"
+ok: timeout-treated-as-identical fails at: assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, True)
+ok: deadline-applied-per-statement fails at: assert compare.compare(reader, before, after, ["id"], timeout=1.0, _hooks={"statement": slow_statements})["timed_out"] is True
+ok: key-order-matters fails at: assert compare.compare(reader, before, after, case["key"], case.get("exclude") or ()) == base
+ok: examples-ordered-by-text-not-by-key fails at: assert record["examples"]["only_before"] == [["19991"], ["19992"]] and record["examples"]["changed"]["v"] == [["1000"], ["2000"]]
+ok: string-built-sql fails at: assert violations(tree) == [], path.name
+ok: relation-name-in-an-error fails at: assert (caught.value.role, caught.value.code) == ("before", "relation_not_found") and name not in str(caught.value)
+ok: a-key-can-be-excluded fails at: with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:
+ok: snapshot-taken-before-the-locks fails at: assert (record["outcome"], record["complete"]) == ("identical", True), record
+ok: lock-wait-not-bounded-by-the-deadline fails at: assert not self.is_alive()
+ok: validation-skipped fails at: assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("incomplete", 2, False, False)
+ok: row-security-left-on fails at: with pytest.raises(EngineError) as caught:
+ok: row-security-error-reported-as-a-privilege fails at: assert (caught.value.role, caught.value.code) == ("database", "row_security")
+ok: search-path-left-to-the-role fails at: record = compare.compare(shadowed, before, after, ["id"])
+ok: counts-dropped-when-the-examples-time-out fails at: assert (record["outcome"], record["exit"], record["complete"], record["timed_out"]) == ("different", 1, False, True)
+ok: examples-read-by-more-than-one-statement fails at: assert labels == ["totals", "totals", "counts", "examples"]
+ok: surrogate-reaches-the-parser fails at: reader(text)
+ok: bootstrap-name-alone-is-trusted fails at: assert result.returncode == 1 and "FAIL container_user_mismatch" in result.stdout and "pid 11 (" in result.stdout
+ok: nothing-checked-when-every-process-is-set-aside fails at: assert result.returncode == 1
+ok: later-edit-not-checked fails at: FAIL: control: an unlisted edit was not found
+ok: rules-row-reclassified fails at: assert problems(DOC.read_bytes().decode("utf-8"), EXPECTED) == ([], [], [])
+ok: closure-omits-the-inheritance-tree fails at: assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+ok: view-definition-not-fingerprinted fails at: assert found is not None and closure_of("v") != before
+ok: opaque-rule-removed fails at: assert sorted(record["not_compared"], key=repr) == sorted(
+ok: materialized-view-not-locked-by-name fails at: assert seen["members"] == ["c", "m", "p", "p1", "p11", "t", "v1", "v2", "v3"] and seen["unlocked"] == []
+ok: row-security-read-from-the-message fails at: assert catalog.has_row_security(reader, [oids["guarded"]]) is True
+ok: section-7-names-a-test-that-does-not-exist fails at: assert problems(DOC.read_bytes().decode("utf-8"), EXPECTED) == ([], [], [])
+ok: case-data-edit-not-checked fails at: FAIL: control: an unlisted edit of case.json after the engine was not found
+ok: stable-functions-trusted fails at: assert classes(record) == sorted(expected), (name, classes(record))
+ok: relations-named-by-the-rule-not-checked fails at: assert record["complete"] is False and record["rows"] is None
+ok: rule-shape-not-guarded fails at: assert record["complete"] is False and record["rows"] is None
+ok: an-audited-function-dropped-from-the-list fails at: assert record["not_compared"] == [] and record["complete"] is True and record["rows"] is not None, (name, record["not_compared"])
+ok: validation-after-the-release fails at: assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+ok: index-locks-reported-as-data fails at: assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]
+ok: catalog-locks-reported-as-data fails at: assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]
+ok: a-data-table-read-but-not-recorded-is-ignored fails at: assert catalog.unrecorded_locks(second, pid, recorded_y) == [x]
+ok: a-member-the-role-cannot-lock-is-an-error fails at: record = run("vm", "cref")
+ok: columns-not-fingerprinted fails at: assert closure() != before
+ok: replay-ignores-char-padding fails at: assert (problems, count) == ([], 332)
+ok: replay-nan-unequal fails at: assert (problems, count) == ([], 332)
+ok: replay-pairs-duplicates fails at: assert (problems, count) == ([], 332)
+ok: expected-count-changed fails at: assert (problems, count) == ([], 332)
+ok: expected-count-changed-engine fails at: assert record == json.loads((CASES / name / "expected.json").read_bytes())["result"]
+ok: commit-order-check-disabled fails at: FAIL: control: an early engine file was not found
+ok: evidence-row-flipped fails at: assert mismatches(DOC.read_bytes().decode("utf-8"), EXPECTED) == []
+ok: evidence-leaves-a-tracked-raw-file-uncited fails at: FAIL: tracked raw files that docs/evidence/m2.md does not cite
+ok: vartype-not-a-root fails at: assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+ok: containers-not-resolved fails at: assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+ok: reg-types-not-matched-by-oid fails at: assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+ok: stable-type-output-trusted fails at: assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+ok: audited-type-io-widened fails at: assert [name for name in opaque if not name.startswith("_")] == EXPECTED_OPAQUE
+ok: lock-pid-taken-from-the-client fails at: assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+ok: recorded-locks-not-required fails at: assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+ok: missing-locks-report-nothing fails at: assert catalog.missing_locks(second, 0, recorded) == [oid]
+ok: input-privilege-reported-as-not-lockable fails at: with pytest.raises(EngineError) as caught:
+m2_controls: passed (every mutation failed its guarding test at the assertion under test)

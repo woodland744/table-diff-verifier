@@ -1,0 +1,2 @@
+>       assert_partitions(record, reader, before, after)
+>       assert rows["paired"] == rows["unchanged"] + rows["changed"]

@@ -1,0 +1,76 @@
+ Volume "dc-table-diff-verifier-run-m2-20261204t201509z-badaa5_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t201509z-badaa5_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261204t201509z-badaa5_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261204t201509z-badaa5_secrets"  Created
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261204t201509z-badaa5-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+______ test_an_operator_in_the_roles_search_path_cannot_redefine_equality ______
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758e550dcfb0>
+
+    def test_an_operator_in_the_roles_search_path_cannot_redefine_equality(loader):
+        before, after = pair(loader, [(1, "a"), (2, "b")], [(1, "a"), (2, "CHANGED")])
+        loader.execute("DROP SCHEMA IF EXISTS shadow CASCADE")
+        loader.execute("CREATE SCHEMA shadow")
+        loader.execute("CREATE FUNCTION shadow.always(text, text) RETURNS boolean LANGUAGE sql IMMUTABLE AS 'SELECT true'")
+        loader.execute("CREATE FUNCTION shadow.always_int(int4, int4) RETURNS boolean LANGUAGE sql IMMUTABLE AS 'SELECT true'")
+        loader.execute("CREATE OPERATOR shadow.= (LEFTARG = text, RIGHTARG = text, FUNCTION = shadow.always)")
+        loader.execute("CREATE OPERATOR shadow.= (LEFTARG = int4, RIGHTARG = int4, FUNCTION = shadow.always_int)")
+        loader.execute("GRANT USAGE ON SCHEMA shadow TO diff_reader")
+        loader.execute("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA shadow TO diff_reader")
+        try:
+            with connect("diff_reader") as shadowed:
+                shadowed.execute("SET search_path = shadow, pg_catalog")
+                assert shadowed.execute("SELECT 'a'::text = 'b'::text").fetchone() == (True,)          # the trap is live
+>               record = compare.compare(shadowed, before, after, ["id"])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_consistency.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/table_diff/compare.py:419: in compare
+    record, classes, relations = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/table_diff/compare.py:395: in execute
+    counts, changed = read_counts(session, plan, totals_before, totals_after)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+session = <table_diff.compare.Session object at 0x758e550dd040>
+plan = <table_diff.compare.Plan object at 0x758e550dcd40>
+totals_before = (2, 0), totals_after = (2, 0)
+
+    def read_counts(session, plan, totals_before, totals_after):
+        row = session.run(plan.counts(), label="counts")[0]
+        dup_keys_b, dup_keys_a, dup_rows_b, dup_rows_a, held_b, held_a, paired, only_b, only_a, changed_rows, *per_column = row
+        counts = {
+            "before": totals_before[0], "after": totals_after[0], "paired": paired, "only_before": only_b, "only_after": only_a,
+            "unchanged": paired - changed_rows, "changed": changed_rows,
+            "duplicate_keys": {"before": dup_keys_b, "after": dup_keys_a}, "duplicate_rows": {"before": dup_rows_b, "after": dup_rows_a},
+            "withheld_by_other_side": {"before": held_b, "after": held_a}, "null_key_rows": {"before": totals_before[1], "after": totals_after[1]},
+        }
+        for side, only in (("before", "only_before"), ("after", "only_after")):
+            classes = (counts["paired"] + counts[only] + counts["duplicate_rows"][side] + counts["withheld_by_other_side"][side]
+                       + counts["null_key_rows"][side])
+            if classes != counts[side]:
+>               raise EngineError("engine", "partition_mismatch")
+E               table_diff.errors.EngineError: engine: partition_mismatch
+
+src/table_diff/compare.py:338: EngineError
+=========================== short test summary info ============================
+FAILED tests/test_consistency.py::test_an_operator_in_the_roles_search_path_cannot_redefine_equality
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.22s

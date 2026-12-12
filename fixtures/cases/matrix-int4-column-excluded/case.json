@@ -1,0 +1,67 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    3,
+    10
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "int4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    3,
+    10
+   ]
+  ]
+ },
+ "case": "matrix-int4-column-excluded",
+ "covers": [
+  "R5"
+ ],
+ "exclude": [
+  "v"
+ ],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

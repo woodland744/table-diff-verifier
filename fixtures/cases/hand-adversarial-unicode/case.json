@@ -1,0 +1,6 @@
+{"case": "hand-adversarial-unicode", "kind": "hand", "covers": ["R21"],
+ "before": {"schema": "σχήμα", "relation": "πίνακας", "columns": [{"name": "ключ", "type": "int4"}, {"name": "τιμή", "type": "text"}],
+            "rows": [[1, "α"], [2, "β"]]},
+ "after": {"schema": "σχήμα", "relation": "πίνακας_μετά", "columns": [{"name": "ключ", "type": "int4"}, {"name": "τιμή", "type": "text"}],
+           "rows": [[1, "α"], [2, "γ"]]},
+ "key": ["ключ"], "exclude": []}

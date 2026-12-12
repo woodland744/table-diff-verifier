@@ -1,0 +1,143 @@
+ Network dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_default  Creating
+ Network dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_default  Created
+ Volume "dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_secrets"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26_pgdata"  Created
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-secrets-1  Creating
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-secrets-1  Created
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-postgres-1  Creating
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-postgres-1  Created
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-secrets-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-secrets-1  Started
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-postgres-1  Starting
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-postgres-1  Started
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-secrets-1  Exited
+ Container dc-table-diff-verifier-run-ci-20261208t201347z-6ecd26-postgres-1  Healthy
+stack baseline:
+dev 2dcd2c20994ba6ece4c42eb443baba6602044163e25bcbc94fd92c56e1e68232 2026-12-08T20:13:55.754011255Z 0
+oracle cb7afc1046ff33442dece311eeed4823ade893249860dd05664f9f9f8dd87ba2 2026-12-08T20:13:56.106064047Z 0
+postgres 1b1678514b40e5e5f748b45bb62c4fa0f9793fa68453acdc3eb8b7590dfceea1 2026-12-08T20:13:49.807132719Z 0
+dev: 1.00 CPUs, 1280 MiB
+oracle: 0.20 CPUs, 256 MiB
+postgres: 1.00 CPUs, 1024 MiB
+tools: 2.20 CPUs, 2560 MiB
+secrets: 0.10 CPUs, 64 MiB
+containers: 3 checked
+running dc total: 2.20 CPUs, 2560 MiB
+negative bind_outside_repo: failed as expected (volume etc binds /etc)
+negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])
+negative docker_socket: failed as expected (dev mounts /var/run/docker.sock)
+negative host_network: failed as expected (dev network_mode: host)
+negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+negative privileged: failed as expected (dev privileged: True)
+negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+negative unlabelled: failed as expected (service dev)
+negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+negative container_replaced: failed as expected
+negative dirty_tree: failed as expected
+negative stack_not_running: failed as expected
+negative stale_image_tree: failed as expected
+check_compose: passed
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace
+configfile: pyproject.toml
+testpaths: tests
+collected 2907 items
+
+tests/infra/test_check_compose.py ...................................... [  1%]
+........................................................................ [  3%]
+.................................................                        [  5%]
+tests/infra/test_evidence.py .........................                   [  6%]
+tests/infra/test_oracle_hardening.py .......                             [  6%]
+tests/test_cases_engine.py ............................................. [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+...............................................................          [ 52%]
+tests/test_catalog.py .................                                  [ 52%]
+tests/test_closure.py ........................                           [ 53%]
+tests/test_compare.py ........................................           [ 55%]
+tests/test_consistency.py ......................                         [ 55%]
+tests/test_credentials.py .......                                        [ 56%]
+tests/test_evidence_m1.py ..                                             [ 56%]
+tests/test_evidence_m2.py ..                                             [ 56%]
+tests/test_expectations_shape.py ....................................... [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+.........                                                                [ 67%]
+tests/test_fixtures.py ................................................. [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+....................................................................     [ 91%]
+tests/test_identifiers.py .............................................. [ 93%]
+.............                                                            [ 93%]
+tests/test_no_line_splitting.py ........................                 [ 94%]
+tests/test_no_string_built_sql.py ...                                    [ 94%]
+tests/test_replay.py ..................                                  [ 95%]
+tests/test_roles.py ........................................             [ 96%]
+tests/test_rules_section7.py ..                                          [ 96%]
+tests/test_rules_semantics.py .................................          [ 97%]
+tests/test_text_hygiene.py ...                                           [ 97%]
+tests/test_trust.py .................................
+race outcomes over 30 runs and 217 attach/detach cycles: [(('different', True, ()), 7), (('incomplete', False, ('relation_changed',)), 23)]
+..                  [ 99%]
+tests/test_types.py ........................                             [100%]
+
+======================= 2907 passed in 196.16s (0:03:16) =======================
+dev: 1.00 CPUs, 1280 MiB
+oracle: 0.20 CPUs, 256 MiB
+postgres: 1.00 CPUs, 1024 MiB
+tools: 2.20 CPUs, 2560 MiB
+secrets: 0.10 CPUs, 64 MiB
+containers: 3 checked
+running dc total: 2.20 CPUs, 2560 MiB
+negative bind_outside_repo: failed as expected (volume etc binds /etc)
+negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])
+negative docker_socket: failed as expected (dev mounts /var/run/docker.sock)
+negative host_network: failed as expected (dev network_mode: host)
+negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+negative privileged: failed as expected (dev privileged: True)
+negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+negative unlabelled: failed as expected (service dev)
+negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+negative container_replaced: failed as expected
+negative dirty_tree: failed as expected
+negative stack_not_running: failed as expected
+negative stale_image_tree: failed as expected
+check_compose: passed

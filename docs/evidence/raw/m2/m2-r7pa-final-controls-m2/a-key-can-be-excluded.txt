@@ -1,0 +1,40 @@
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261210t154517z-d4e33c-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_bad_inputs_are_errors_naming_the_role_and_the_rule[key5-exclude5-exclude-key_column] _
+
+key = ['id'], exclude = ['id'], role = 'exclude', code = 'key_column'
+
+    @pytest.mark.parametrize(("key", "exclude", "role", "code"), [
+        ([], (), "key", "empty"), (["id", "id"], (), "key", "duplicate_column"), (["nope"], (), "key", "missing_column"),
+        (["id"], ["nope"], "exclude", "unknown_column"), (["d"], (), "key", "unsupported_type"), (["id"], ["id"], "exclude", "key_column"),
+    ])
+    def test_bad_inputs_are_errors_naming_the_role_and_the_rule(key, exclude, role, code):
+        case = make_case("eng-inputs", ([("id", INT), ("d", "jsonb")], [[1, "{}"]]), ([("id", INT), ("d", "jsonb")], [[1, "{}"]]), ["id"])
+        before, after = load(case)
+>       with connect("diff_reader") as reader, pytest.raises(EngineError) as caught:
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE EngineError
+
+tests/test_compare.py:161: Failed
+=========================== short test summary info ============================
+FAILED tests/test_compare.py::test_bad_inputs_are_errors_naming_the_role_and_the_rule[key5-exclude5-exclude-key_column]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.25s

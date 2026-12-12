@@ -1,0 +1,10 @@
+ok: every raw file docs/evidence/m1.md cites is tracked (34 names)
+ok: every tracked raw file under docs/evidence/raw/m1 is cited
+ok: every raw file docs/evidence/m2.md cites is tracked (41 names)
+FAIL: tracked raw files that docs/evidence/m2.md does not cite: 0 (first: docs/evidence/raw/m2/m2-commit-order.txt)
+ok: control: a cited file that does not exist fails
+ok: control: a cited file that exists but is untracked fails
+ok: control: a document citing nothing fails
+ok: control: only the uncited tracked file is reported
+ok: control: nothing is reported when everything is cited
+test_evidence_files: 1 failure(s)

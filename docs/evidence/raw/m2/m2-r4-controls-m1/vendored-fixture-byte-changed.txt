@@ -1,0 +1,19 @@
+F
+=================================== FAILURES ===================================
+_ test_the_vendored_file_is_the_one_sources_json_records_and_no_host_path_is_recorded _
+
+    def test_the_vendored_file_is_the_one_sources_json_records_and_no_host_path_is_recorded():
+        sources = json.loads((REPO / "fixtures" / "SOURCES.json").read_bytes())
+        assert [s["target"] for s in sources] == ["fixtures/streaming/retro-correction.json"]
+        for entry in sources:
+>           assert hashlib.sha256((REPO / entry["target"]).read_bytes()).hexdigest() == entry["sha256"]
+E           AssertionError: assert 'c10cf49147d4...3cc16b4a74a93' == '71064fe00f03...c8f657687614b'
+E             
+E             - 71064fe00f039ad67abe66c742a77bed9e3d18ad0d83be75ab5c8f657687614b
+E             + c10cf49147d49fe1bbc8c2db0d52896f600a346e61683dac9953cc16b4a74a93
+
+tests/test_fixtures.py:97: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fixtures.py::test_the_vendored_file_is_the_one_sources_json_records_and_no_host_path_is_recorded
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.10s

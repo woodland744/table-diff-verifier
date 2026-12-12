@@ -1,0 +1,50 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "bool"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    true
+   ]
+  ]
+ },
+ "case": "matrix-retype-bool-to-int4-incomparable",
+ "covers": [
+  "R8",
+  "R12"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

@@ -1,0 +1,18 @@
+F
+=================================== FAILURES ===================================
+_________________ test_no_two_matrix_cases_hold_the_same_data __________________
+
+    def test_no_two_matrix_cases_hold_the_same_data():
+        seen = {}
+        for relative, data in gen_matrix.generate().items():
+            case = json.loads(data)
+            content = json.dumps({k: case[k] for k in ("before", "after", "key", "exclude")}, sort_keys=True)
+>           assert content not in seen, (relative, seen[content])
+E           AssertionError: ('matrix-int2-key-duplicate-before-and-another-key-changed/case.json', 'matrix-int2-key-duplicate-before/case.json')
+E           assert '{"after": {"columns": [{"name": "k", "type": "int2"}, {"name": "n", "type": "int4"}], "relation": "after", "rows": [[...: "n", "type": "int4"}], "relation": "before", "rows": [[1, 1], [2, 2], [3, 3], [1, 9]]}, "exclude": [], "key": ["k"]}' not in {'{"after": {"columns": [{"name": "id", "type": "int4"}, {"name": "v", "type": "int2"}], "relation": "after", "rows": ...before", "rows": [[1, 1], [2, 1], [3, 1]]}, "exclude": [], "key": ["id"]}': 'matrix-int2-value-to-null/case.json', ...}
+
+tests/test_fixtures.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fixtures.py::test_no_two_matrix_cases_hold_the_same_data - ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.14s

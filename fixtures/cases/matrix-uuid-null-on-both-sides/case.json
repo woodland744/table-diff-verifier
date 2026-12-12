@@ -1,0 +1,65 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "uuid"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    "00000000-0000-0000-0000-000000000001"
+   ],
+   [
+    2,
+    null
+   ],
+   [
+    3,
+    "00000000-0000-0000-0000-000000000001"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "uuid"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    "00000000-0000-0000-0000-000000000001"
+   ],
+   [
+    2,
+    null
+   ],
+   [
+    3,
+    "00000000-0000-0000-0000-000000000001"
+   ]
+  ]
+ },
+ "case": "matrix-uuid-null-on-both-sides",
+ "covers": [
+  "R7"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

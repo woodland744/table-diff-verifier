@@ -1,0 +1,7 @@
+ Network dc-table-diff-verifier-run-ci-20261204t201022z-518b0a_default  Creating
+ Network dc-table-diff-verifier-run-ci-20261204t201022z-518b0a_default  Created
+ Volume "dc-table-diff-verifier-run-ci-20261204t201022z-518b0a_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261204t201022z-518b0a_secrets"  Created
+ Volume "dc-table-diff-verifier-run-ci-20261204t201022z-518b0a_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-ci-20261204t201022z-518b0a_pgdata"  Created
+evidence header: docs/evidence/raw/header-20261204T201022Z.json

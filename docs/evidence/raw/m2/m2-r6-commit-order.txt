@@ -1,0 +1,23 @@
+# generated at 02ead86 by: git log --reverse --format='%h %s' 22c98b1..02ead86
+ff82814 test(m2-r6): node-tag and field allowlist, JSON_VALUE types, composite shape, server-side cancellation of the examples, pinned settings (red until the fixes)
+d58392c test(m2-r6): the no-change composite case compares equal text
+87114c8 test(m2-r6): corpus entry for a row constructor, the narrower-list scan test, rename-and-back, the phantom-entry pin, the failure message of the cancellation test
+6614f81 docs(m2-r6): decision 0009 (fail-closed node allowlist, composites fingerprinted, savepoint, pinned settings, the reasons table), 0008 item 4 corrected, rules section 7 rows 19 to 21
+81476b9 fix(m2-r6): node tag and field allowlists, composites fingerprinted, the examples in a savepoint with the pid read at the snapshot, timezone_abbreviations and array_nulls pinned
+06ca5d1 test(m2-r6): controls for the node allowlist, composites, the savepoint and the pinned settings; the allowlist names the round-6 rules update
+206a997 test(m2-r6): two controls re-aimed (the range frame is what the old shape guard still alone refuses; the savepoint is what keeps the locks); decision 0009 item 4 says why
+ad2529b test(m2-r6): the allowlist names the row 21 wording edit
+03b54f9 docs(m2-r6): round-6 evidence on ad2529b with raw logs; row 36 pending until the closing runs
+02ead86 test(m2-r6): the unforced race accepts the structural guard's partition_mismatch as an error outcome; a forced test shows the cause (ATTACH is not MVCC-safe); decision 0009 records it and the v0.1.1 follow-up
+
+== allowlist (tests/infra/commit_order_allowlist.txt)
+d31fe05 The engine commit also edited docs/comparison-rules.md (one sentence on excluded key columns) and decision 12's timetz test wording; found by the M2 review (P3-4), accepted after checking that no expected value changed.
+170bf98 M2 review round 2: section 7 lists every way a read is narrowed or shifted, and section 4 keeps counts that prove a difference across a time-out (product decision); no expected.json or matrix.tsv line is affected (the timeout cases are tests, not expectations).
+2f180305d Removal of the dead differs() from the replay (M2 review P3-5): behaviour-preserving, the 332-case replay and the oracle content walk are unchanged.
+24a666cc7 Rules section 7, foreign-table row: says the tool refuses them by construction and why no test exercises it (wording only; no expected value, no engine change).
+beae41402 Rules section 7 table normalised to three columns so every row carries a status the new pin test reads (format only; no expected value, no engine change).
+9f67a688e Rules section 7 rewritten around the read closure (round 3): a documentation change with decision 0007; no expected.json or matrix.tsv line is affected.
+def3880d1 Rules section 7 and decision 0007 updated for round 4 (known-good lists, validation under the locks): documentation only; no expected.json, matrix.tsv or case.json line is affected.
+50cfd844d Rules section 7 updated for round 5 (type closure, rows 9, 14, 17, 18; a PostgreSQL 18 virtual generated column note): documentation only; no expected.json, matrix.tsv or case.json line is affected
+6614f81 Rules section 7 updated for round 6 (composites, node kinds, the examples' savepoint; rows 19 to 21): documentation only; no expected.json, matrix.tsv or case.json line is affected
+206a9976d Rules section 7 row 21 wording (an error in a savepoint aborts only the subtransaction): documentation only; no expected.json, matrix.tsv or case.json line is affected

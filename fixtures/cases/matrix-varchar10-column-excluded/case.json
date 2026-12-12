@@ -1,0 +1,67 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "varchar(10)"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    "alpha"
+   ],
+   [
+    2,
+    "beta"
+   ],
+   [
+    3,
+    "alpha"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "varchar(10)"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    "alpha"
+   ],
+   [
+    2,
+    "alpha"
+   ],
+   [
+    3,
+    "alpha"
+   ]
+  ]
+ },
+ "case": "matrix-varchar10-column-excluded",
+ "covers": [
+  "R5"
+ ],
+ "exclude": [
+  "v"
+ ],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

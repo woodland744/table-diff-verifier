@@ -1,0 +1,564 @@
+ Network dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff_secrets"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff_pgdata"  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261208t181507z-4cdcff-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /workspace
+configfile: pyproject.toml
+collecting ... collected 83 items
+
+tests/test_types.py::test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical FAILED [  1%]
+tests/test_types.py::test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical FAILED [  2%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[a regtype] PASSED [  3%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[an aclitem array] FAILED [  4%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[array of an enum] FAILED [  6%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with a regclass] FAILED [  7%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with an enum] FAILED [  8%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[domain over a regclass array] FAILED [  9%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[domain over an enum] FAILED [ 10%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[money, whose output reads lc_monetary] FAILED [ 12%]
+tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[range over a user type] FAILED [ 13%]
+tests/test_types.py::test_a_plain_column_of_a_domain_over_a_builtin_type_is_not_opaque PASSED [ 14%]
+tests/test_types.py::test_a_view_that_passes_an_enum_column_through_is_opaque_the_cost_of_failing_closed FAILED [ 15%]
+tests/test_types.py::test_a_table_with_an_enum_column_is_not_a_view_and_is_still_complete PASSED [ 16%]
+tests/test_types.py::test_builtin_types_whose_input_and_output_do_not_read_the_catalog_stay_transparent[arrays and ranges of builtins] PASSED [ 18%]
+tests/test_types.py::test_builtin_types_whose_input_and_output_do_not_read_the_catalog_stay_transparent[json, uuid, bytea, inet] PASSED [ 19%]
+tests/test_types.py::test_builtin_types_whose_input_and_output_do_not_read_the_catalog_stay_transparent[records shown as text] PASSED [ 20%]
+tests/test_types.py::test_builtin_types_whose_input_and_output_do_not_read_the_catalog_stay_transparent[text, numbers and booleans] PASSED [ 21%]
+tests/test_types.py::test_builtin_types_whose_input_and_output_do_not_read_the_catalog_stay_transparent[the date and time family] PASSED [ 22%]
+tests/test_types.py::test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited FAILED [ 24%]
+tests/test_types.py::test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table FAILED [ 25%]
+tests/test_types.py::test_a_view_over_a_materialized_view_the_role_cannot_select_stays_not_lockable PASSED [ 26%]
+tests/test_types.py::test_validation_that_finds_none_of_the_engines_locks_fails_closed FAILED [ 27%]
+tests/test_types.py::test_the_locks_listed_for_a_backend_must_include_every_recorded_member FAILED [ 28%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[cast to a user type] PASSED [ 30%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[cast to regclass] PASSED [ 31%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[concat] PASSED [ 32%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[current_setting] PASSED [ 33%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[has_table_privilege] PASSED [ 34%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[information_schema] PASSED [ 36%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[pg_class] PASSED [ 37%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[pg_stat view] PASSED [ 38%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[random] PASSED [ 39%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[range frame] PASSED [ 40%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[statement_timestamp] PASSED [ 42%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[tablesample] PASSED [ 43%]
+tests/test_trust.py::test_a_view_that_reaches_anything_not_known_to_be_transparent_is_incomplete[to_regclass] PASSED [ 44%]
+tests/test_trust.py::test_the_reviewers_live_catalog_input_is_incomplete_not_identical PASSED [ 45%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[aggregate] PASSED [ 46%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[casts] PASSED [ 48%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[generate_series] PASSED [ 49%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[join] PASSED [ 50%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[now and the date family] PASSED [ 51%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[operators] PASSED [ 53%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[row comparison] PASSED [ 54%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[string_agg and array_agg] PASSED [ 55%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[text functions] PASSED [ 56%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[timestamp text round trip] PASSED [ 57%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[view over view] PASSED [ 59%]
+tests/test_trust.py::test_ordinary_views_with_builtins_stay_complete[window] PASSED [ 60%]
+tests/test_trust.py::test_a_table_with_an_index_and_large_values_is_complete_the_locks_on_indexes_and_toast_are_not_foreign PASSED [ 61%]
+tests/test_trust.py::test_the_non_immutable_functions_the_tool_trusts_exist_with_the_volatility_the_audit_recorded PASSED [ 62%]
+tests/test_trust.py::test_the_rule_text_the_scan_reads_has_the_shape_the_scan_assumes PASSED [ 63%]
+tests/test_trust.py::test_a_materialized_view_the_role_cannot_select_is_not_lockable_and_the_run_is_incomplete_not_an_error PASSED [ 65%]
+tests/test_trust.py::test_the_fingerprint_includes_the_columns_so_a_rename_swap_on_a_materialized_view_changes_it PASSED [ 66%]
+tests/test_trust.py::test_an_attach_in_the_window_and_a_detach_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 67%]
+tests/test_trust.py::test_an_inherit_in_the_window_and_a_no_inherit_queued_behind_the_engine_cannot_restore_the_recorded_state PASSED [ 68%]
+tests/test_trust.py::test_the_unforced_race_never_reports_identical_and_complete_for_relations_that_differ_in_every_committed_state 
+race outcomes over 30 runs and 200 attach/detach cycles: [(('different', True, ()), 12), (('incomplete', False, ('relation_changed',)), 18)]
+PASSED [ 69%]
+tests/test_trust.py::test_the_locks_of_a_backend_are_reported_when_no_recorded_closure_holds_them_and_indexes_toast_and_catalogs_are_not PASSED [ 71%]
+tests/test_closure.py::test_a_partition_attached_after_the_snapshot_is_detected_not_read_as_a_mixed_state PASSED [ 72%]
+tests/test_closure.py::test_an_inheritance_child_added_after_the_snapshot_is_detected PASSED [ 73%]
+tests/test_closure.py::test_a_partition_of_a_partition_attached_after_the_snapshot_is_detected PASSED [ 74%]
+tests/test_closure.py::test_a_view_over_a_partitioned_table_sees_a_partition_attached_after_the_snapshot PASSED [ 75%]
+tests/test_closure.py::test_ddl_that_could_change_what_the_engine_reads_waits_until_the_engine_is_done[ALTER TABLE closure.p DETACH PARTITION closure.p1] PASSED [ 77%]
+tests/test_closure.py::test_ddl_that_could_change_what_the_engine_reads_waits_until_the_engine_is_done[ALTER TABLE closure.c NO INHERIT closure.t] PASSED [ 78%]
+tests/test_closure.py::test_ddl_that_could_change_what_the_engine_reads_waits_until_the_engine_is_done[ALTER VIEW closure.v RENAME TO v_old] PASSED [ 79%]
+tests/test_closure.py::test_ddl_that_could_change_what_the_engine_reads_waits_until_the_engine_is_done[CREATE OR REPLACE VIEW closure.v AS SELECT id, 'other'::text AS v FROM closure.t] PASSED [ 80%]
+tests/test_closure.py::test_ddl_that_could_change_what_the_engine_reads_waits_until_the_engine_is_done[ALTER TABLE closure.t RENAME TO t_old] PASSED [ 81%]
+tests/test_closure.py::test_ddl_that_could_change_what_the_engine_reads_waits_until_the_engine_is_done[TRUNCATE closure.c] PASSED [ 83%]
+tests/test_closure.py::test_ddl_that_could_change_what_the_engine_reads_waits_until_the_engine_is_done[ALTER TABLE closure.t ALTER COLUMN v TYPE varchar(5)] PASSED [ 84%]
+tests/test_closure.py::test_a_materialized_view_renamed_away_and_another_relation_renamed_into_its_name_is_detected PASSED [ 85%]
+tests/test_closure.py::test_a_view_over_a_materialized_view_that_is_swapped_the_same_way_is_detected PASSED [ 86%]
+tests/test_closure.py::test_views_over_functions_that_read_tables_are_incomplete_and_never_identical_after_a_truncate PASSED [ 87%]
+tests/test_closure.py::test_a_volatile_builtin_in_a_view_is_opaque_and_a_view_with_ordinary_builtins_is_not PASSED [ 89%]
+tests/test_closure.py::test_ordinary_relations_stay_complete PASSED      [ 90%]
+tests/test_closure.py::test_every_member_of_the_closure_is_locked_when_the_data_statements_start PASSED [ 91%]
+tests/test_closure.py::test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change[view-redefined] PASSED [ 92%]
+tests/test_closure.py::test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change[member-renamed] PASSED [ 93%]
+tests/test_closure.py::test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change[member-truncated] PASSED [ 95%]
+tests/test_closure.py::test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change[child-added] PASSED [ 96%]
+tests/test_closure.py::test_the_fingerprint_of_the_closure_changes_with_each_kind_of_change[view-recreated] PASSED [ 97%]
+tests/test_closure.py::test_validation_compares_the_names_again_and_the_whole_closure PASSED [ 98%]
+tests/test_closure.py::test_row_security_is_recognised_from_the_catalog PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befcb3f20>
+
+    def test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical(loader):
+        """Every committed state differs: 'a' against 'b', then 'c' against 'b' (the update), then 'c' against 'b' (the rename)."""
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", "CREATE TABLE types.eb (id int, e types.e)", "INSERT INTO types.eb VALUES (1, 'a')",
+              "CREATE VIEW types.ev AS SELECT id, e::text AS v FROM types.eb", "CREATE TABLE types.eref (id int, v text)", "INSERT INTO types.eref VALUES (1, 'b')")
+        hook = lambda: ddl("UPDATE types.eb SET e = 'c' WHERE id = 1", "ALTER TYPE types.e RENAME VALUE 'a' TO 'b'")  # noqa: E731
+        record = run("ev", "eref", {"after_catalog": hook})
+        assert final_state("SELECT (SELECT v FROM types.ev WHERE id = 1), (SELECT v FROM types.eref WHERE id = 1)") == ("c", "b")
+>       refused(record, "before", "type")
+
+tests/test_types.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befd01f40>
+
+    def test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical(loader):
+        build(loader, "CREATE TABLE types.x1 (z int)", "CREATE TABLE types.x2 (z int)", "CREATE TABLE types.y (z int)",
+              "CREATE TABLE types.rb (id int, r regclass[])", "INSERT INTO types.rb VALUES (1, ARRAY['types.x1'::regclass])",
+              "CREATE VIEW types.rv AS SELECT id, r::text AS v FROM types.rb", "CREATE TABLE types.rref (id int, v text)",
+              "INSERT INTO types.rref VALUES (1, '{types.x2}')")
+        hook = lambda: ddl("UPDATE types.rb SET r = ARRAY['types.y'::regclass] WHERE id = 1", "ALTER TABLE types.x2 RENAME TO x9",  # noqa: E731
+                           "ALTER TABLE types.x1 RENAME TO x2")
+        record = run("rv", "rref", {"after_catalog": hook})
+        assert final_state("SELECT (SELECT v FROM types.rv WHERE id = 1), (SELECT v FROM types.rref WHERE id = 1)") == ("{types.y}", "{types.x2}")
+>       refused(record, "before", "reg_type")
+
+tests/test_types.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'reg_type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[an aclitem array] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4c2c0>
+name = 'an aclitem array'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[array of an enum] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4ec60>
+name = 'array of an enum'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with a regclass] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4eba0>
+name = 'composite with a regclass'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'reg_type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with an enum] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4db80>
+name = 'composite with an enum'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[domain over a regclass array] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4f050>
+name = 'domain over a regclass array'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'reg_type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[domain over an enum] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4fb00>
+name = 'domain over an enum'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[money, whose output reads lc_monetary] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb521e0>
+name = 'money, whose output reads lc_monetary'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[range over a user type] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb530b0>
+name = 'range over a user type'
+
+    @pytest.mark.parametrize("name", sorted(CONTAINERS))
+    def test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque(loader, name):
+        extra, column, expression, kind = CONTAINERS[name]
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", *extra, f"CREATE TABLE types.t (id int, {column})",
+              f"CREATE VIEW types.v AS SELECT id, {expression} AS v FROM types.t", "CREATE TABLE types.ref (id int, v text)")
+>       refused(run("v", "ref"), "before", kind)
+
+tests/test_types.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'type'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_view_that_passes_an_enum_column_through_is_opaque_the_cost_of_failing_closed _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb537a0>
+
+    def test_a_view_that_passes_an_enum_column_through_is_opaque_the_cost_of_failing_closed(loader):
+        """The rule cannot tell a column that is passed through from one that is coerced to text, so it refuses both (decision 0008)."""
+        build(loader, "CREATE TYPE types.e AS ENUM ('a', 'c')", "CREATE TABLE types.eb (id int, e types.e)", "INSERT INTO types.eb VALUES (1, 'a')",
+              "CREATE VIEW types.ev AS SELECT id, e FROM types.eb", "CREATE TABLE types.ref (id int, e types.e)", "INSERT INTO types.ref VALUES (1, 'a')")
+        record = run("ev", "ref")
+>       assert (record["outcome"], record["complete"], record["rows"]) == ("incomplete", False, None)
+E       AssertionError: assert ('incomplete'...ore': 0, ...}) == ('incomplete', False, None)
+E         
+E         At index 2 diff: {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, 'only_after': 0, 'unchanged': 1, 'changed': 0, 'duplicate_keys': {'before': 0, 'after': 0}, 'duplicate_rows': {'before': 0, 'after': 0}, 'withheld_by_other_side': {'before': 0, 'after': 0}, 'null_key_rows': {'before': 0, 'after': 0}} != None
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E               'incomplete',
+E               False,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:115: AssertionError
+___ test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited ____
+
+    def test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited():
+        """The classification of every pg_catalog type, pinned for the PostgreSQL the tool is pinned to (decision 0008): a type
+        whose input or output function is not immutable and is not on the audited list, and the reg* types, by oid."""
+        with connect("diff_reader") as reader:
+>           opaque = sorted(row[0] for row in catalog.pg_catalog_types(reader, transparent=False))
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'table_diff.catalog' has no attribute 'pg_catalog_types'
+
+tests/test_types.py:147: AttributeError
+_ test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4fc20>
+
+    def test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table(loader):
+        build(loader, "CREATE TABLE types.t (id int, v text)", "CREATE MATERIALIZED VIEW types.m AS SELECT * FROM types.t", "CREATE TABLE types.ref (id int, v text)",
+              "REVOKE SELECT ON types.m FROM diff_reader", "CREATE TABLE types.tt (id int, v text)", "REVOKE SELECT ON types.tt FROM diff_reader")
+        for name in ("m", "tt"):
+>           with pytest.raises(EngineError) as caught:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE EngineError
+
+tests/test_types.py:173: Failed
+______ test_validation_that_finds_none_of_the_engines_locks_fails_closed _______
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4d550>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x758befb4c200>
+
+    def test_validation_that_finds_none_of_the_engines_locks_fails_closed(loader, monkeypatch):
+        """Behind a pooler the backend pid the client sees is not the server's: the second session would list no locks at all and the
+        check would pass vacuously. The pid is read inside the transaction, and the locks of every recorded member must be listed."""
+        build(loader, "CREATE TABLE types.t (id int, v text)", "INSERT INTO types.t VALUES (1, 'a')", "CREATE TABLE types.ref (id int, v text)",
+              "INSERT INTO types.ref VALUES (1, 'a')")
+        assert run("t", "ref")["outcome"] == "identical"
+        monkeypatch.setattr(compare.Session, "backend_pid", lambda self: 0, raising=False)
+        record = run("t", "ref")
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical', 0, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:193: AssertionError
+____ test_the_locks_listed_for_a_backend_must_include_every_recorded_member ____
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x758befb4d340>
+
+    def test_the_locks_listed_for_a_backend_must_include_every_recorded_member(loader):
+        build(loader, "CREATE TABLE types.t (id int, v text)")
+        with connect("diff_reader") as holder, connect("diff_reader") as second:
+            holder.execute("BEGIN")
+            holder.execute("LOCK TABLE types.t IN ACCESS SHARE MODE")
+            oid = holder.execute("SELECT 'types.t'::regclass::int8").fetchone()[0]
+            recorded = [catalog.Relation(SCHEMA, "t", "r", [], oid, catalog.read_closure(second, oid))]
+            pid = holder.execute("SELECT pg_backend_pid()").fetchone()[0]
+>           assert catalog.missing_locks(second, pid, recorded) == []
+                   ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'table_diff.catalog' has no attribute 'missing_locks'
+
+tests/test_types.py:205: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_types.py::test_an_enum_shown_as_text_by_a_view_is_opaque_and_a_label_rename_in_the_window_cannot_give_identical
+FAILED tests/test_types.py::test_a_regclass_array_shown_as_text_by_a_view_is_opaque_and_renames_in_the_window_cannot_give_identical
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[an aclitem array]
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[array of an enum]
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with a regclass]
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[composite with an enum]
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[domain over a regclass array]
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[domain over an enum]
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[money, whose output reads lc_monetary]
+FAILED tests/test_types.py::test_a_type_that_hides_an_opaque_type_in_a_container_is_opaque[range over a user type]
+FAILED tests/test_types.py::test_a_view_that_passes_an_enum_column_through_is_opaque_the_cost_of_failing_closed
+FAILED tests/test_types.py::test_the_pg_catalog_types_that_are_not_transparent_are_the_ones_audited
+FAILED tests/test_types.py::test_a_materialized_view_input_the_role_cannot_select_is_a_permission_error_like_a_table
+FAILED tests/test_types.py::test_validation_that_finds_none_of_the_engines_locks_fails_closed
+FAILED tests/test_types.py::test_the_locks_listed_for_a_backend_must_include_every_recorded_member
+======================== 15 failed, 68 passed in 6.50s =========================

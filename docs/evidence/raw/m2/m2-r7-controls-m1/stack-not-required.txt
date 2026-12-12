@@ -1,0 +1,19 @@
+F
+=================================== FAILURES ===================================
+____________________ test_a_stack_that_is_not_running_fails ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_a_stack_that_is_not_runni0')
+
+    def test_a_stack_that_is_not_running_fails(tmp_path):
+        result = run(write_facts(tmp_path, VALID, containers=[], procs=[]))
+        assert result.returncode == 1
+        for service in ("dev", "oracle", "postgres"):
+>           assert f"FAIL stack_not_running: {service}: 0 running container(s), expected 1" in result.stdout
+E           assert 'FAIL stack_not_running: dev: 0 running container(s), expected 1' in 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...ing (got nothing)\nnegative stale_image_tree: NOT rejected for stale_image_tree (got nothing)\ncheck_compose: failed\n'
+E            +  where 'dev: 1.00 CPUs, 1280 MiB\noracle: 0.20 CPUs, 256 MiB\npostgres: 1.00 CPUs, 1024 MiB\ntools: 2.20 CPUs, 2560 MiB\nsecr...ing (got nothing)\nnegative stale_image_tree: NOT rejected for stale_image_tree (got nothing)\ncheck_compose: failed\n' = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.QMRnY1/repo/scripts/check_compos...hing)\nnegative stale_image_tree: NOT rejected for stale_image_tree (got nothing)\ncheck_compose: failed\n", stderr='').stdout
+
+tests/infra/test_check_compose.py:599: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_a_stack_that_is_not_running_fails
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.25s

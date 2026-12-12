@@ -1,0 +1,63 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "bool"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    true,
+    1
+   ],
+   [
+    false,
+    99
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "bool"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    true,
+    1
+   ],
+   [
+    false,
+    2
+   ],
+   [
+    true,
+    9
+   ]
+  ]
+ },
+ "case": "matrix-bool-key-duplicate-before-and-another-key-changed",
+ "covers": [
+  "R3",
+  "R12",
+  "AE2"
+ ],
+ "exclude": [],
+ "key": [
+  "k"
+ ],
+ "kind": "matrix"
+}

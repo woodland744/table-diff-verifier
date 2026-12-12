@@ -1,0 +1,48 @@
+F
+=================================== FAILURES ===================================
+_ test_the_upstream_database_image_is_not_judged_by_a_tree_label_but_a_built_image_is _
+
+tmp_path = PosixPath('/tmp/pytest-of-app/pytest-0/test_the_upstream_database_ima0')
+
+    def test_the_upstream_database_image_is_not_judged_by_a_tree_label_but_a_built_image_is(tmp_path):
+        containers, procs = running(SERVICES)
+        images = images_of(containers)
+        postgres = next(i for c, i in zip(containers, images) if c["Config"]["Labels"]["com.docker.compose.service"] == "postgres")
+        del postgres["Config"]["Labels"]["jobs.tree"]
+        result = run(write_facts(tmp_path, VALID, containers, procs, images=images))
+>       assert result.returncode == 0, result.stdout
+E       AssertionError: dev: 1.00 CPUs, 1280 MiB
+E         oracle: 0.20 CPUs, 256 MiB
+E         postgres: 1.00 CPUs, 1024 MiB
+E         tools: 2.20 CPUs, 2560 MiB
+E         secrets: 0.10 CPUs, 64 MiB
+E         containers: 3 checked
+E         running dc total: 2.20 CPUs, 2560 MiB
+E         FAIL stale_image_tree: postgres runs an image whose jobs.tree label is not HEAD's tree hash
+E         negative bind_outside_repo: failed as expected (dev binds /home)
+E         negative cap_add: failed as expected (dev cap_add: ['NET_ADMIN'])
+E         negative docker_socket: failed as expected (dev mounts /var/run/docker.sock)
+E         negative host_network: failed as expected (dev network_mode: host)
+E         negative oracle_mounts: failed as expected (the oracle service's mounts differ from the pinned set or its access modes)
+E         negative over_budget: failed as expected (tools needs 2.20 CPUs and 6400 MiB (budget 3.00 CPUs, 5120 MiB))
+E         negative postgres_mounts: failed as expected (the postgres service's mounts differ from the pinned set or its access modes)
+E         negative privileged: failed as expected (dev privileged: True)
+E         negative published_port_not_loopback: failed as expected (postgres publishes a port on every interface)
+E         negative repo_mount: failed as expected (postgres mounts the repo root or a directory above it)
+E         negative swap_not_capped: failed as expected (dev memswap_limit 2684354560 != mem_limit 1342177280)
+E         negative unlabelled: failed as expected (service dev)
+E         negative user_mismatch: failed as expected (dev runs as '0:0', expected '1000:1000')
+E         negative container_replaced: failed as expected
+E         negative dirty_tree: failed as expected
+E         negative stack_not_running: failed as expected
+E         negative stale_image_tree: the real facts already show stale_image_tree, so the control proves nothing
+E         check_compose: failed
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/local/bin/python', '/workspace/docs/evidence/raw/scratch.aR8rb7/repo/scripts/check_compos...tree: the real facts already show stale_image_tree, so the control proves nothing\ncheck_compose: failed\n", stderr='').returncode
+
+tests/infra/test_check_compose.py:623: AssertionError
+=========================== short test summary info ============================
+FAILED tests/infra/test_check_compose.py::test_the_upstream_database_image_is_not_judged_by_a_tree_label_but_a_built_image_is
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.27s

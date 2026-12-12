@@ -1,0 +1,20 @@
+commit: d8c167d26a9c14c626d524d7791dc1a59140a610  tree: 1f2dad7ea0c5dbbfca0ddf45f9d763bf39186a8d  status: ''
+== bash tests/infra/test_evidence_files.sh
+ok: control: only the uncited tracked file is reported
+ok: control: nothing is reported when everything is cited
+test_evidence_files: passed
+exit: 0
+== bash tests/infra/test_tracked_files.sh
+ok: a password file fails (found: docs/evidence/raw/m1/diff_reader.pw)
+ok: a passfile fails (found: .pgpass)
+test_tracked_files: passed
+exit: 0
+== bash tests/infra/test_commit_order.sh
+ok: control: an entry that names no edit is found
+ok: control: a prefix shorter than seven characters names nothing
+test_commit_order: passed
+exit: 0
+== make pytest tests/test_evidence_m3.py tests/test_release_checklist.py
+8 passed in 0.34s
+exit: 0
+exit: 0

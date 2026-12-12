@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "table-diff report, version 1 (docs/report-format.md)",
+  "oneOf": [{"$ref": "#/$defs/comparison"}, {"$ref": "#/$defs/error"}],
+  "$defs": {
+    "name": {"type": "string"},
+    "code": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"},
+    "count": {"type": "integer", "minimum": 0},
+    "sides": {"type": "object", "additionalProperties": false, "required": ["before", "after"],
+              "properties": {"before": {"$ref": "#/$defs/count"}, "after": {"$ref": "#/$defs/count"}}},
+    "key_value": {"type": "array", "items": {"type": ["string", "null"]}},
+    "key_list": {"type": "array", "items": {"$ref": "#/$defs/key_value"}},
+    "relation": {"type": "object", "additionalProperties": false, "required": ["schema", "relation"],
+                 "properties": {"schema": {"$ref": "#/$defs/name"}, "relation": {"$ref": "#/$defs/name"}}},
+    "names": {"type": "array", "items": {"$ref": "#/$defs/name"}},
+    "error": {
+      "type": "object", "additionalProperties": false,
+      "required": ["diff_version", "tool_version", "outcome", "exit_code", "complete", "error"],
+      "properties": {
+        "diff_version": {"const": 1}, "tool_version": {"type": "string"}, "outcome": {"const": "error"}, "exit_code": {"const": 3},
+        "complete": {"const": false},
+        "error": {"type": "object", "additionalProperties": false, "required": ["role", "code"],
+                  "properties": {"role": {"$ref": "#/$defs/code"}, "code": {"$ref": "#/$defs/code"},
+                                 "exception_type": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,80}(?![\\s\\S])"}}}
+      }
+    },
+    "comparison": {
+      "type": "object", "additionalProperties": false,
+      "required": ["diff_version", "tool_version", "outcome", "exit_code", "complete", "timed_out", "before", "after", "key", "excluded",
+                   "schema", "columns", "rows", "changed", "not_compared", "examples", "notices", "values_shown"],
+      "properties": {
+        "diff_version": {"const": 1}, "tool_version": {"type": "string"},
+        "outcome": {"enum": ["identical", "different", "incomplete"]}, "exit_code": {"enum": [0, 1, 2]},
+        "complete": {"type": "boolean"}, "timed_out": {"type": "boolean"}, "values_shown": {"type": "boolean"},
+        "before": {"$ref": "#/$defs/relation"}, "after": {"$ref": "#/$defs/relation"},
+        "key": {"$ref": "#/$defs/names"}, "excluded": {"$ref": "#/$defs/names"},
+        "schema": {"oneOf": [{"type": "null"}, {
+          "type": "object", "additionalProperties": false, "required": ["added", "removed", "retyped", "order_changed"],
+          "properties": {"added": {"$ref": "#/$defs/names"}, "removed": {"$ref": "#/$defs/names"}, "order_changed": {"type": "boolean"},
+                         "retyped": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+                                                                "required": ["column", "before", "after"],
+                                                                "properties": {"column": {"$ref": "#/$defs/name"}, "before": {"type": "string"},
+                                                                               "after": {"type": "string"}}}}}}]},
+        "columns": {"oneOf": [{"type": "null"}, {
+          "type": "object", "additionalProperties": false, "required": ["key", "compared", "excluded", "one_side", "not_compared"],
+          "properties": {"key": {"$ref": "#/$defs/names"}, "compared": {"$ref": "#/$defs/names"}, "excluded": {"$ref": "#/$defs/names"},
+                         "one_side": {"$ref": "#/$defs/names"}, "not_compared": {"$ref": "#/$defs/names"}}}]},
+        "rows": {"oneOf": [{"type": "null"}, {
+          "type": "object", "additionalProperties": false,
+          "required": ["before", "after", "paired", "only_before", "only_after", "unchanged", "changed", "duplicate_keys", "duplicate_rows",
+                       "withheld_by_other_side", "null_key_rows"],
+          "properties": {"before": {"$ref": "#/$defs/count"}, "after": {"$ref": "#/$defs/count"}, "paired": {"$ref": "#/$defs/count"},
+                         "only_before": {"$ref": "#/$defs/count"}, "only_after": {"$ref": "#/$defs/count"},
+                         "unchanged": {"$ref": "#/$defs/count"}, "changed": {"$ref": "#/$defs/count"},
+                         "duplicate_keys": {"$ref": "#/$defs/sides"}, "duplicate_rows": {"$ref": "#/$defs/sides"},
+                         "withheld_by_other_side": {"$ref": "#/$defs/sides"}, "null_key_rows": {"$ref": "#/$defs/sides"}}}]},
+        "changed": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": {"$ref": "#/$defs/count"}}]},
+        "not_compared": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["code"],
+          "properties": {"code": {"enum": ["duplicate_key", "null_key", "unsupported_type", "incomparable_retype", "timed_out",
+                                           "relation_changed", "opaque_dependency"]},
+                         "column": {"$ref": "#/$defs/name"}, "side": {"enum": ["before", "after"]}, "class": {"$ref": "#/$defs/code"}}}},
+        "examples": {"oneOf": [{"type": "null"}, {
+          "type": "object", "additionalProperties": false,
+          "required": ["only_before", "only_after", "duplicate_before", "duplicate_after", "null_key_before", "null_key_after", "changed"],
+          "properties": {"only_before": {"$ref": "#/$defs/key_list"}, "only_after": {"$ref": "#/$defs/key_list"},
+                         "duplicate_before": {"$ref": "#/$defs/key_list"}, "duplicate_after": {"$ref": "#/$defs/key_list"},
+                         "null_key_before": {"$ref": "#/$defs/key_list"}, "null_key_after": {"$ref": "#/$defs/key_list"},
+                         "changed": {"type": "object", "additionalProperties": {"$ref": "#/$defs/key_list"}},
+                         "changed_values": {"type": "object", "additionalProperties": {"type": "array", "items": {
+                           "type": "object", "additionalProperties": false, "required": ["key", "before", "after"],
+                           "properties": {"key": {"$ref": "#/$defs/key_value"}, "before": {"type": ["string", "null"]},
+                                          "after": {"type": ["string", "null"]}}}}}}}]},
+        "notices": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["code", "kind"],
+          "properties": {"code": {"const": "examples_truncated"}, "kind": {"$ref": "#/$defs/code"}, "column": {"$ref": "#/$defs/name"}}}}
+      }
+    }
+  }
+}

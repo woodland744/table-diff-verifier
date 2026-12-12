@@ -1,0 +1,313 @@
+case	outcome	exit	complete	rows_before	rows_after	paired	only_before	only_after	dup_keys_before	dup_keys_after	dup_rows_before	dup_rows_after	withheld_before	withheld_after	null_before	null_after	unchanged	changed_rows	columns	schema_added	schema_removed	schema_retyped	order_changed	not_compared	excluded
+matrix-int2-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-int2-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int2-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int2-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int2-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-int2-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-int2-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-int2-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-int2-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-int2-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-int2-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-int2-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-int2-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-int2-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-int2-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-int2-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-int2-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-int4-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-int4-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int4-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int4-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int4-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-int4-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-int4-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-int4-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-int4-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-int4-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-int4-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-int4-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-int4-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-int4-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-int4-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-int4-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-int4-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-int8-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-int8-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int8-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int8-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-int8-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-int8-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-int8-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-int8-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-int8-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-int8-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-int8-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-int8-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-int8-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-int8-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-int8-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-int8-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-int8-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-numeric10_2-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-numeric10_2-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-numeric10_2-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-numeric10_2-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-numeric10_2-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-numeric10_2-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-numeric10_2-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-numeric10_2-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-numeric10_2-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-numeric10_2-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-numeric10_2-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-numeric10_2-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-numeric10_2-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-numeric10_2-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-numeric10_2-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-numeric10_2-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-numeric10_2-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-float4-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-float4-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-float4-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-float4-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-float4-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-float4-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-float4-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-float4-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-float4-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-float4-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-float4-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-float4-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-float4-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-float4-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-float4-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-float4-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-float4-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-float8-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-float8-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-float8-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-float8-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-float8-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-float8-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-float8-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-float8-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-float8-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-float8-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-float8-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-float8-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-float8-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-float8-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-float8-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-float8-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-float8-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-text-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-text-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-text-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-text-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-text-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-text-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-text-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-text-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-text-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-text-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-text-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-text-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-text-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-text-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-text-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-text-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-text-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-varchar10-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-varchar10-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-varchar10-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-varchar10-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-varchar10-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-varchar10-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-varchar10-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-varchar10-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-varchar10-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-varchar10-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-varchar10-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-varchar10-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-varchar10-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-varchar10-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-varchar10-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-varchar10-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-varchar10-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-char5-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-char5-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-char5-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-char5-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-char5-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-char5-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-char5-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-char5-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-char5-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-char5-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-char5-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-char5-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-char5-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-char5-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-char5-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-char5-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-char5-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-bool-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-bool-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-bool-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-bool-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-bool-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-bool-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-bool-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-bool-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-bool-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-bool-key-only-before	different	1	true	2	1	1	1	0	0	0	0	0	0	0	0	0	1	0	n=0				false		
+matrix-bool-key-only-after	different	1	true	1	2	1	0	1	0	0	0	0	0	0	0	0	1	0	n=0				false		
+matrix-bool-key-duplicate-before	incomplete	2	false	3	2	1	0	0	1	0	2	0	0	1	0	0	1	0	n=0				false	duplicate_key:before	
+matrix-bool-key-duplicate-after	incomplete	2	false	2	3	1	0	0	0	1	0	2	1	0	0	0	1	0	n=0				false	duplicate_key:after	
+matrix-bool-key-duplicate-both	incomplete	2	false	3	3	1	0	0	1	1	2	2	0	0	0	0	1	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-bool-key-duplicate-before-and-another-key-changed	different	1	false	3	2	1	0	0	1	0	2	0	0	1	0	0	0	1	n=1				false	duplicate_key:before	
+matrix-bool-key-null-key-before	incomplete	2	false	3	2	2	0	0	0	0	0	0	0	0	1	0	2	0	n=0				false	null_key:before	
+matrix-bool-key-null-key-after	incomplete	2	false	2	3	2	0	0	0	0	0	0	0	0	0	1	2	0	n=0				false	null_key:after	
+matrix-date-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-date-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-date-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-date-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-date-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-date-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-date-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-date-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-date-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-date-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-date-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-date-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-date-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-date-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-date-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-date-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-date-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-time-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-time-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-time-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-time-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-time-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-time-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-time-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-time-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-time-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-time-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-time-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-time-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-time-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-time-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-time-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-time-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-time-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-timestamp-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-timestamp-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-timestamp-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-timestamp-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-timestamp-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-timestamp-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-timestamp-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-timestamp-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-timestamp-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-timestamp-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-timestamp-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-timestamp-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-timestamp-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-timestamp-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-timestamp-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-timestamp-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-timestamp-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-timestamptz-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-timestamptz-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-timestamptz-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-timestamptz-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-timestamptz-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-timestamptz-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-timestamptz-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-timestamptz-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-timestamptz-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-timestamptz-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-timestamptz-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-timestamptz-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-timestamptz-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-timestamptz-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-timestamptz-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-timestamptz-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-timestamptz-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-uuid-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-uuid-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-uuid-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-uuid-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-uuid-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-uuid-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-uuid-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-uuid-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-uuid-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-uuid-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-uuid-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-uuid-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-uuid-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-uuid-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-uuid-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-uuid-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-uuid-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-bytea-identical	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-bytea-value-changed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-bytea-null-to-value	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-bytea-value-to-null	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	2	1	v=1				false		
+matrix-bytea-null-on-both-sides	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				false		
+matrix-bytea-column-added	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0	extra			false		
+matrix-bytea-column-removed	different	1	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0		extra		false		
+matrix-bytea-column-excluded	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0					false		v
+matrix-bytea-column-order-changed	identical	0	true	3	3	3	0	0	0	0	0	0	0	0	0	0	3	0	v=0				true		
+matrix-bytea-key-only-before	different	1	true	3	2	2	1	0	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-bytea-key-only-after	different	1	true	2	3	2	0	1	0	0	0	0	0	0	0	0	2	0	n=0				false		
+matrix-bytea-key-duplicate-before	incomplete	2	false	4	3	2	0	0	1	0	2	0	0	1	0	0	2	0	n=0				false	duplicate_key:before	
+matrix-bytea-key-duplicate-after	incomplete	2	false	3	4	2	0	0	0	1	0	2	1	0	0	0	2	0	n=0				false	duplicate_key:after	
+matrix-bytea-key-duplicate-both	incomplete	2	false	4	4	2	0	0	1	1	2	2	0	0	0	0	2	0	n=0				false	duplicate_key:after,duplicate_key:before	
+matrix-bytea-key-duplicate-before-and-another-key-changed	different	1	false	4	3	2	0	0	1	0	2	0	0	1	0	0	0	2	n=2				false	duplicate_key:before	
+matrix-bytea-key-null-key-before	incomplete	2	false	4	3	3	0	0	0	0	0	0	0	0	1	0	3	0	n=0				false	null_key:before	
+matrix-bytea-key-null-key-after	incomplete	2	false	3	4	3	0	0	0	0	0	0	0	0	0	1	3	0	n=0				false	null_key:after	
+matrix-retype-int2-to-int4-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:smallint>integer	false		
+matrix-retype-int2-to-int4-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:smallint>integer	false		
+matrix-retype-int4-to-int8-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:integer>bigint	false		
+matrix-retype-int4-to-int8-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:integer>bigint	false		
+matrix-retype-int2-to-int8-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:smallint>bigint	false		
+matrix-retype-int2-to-int8-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:smallint>bigint	false		
+matrix-retype-int4-to-numeric12_2-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:integer>numeric(12,2)	false		
+matrix-retype-int4-to-numeric12_2-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:integer>numeric(12,2)	false		
+matrix-retype-int8-to-numeric-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:bigint>numeric	false		
+matrix-retype-int8-to-numeric-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:bigint>numeric	false		
+matrix-retype-numeric10_2-to-numeric12_4-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:numeric(10,2)>numeric(12,4)	false		
+matrix-retype-numeric10_2-to-numeric12_4-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:numeric(10,2)>numeric(12,4)	false		
+matrix-retype-numeric10_2-to-int4-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:numeric(10,2)>integer	false		
+matrix-retype-numeric10_2-to-int4-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:numeric(10,2)>integer	false		
+matrix-retype-varchar10-to-text-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:character varying(10)>text	false		
+matrix-retype-varchar10-to-text-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:character varying(10)>text	false		
+matrix-retype-text-to-varchar10-equal	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0	v=0			v:text>character varying(10)	false		
+matrix-retype-text-to-varchar10-changed	different	1	true	1	1	1	0	0	0	0	0	0	0	0	0	0	0	1	v=1			v:text>character varying(10)	false		
+matrix-retype-timestamp-to-timestamptz-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:timestamp without time zone>timestamp with time zone	false	incomparable_retype:v	
+matrix-retype-timestamptz-to-timestamp-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:timestamp with time zone>timestamp without time zone	false	incomparable_retype:v	
+matrix-retype-text-to-int4-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:text>integer	false	incomparable_retype:v	
+matrix-retype-int4-to-text-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:integer>text	false	incomparable_retype:v	
+matrix-retype-char3-to-text-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:character(3)>text	false	incomparable_retype:v	
+matrix-retype-text-to-char3-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:text>character(3)	false	incomparable_retype:v	
+matrix-retype-date-to-timestamp-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:date>timestamp without time zone	false	incomparable_retype:v	
+matrix-retype-float8-to-numeric-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:double precision>numeric	false	incomparable_retype:v	
+matrix-retype-numeric-to-float8-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:numeric>double precision	false	incomparable_retype:v	
+matrix-retype-bool-to-int4-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:boolean>integer	false	incomparable_retype:v	
+matrix-retype-int4-to-float8-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:integer>double precision	false	incomparable_retype:v	
+matrix-retype-uuid-to-text-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:uuid>text	false	incomparable_retype:v	
+matrix-retype-bytea-to-text-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:bytea>text	false	incomparable_retype:v	
+matrix-retype-float4-to-float8-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:real>double precision	false	incomparable_retype:v	
+matrix-retype-date-to-text-incomparable	different	1	false	1	1	1	0	0	0	0	0	0	0	0	0	0	1	0				v:date>text	false	incomparable_retype:v	
+matrix-unsupported-json	different	1	false	2	2	2	0	0	0	0	0	0	0	0	0	0	1	1	n=1				false	unsupported_type:v	
+matrix-unsupported-jsonb	different	1	false	2	2	2	0	0	0	0	0	0	0	0	0	0	1	1	n=1				false	unsupported_type:v	
+matrix-unsupported-interval	different	1	false	2	2	2	0	0	0	0	0	0	0	0	0	0	1	1	n=1				false	unsupported_type:v	
+matrix-unsupported-timetz	different	1	false	2	2	2	0	0	0	0	0	0	0	0	0	0	1	1	n=1				false	unsupported_type:v	
+matrix-unsupported-int4_array	different	1	false	2	2	2	0	0	0	0	0	0	0	0	0	0	1	1	n=1				false	unsupported_type:v	
+matrix-unsupported-int4range	different	1	false	2	2	2	0	0	0	0	0	0	0	0	0	0	1	1	n=1				false	unsupported_type:v	
+matrix-unsupported-point	different	1	false	2	2	2	0	0	0	0	0	0	0	0	0	0	1	1	n=1				false	unsupported_type:v	

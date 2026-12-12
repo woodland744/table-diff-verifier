@@ -1,0 +1,67 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "float4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    1.5
+   ],
+   [
+    2,
+    2.5
+   ],
+   [
+    3,
+    1.5
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "float4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    1.5
+   ],
+   [
+    2,
+    1.5
+   ],
+   [
+    3,
+    1.5
+   ]
+  ]
+ },
+ "case": "matrix-float4-column-excluded",
+ "covers": [
+  "R5"
+ ],
+ "exclude": [
+  "v"
+ ],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}

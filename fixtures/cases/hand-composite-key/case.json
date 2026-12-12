@@ -1,0 +1,6 @@
+{"case": "hand-composite-key", "kind": "hand", "covers": ["R2", "R3"],
+ "before": {"relation": "before", "columns": [{"name": "day", "type": "date"}, {"name": "region", "type": "text"}, {"name": "n", "type": "int8"}],
+            "rows": [["2026-01-02", "north", 1], ["2026-01-02", "south", 2], ["2026-01-03", "north", 3], ["2026-01-03", null, 4]]},
+ "after": {"relation": "after", "columns": [{"name": "day", "type": "date"}, {"name": "region", "type": "text"}, {"name": "n", "type": "int8"}],
+           "rows": [["2026-01-02", "north", 1], ["2026-01-02", "south", 9], ["2026-01-04", "north", 3]]},
+ "key": ["day", "region"], "exclude": []}

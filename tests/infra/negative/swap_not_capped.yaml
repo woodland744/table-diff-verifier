@@ -1,0 +1,4 @@
+# Negative control: swap allowed beyond the memory limit.
+services:
+  dev:
+    memswap_limit: 2560m

@@ -1,0 +1,146 @@
+name: dc-table-diff-verifier
+# The interactive project. CI and other runs override the name with
+# COMPOSE_PROJECT_NAME=dc-table-diff-verifier-run-<kind>-<stamp>-<random> through scripts/run_project.sh, so each
+# run's containers, volumes and network are its own (KTD2). Adapted from contract-impact-analyzer's compose.yaml.
+#
+# Budget (KTD2): postgres 1.00 CPU / 1024 MiB, dev 1.00 / 1280 MiB, oracle 0.20 / 256 MiB: 2.20 CPUs and 2560 MiB
+# together, within the track's 3 CPUs and 5 GiB, which scripts/check_compose.py enforces over every running
+# jobs.team=dc container. Images are tagged per run (TDV_IMAGE_TAG, set by scripts/run_project.sh; decision 0011). Swap is capped at the memory limit. `secrets` is a one-shot that exits before the rest runs.
+# Only dev mounts the repo; postgres and oracle never mount its root.
+
+x-build-labels: &build-labels
+  jobs.team: dc
+  jobs.repo: table-diff-verifier
+  # The git tree hash of HEAD the image was built from (scripts/build_images.sh); the compose check fails when a
+  # running image's label differs from HEAD (workspace rule).
+  jobs.tree: "${TDV_TREE:-unbuilt}"
+
+# Every container, volume and network also carries its run's owner token: a teardown removes a run project only if
+# all of it carries the token of the run tearing it down. Images carry jobs.tree instead.
+x-labels: &labels
+  jobs.team: dc
+  jobs.repo: table-diff-verifier
+  jobs.run: "${TDV_RUN_OWNER:-interactive}"
+
+services:
+  # The tool's runtime and the tests. Reaches `postgres` over the compose network as the role under test; its PGPASSFILE
+  # is built at start on a tmpfs from the secrets volume (scripts/dev-entrypoint.sh).
+  dev:
+    build:
+      context: .
+      target: dev
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+      labels: *build-labels
+    image: dc-table-diff-verifier-dev:${TDV_IMAGE_TAG:?run through make (scripts/run_project.sh sets the run's image tag)}
+    profiles: [tools]
+    user: "${UID:-1000}:${GID:-1000}"
+    init: true
+    cpus: 1.00
+    mem_limit: 1280m
+    memswap_limit: 1280m
+    labels: *labels
+    working_dir: /workspace
+    environment:
+      TZ: UTC
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - .:/workspace
+      - secrets:/secrets:ro
+    tmpfs:
+      - /run/pgpass:mode=0700,uid=${UID:-1000},gid=${GID:-1000}
+
+  # The only database (R15): the streaming project's pinned image. It starts through db/entrypoint.sh, which draws the
+  # bootstrap password and reads the two login passwords from the secrets volume; db/init holds the roles and settings.
+  # No port is published: clients reach it over the compose network.
+  postgres:
+    image: postgres:18.6-trixie@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336
+    profiles: [tools]
+    user: postgres
+    init: true
+    cpus: 1.00
+    mem_limit: 1024m
+    memswap_limit: 1024m
+    labels: *labels
+    environment:
+      TZ: UTC
+      POSTGRES_DB: diff
+      POSTGRES_USER: postgres
+    entrypoint: ["bash", "/db/entrypoint.sh"]
+    command: ["postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC", "-c", "listen_addresses=*",
+              "-c", "shared_buffers=128MB", "-c", "max_connections=40"]
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    volumes:
+      - ./db/entrypoint.sh:/db/entrypoint.sh:ro
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql
+      - secrets:/secrets:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "diff"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+  # The one-shot that generates the two login passwords into the secrets volume, once and never over an existing one.
+  secrets:
+    build:
+      context: .
+      target: secrets
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+      labels: *build-labels
+    image: dc-table-diff-verifier-secrets:${TDV_IMAGE_TAG:?run through make (scripts/run_project.sh sets the run's image tag)}
+    profiles: [tools]
+    user: "${UID:-1000}:${GID:-1000}"
+    cpus: 0.10
+    mem_limit: 64m
+    memswap_limit: 64m
+    labels: *labels
+    network_mode: none
+    volumes:
+      - secrets:/secrets
+
+  # The replay oracle (KTD10): its own scripts, the hand-written expectations and the cases, read-only, nothing else. No
+  # repo mount, no src/, no database and no secret; its image has the standard library only. By default it runs its check
+  # (the content walk, the mount table and the replay of every case).
+  oracle:
+    build:
+      context: .
+      target: oracle
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+      labels: *build-labels
+    image: dc-table-diff-verifier-oracle:${TDV_IMAGE_TAG:?run through make (scripts/run_project.sh sets the run's image tag)}
+    profiles: [tools]
+    user: "${UID:-1000}:${GID:-1000}"
+    init: true
+    cpus: 0.20
+    mem_limit: 256m
+    memswap_limit: 256m
+    labels: *labels
+    working_dir: /oracle
+    environment:
+      TZ: UTC
+    command: ["python", "-I", "/oracle/bin/check.py"]
+    volumes:
+      - ./oracle:/oracle/bin:ro
+      - ./tests/expected:/oracle/expected:ro
+      - ./fixtures/cases:/oracle/cases:ro
+
+volumes:
+  secrets:
+    labels: *labels
+  pgdata:
+    labels: *labels
+
+networks:
+  default:
+    labels: *labels

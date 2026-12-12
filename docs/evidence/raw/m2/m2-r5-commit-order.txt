@@ -1,0 +1,22 @@
+# generated at 6478985b1c1cefc4d26ea6f66f1f700b0c3e4398 by: git log --reverse --format='%h %s' b86f423..6478985
+36cc3fe test(m2-r5): types reached by a view's rule (enum, regclass[], domains, arrays, composites), the matview input privilege, fail-closed lock check, exact class lists (red until the fixes)
+7c90f49 test(m2-r5): expected class lists pinned from the first red run (each stated as reasoned), table-enum and record cases corrected
+ba8beea test(m2-r5): the race hooks run after the catalog read, the audit lists pinned, the pg_stat class list explained
+50cfd84 docs(m2-r5): section 7 types bullet and rows 9, 14, 17, 18, decision 0008 (type closure, follow-ups for v0.1.1), the pin
+1d9e6b2 fix(m2-r5): every type the rule reaches is resolved and judged (vartype included, reg types by oid), an input matview without privilege is permission_denied, the own-locks check fails closed, jit off
+4d89b06 test(m2-r5): controls for the type closure, the lock check and the input privilege; controls re-aimed; the runner rejects a crash as the failure
+04f8a65 test(m2-r5): the allowlist names the round-5 rules update
+d2ba6f9 test(m2-r5): the search-path control follows the settings line (jit added)
+6eca284 test(m2-r5): the snapshot test asserts the outcome before it reads the counts (the control now fails at the outcome, not at a TypeError)
+8afa98b test(m2-r5): the round-5 controls run before the verdict line (they were appended after it and failed silently), the host test requires the verdict last, the input-privilege control names its line
+6478985 test(m2-r5): the reg-type control names the refusal assertion (the run was identical without the rule)
+
+== allowlist (tests/infra/commit_order_allowlist.txt)
+d31fe05 The engine commit also edited docs/comparison-rules.md (one sentence on excluded key columns) and decision 12's timetz test wording; found by the M2 review (P3-4), accepted after checking that no expected value changed.
+170bf98 M2 review round 2: section 7 lists every way a read is narrowed or shifted, and section 4 keeps counts that prove a difference across a time-out (product decision); no expected.json or matrix.tsv line is affected (the timeout cases are tests, not expectations).
+2f180305d Removal of the dead differs() from the replay (M2 review P3-5): behaviour-preserving, the 332-case replay and the oracle content walk are unchanged.
+24a666cc7 Rules section 7, foreign-table row: says the tool refuses them by construction and why no test exercises it (wording only; no expected value, no engine change).
+beae41402 Rules section 7 table normalised to three columns so every row carries a status the new pin test reads (format only; no expected value, no engine change).
+9f67a688e Rules section 7 rewritten around the read closure (round 3): a documentation change with decision 0007; no expected.json or matrix.tsv line is affected.
+def3880d1 Rules section 7 and decision 0007 updated for round 4 (known-good lists, validation under the locks): documentation only; no expected.json, matrix.tsv or case.json line is affected.
+50cfd844d Rules section 7 updated for round 5 (type closure, rows 9, 14, 17, 18; a PostgreSQL 18 virtual generated column note): documentation only; no expected.json, matrix.tsv or case.json line is affected

@@ -1,0 +1,697 @@
+ Network dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261208t232127z-dfb7d8-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace
+configfile: pyproject.toml
+collecting ... collected 52 items
+
+tests/test_nodes.py::test_json_value_returning_an_enum_is_refused_and_a_label_rename_in_the_window_cannot_give_identical FAILED [  1%]
+tests/test_nodes.py::test_json_value_returning_a_regclass_is_refused_and_renames_in_the_window_cannot_give_identical FAILED [  3%]
+tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[is json predicate] FAILED [  5%]
+tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_exists] FAILED [  7%]
+tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_object constructor] PASSED [  9%]
+tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_query] FAILED [ 11%]
+tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_table] PASSED [ 13%]
+tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_value] FAILED [ 15%]
+tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[tablesample] PASSED [ 17%]
+tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[xmlelement] FAILED [ 19%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[array subscript] PASSED [ 21%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[between, in list, any] PASSED [ 23%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[boolean tests] PASSED [ 25%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[case] PASSED [ 26%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[cast chain] PASSED [ 28%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[coalesce, nullif, greatest] PASSED [ 30%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[collate] PASSED [ 32%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[cte] PASSED [ 34%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[current_date and now] PASSED [ 36%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[distinct on] PASSED [ 38%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[exists and in subquery] PASSED [ 40%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[group by having] PASSED [ 42%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[is distinct from] PASSED [ 44%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[lateral] PASSED [ 46%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[left join using] PASSED [ 48%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[order limit offset] PASSED [ 50%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[recursive cte] PASSED [ 51%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[rollup] PASSED [ 53%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[row comparison] PASSED [ 55%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[row constructor shown as text] PASSED [ 57%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[scalar subquery] PASSED [ 59%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[set returning function] PASSED [ 61%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[union all] PASSED [ 63%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[union, intersect, except] PASSED [ 65%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[values] PASSED [ 67%]
+tests/test_nodes.py::test_ordinary_sql_still_reads_as_complete[window rows frame] PASSED [ 69%]
+tests/test_nodes.py::test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus_is_allowed_or_explicitly_refused FAILED [ 71%]
+tests/test_nodes.py::test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry FAILED [ 73%]
+tests/test_nodes.py::test_a_view_with_a_tag_or_a_field_that_is_not_listed_is_unparsed FAILED [ 75%]
+tests/test_nodes.py::test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not FAILED [ 76%]
+tests/test_nodes.py::test_the_decision_names_a_reason_for_every_allowed_node_tag_audited_type_and_pinned_setting_and_no_other FAILED [ 78%]
+tests/test_shapes.py::test_an_attribute_added_to_a_composite_in_the_window_is_detected_and_the_final_state_differs FAILED [ 80%]
+tests/test_shapes.py::test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains FAILED [ 82%]
+tests/test_shapes.py::test_the_rowtype_of_a_table_used_as_a_column_type_is_covered_too_though_the_table_is_not_in_the_closure FAILED [ 84%]
+tests/test_shapes.py::test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change FAILED [ 86%]
+tests/test_shapes.py::test_a_nested_composite_is_covered FAILED          [ 88%]
+tests/test_shapes.py::test_a_composite_that_nobody_alters_is_complete_and_its_fingerprint_is_the_same_from_both_sessions PASSED [ 90%]
+tests/test_shapes.py::test_the_closure_lists_every_reached_composite_with_a_fingerprint_that_changes_with_each_kind_of_change FAILED [ 92%]
+tests/test_shapes.py::test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference FAILED [ 94%]
+tests/test_shapes.py::test_the_role_cannot_change_what_a_timezone_abbreviation_means FAILED [ 96%]
+tests/test_shapes.py::test_the_role_cannot_change_how_an_array_literal_reads_null FAILED [ 98%]
+tests/test_shapes.py::test_the_settings_the_engine_pins_are_exactly_these FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_json_value_returning_an_enum_is_refused_and_a_label_rename_in_the_window_cannot_give_identical _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b32780>
+
+    def test_json_value_returning_an_enum_is_refused_and_a_label_rename_in_the_window_cannot_give_identical(loader):
+        build(loader, "CREATE TYPE nodes.e AS ENUM ('a', 'c')", "CREATE TABLE nodes.jb (id int, j jsonb)", "INSERT INTO nodes.jb VALUES (1, '{\"e\": \"a\"}')",
+              "CREATE VIEW nodes.jv AS SELECT id, JSON_VALUE(j, '$.e' RETURNING nodes.e)::text AS v FROM nodes.jb",
+              "CREATE TABLE nodes.jref (id int, v text)", "INSERT INTO nodes.jref VALUES (1, NULL)")
+        assert run("jv", "jref")["outcome"] != "identical"           # the reviewer's control: without the race the two differ
+        hook = lambda: ddl("UPDATE nodes.jb SET j = '{\"e\": \"c\"}' WHERE id = 1", "ALTER TYPE nodes.e RENAME VALUE 'a' TO 'b'")  # noqa: E731
+        record = run("jv", "jref", {"after_catalog": hook})
+        assert final_state("SELECT (SELECT v FROM nodes.jv WHERE id = 1), (SELECT v FROM nodes.jref WHERE id = 1)") == ("c", None)
+>       refused(record, "before", "unparsed_rule")
+
+tests/test_nodes.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'unparsed_rule'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_json_value_returning_a_regclass_is_refused_and_renames_in_the_window_cannot_give_identical _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b324b0>
+
+    def test_json_value_returning_a_regclass_is_refused_and_renames_in_the_window_cannot_give_identical(loader):
+        build(loader, "CREATE TABLE nodes.x1 (z int)", "CREATE TABLE nodes.x2 (z int)", "CREATE TABLE nodes.y (z int)",
+              "CREATE TABLE nodes.jr (id int, j jsonb)", "INSERT INTO nodes.jr VALUES (1, '{\"t\": \"nodes.x2\"}')",
+              "CREATE VIEW nodes.jrv AS SELECT id, JSON_VALUE(j, '$.t' RETURNING regclass)::oid::int8 AS v FROM nodes.jr",
+              "CREATE TABLE nodes.jrref (id int, v int8)", "INSERT INTO nodes.jrref SELECT 1, 'nodes.x1'::regclass::oid::int8")
+        hook = lambda: ddl("UPDATE nodes.jr SET j = '{\"t\": \"nodes.y\"}' WHERE id = 1", "ALTER TABLE nodes.x2 RENAME TO x9",  # noqa: E731
+                           "ALTER TABLE nodes.x1 RENAME TO x2")
+        record = run("jrv", "jrref", {"after_catalog": hook})
+        assert final_state("SELECT (SELECT v FROM nodes.jrv WHERE id = 1) = (SELECT v FROM nodes.jrref WHERE id = 1)") == (False,)
+>       refused(record, "before", "unparsed_rule")
+
+tests/test_nodes.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+side = 'before', kind = 'unparsed_rule'
+
+    def refused(record, side, kind):
+        """The run was not read at all: incomplete, exit 2, and the only reason is this class on this side."""
+>       assert (record["outcome"], record["exit"], record["complete"], record["rows"], record["examples"]) == ("incomplete", 2, False, None, None), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical',...er': [], ...}) == ('incomplete'...e, None, None)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_types.py:45: AssertionError
+_ test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[is json predicate] _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b35580>
+name = 'is json predicate'
+
+    @pytest.mark.parametrize("name", sorted(REFUSED))
+    def test_a_construct_whose_node_kind_is_not_on_the_list_is_refused(loader, name):
+        build(loader, "CREATE TABLE nodes.jb (id int, j jsonb)", "INSERT INTO nodes.jb VALUES (1, '{}')", f"CREATE VIEW nodes.v AS {REFUSED[name]}",
+              "CREATE TABLE nodes.ref (id int, v text)")
+        record = run("v", "ref")
+>       assert (record["outcome"], record["complete"], record["rows"]) == ("incomplete", False, None), record["not_compared"]
+E       AssertionError: []
+E       assert ('different',...ore': 1, ...}) == ('incomplete', False, None)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         -     False,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_nodes.py:88: AssertionError
+_ test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_exists] __
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b34140>
+name = 'json_exists'
+
+    @pytest.mark.parametrize("name", sorted(REFUSED))
+    def test_a_construct_whose_node_kind_is_not_on_the_list_is_refused(loader, name):
+        build(loader, "CREATE TABLE nodes.jb (id int, j jsonb)", "INSERT INTO nodes.jb VALUES (1, '{}')", f"CREATE VIEW nodes.v AS {REFUSED[name]}",
+              "CREATE TABLE nodes.ref (id int, v text)")
+        record = run("v", "ref")
+>       assert (record["outcome"], record["complete"], record["rows"]) == ("incomplete", False, None), record["not_compared"]
+E       AssertionError: []
+E       assert ('different',...ore': 1, ...}) == ('incomplete', False, None)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         -     False,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_nodes.py:88: AssertionError
+__ test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_query] __
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b36030>
+name = 'json_query'
+
+    @pytest.mark.parametrize("name", sorted(REFUSED))
+    def test_a_construct_whose_node_kind_is_not_on_the_list_is_refused(loader, name):
+        build(loader, "CREATE TABLE nodes.jb (id int, j jsonb)", "INSERT INTO nodes.jb VALUES (1, '{}')", f"CREATE VIEW nodes.v AS {REFUSED[name]}",
+              "CREATE TABLE nodes.ref (id int, v text)")
+        record = run("v", "ref")
+>       assert (record["outcome"], record["complete"], record["rows"]) == ("incomplete", False, None), record["not_compared"]
+E       AssertionError: []
+E       assert ('different',...ore': 1, ...}) == ('incomplete', False, None)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         -     False,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_nodes.py:88: AssertionError
+__ test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_value] __
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b78860>
+name = 'json_value'
+
+    @pytest.mark.parametrize("name", sorted(REFUSED))
+    def test_a_construct_whose_node_kind_is_not_on_the_list_is_refused(loader, name):
+        build(loader, "CREATE TABLE nodes.jb (id int, j jsonb)", "INSERT INTO nodes.jb VALUES (1, '{}')", f"CREATE VIEW nodes.v AS {REFUSED[name]}",
+              "CREATE TABLE nodes.ref (id int, v text)")
+        record = run("v", "ref")
+>       assert (record["outcome"], record["complete"], record["rows"]) == ("incomplete", False, None), record["not_compared"]
+E       AssertionError: []
+E       assert ('different',...ore': 1, ...}) == ('incomplete', False, None)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         -     False,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_nodes.py:88: AssertionError
+__ test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[xmlelement] __
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b7aa20>
+name = 'xmlelement'
+
+    @pytest.mark.parametrize("name", sorted(REFUSED))
+    def test_a_construct_whose_node_kind_is_not_on_the_list_is_refused(loader, name):
+        build(loader, "CREATE TABLE nodes.jb (id int, j jsonb)", "INSERT INTO nodes.jb VALUES (1, '{}')", f"CREATE VIEW nodes.v AS {REFUSED[name]}",
+              "CREATE TABLE nodes.ref (id int, v text)")
+        record = run("v", "ref")
+        assert (record["outcome"], record["complete"], record["rows"]) == ("incomplete", False, None), record["not_compared"]
+>       assert "unparsed_rule" in [item["class"] for item in record["not_compared"] if item["code"] == "opaque_dependency"], record["not_compared"]
+E       AssertionError: [{'code': 'opaque_dependency', 'side': 'before', 'class': 'type'}]
+E       assert 'unparsed_rule' in ['type']
+
+tests/test_nodes.py:89: AssertionError
+_ test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus_is_allowed_or_explicitly_refused _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b79a60>
+
+    def test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus_is_allowed_or_explicitly_refused(loader):
+        build_corpus(loader)
+>       tags, fields = vocabulary(loader)
+                       ^^^^^^^^^^^^^^^^^^
+
+tests/test_nodes.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b79a60>
+
+    def vocabulary(loader):
+        """(tags, fields) of every stored rule in this database: the catalog's own views and everything the corpus built here."""
+>       tags, fields = catalog.rule_vocabulary(loader)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'table_diff.catalog' has no attribute 'rule_vocabulary'
+
+tests/test_nodes.py:137: AttributeError
+_ test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b7ce00>
+
+    def test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry(loader):
+        build_corpus(loader)
+>       tags, fields = vocabulary(loader)
+                       ^^^^^^^^^^^^^^^^^^
+
+tests/test_nodes.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b7ce00>
+
+    def vocabulary(loader):
+        """(tags, fields) of every stored rule in this database: the catalog's own views and everything the corpus built here."""
+>       tags, fields = catalog.rule_vocabulary(loader)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'table_diff.catalog' has no attribute 'rule_vocabulary'
+
+tests/test_nodes.py:137: AttributeError
+_______ test_a_view_with_a_tag_or_a_field_that_is_not_listed_is_unparsed _______
+
+    def test_a_view_with_a_tag_or_a_field_that_is_not_listed_is_unparsed():
+        """The query itself, against stored text: an unlisted tag and an unlisted field each make a rule unparsed, an escaped
+        space in a name cannot make the scan see a field that is not there."""
+        with connect("diff_reader") as reader:
+            def unparsed(text):
+                return reader.execute(catalog.UNKNOWN_NODES, [text, sorted(catalog.ALLOWED_TAGS), sorted(catalog.ALLOWED_FIELDS)]).fetchone()[0]
+>           assert unparsed("{QUERY :commandType 1 :rtable ({RANGETBLENTRY :relid 5 :inh true})}") is False
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_nodes.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{QUERY :commandType 1 :rtable ({RANGETBLENTRY :relid 5 :inh true})}'
+
+    def unparsed(text):
+>       return reader.execute(catalog.UNKNOWN_NODES, [text, sorted(catalog.ALLOWED_TAGS), sorted(catalog.ALLOWED_FIELDS)]).fetchone()[0]
+                              ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'table_diff.catalog' has no attribute 'UNKNOWN_NODES'
+
+tests/test_nodes.py:169: AttributeError
+_ test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b34dd0>
+
+    def test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not(loader):
+        """The scan itself, on a real rule: a tag or a field that is not on the list it is given makes the closure unparsed."""
+        build(loader, "CREATE TABLE nodes.t (id int, v text)", "CREATE VIEW nodes.v AS SELECT id, lower(v) AS v FROM nodes.t WHERE id > 0")
+        with connect("diff_reader") as reader:
+            oid = reader.execute("SELECT 'nodes.v'::regclass::int8").fetchone()[0]
+            assert catalog.read_closure(reader, oid).opaque == ()
+>           assert catalog.read_closure(reader, oid, tags=sorted(catalog.ALLOWED_TAGS - {"OPEXPR"})).opaque == ("unparsed_rule",)
+                                                                 ^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'table_diff.catalog' has no attribute 'ALLOWED_TAGS'
+
+tests/test_nodes.py:182: AttributeError
+_ test_the_decision_names_a_reason_for_every_allowed_node_tag_audited_type_and_pinned_setting_and_no_other _
+
+    def test_the_decision_names_a_reason_for_every_allowed_node_tag_audited_type_and_pinned_setting_and_no_other():
+>       text = DECISION.read_text("utf-8")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_nodes.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/docs/decisions/0009-m2-fail-closed-rules.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/docs/decisions/0009-m2-fail-closed-rules.md'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_ test_an_attribute_added_to_a_composite_in_the_window_is_detected_and_the_final_state_differs _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b7d820>
+
+    def test_an_attribute_added_to_a_composite_in_the_window_is_detected_and_the_final_state_differs(loader):
+        composite_setup(loader)
+        hook = lambda: ddl("UPDATE shapes.cb SET c = ROW('q', 'y') WHERE id = 1", "ALTER TYPE shapes.comp ADD ATTRIBUTE z text")  # noqa: E731
+        record = run("cv", "cref", {"after_lock": hook})
+        assert final_state("SELECT (SELECT v FROM shapes.cv WHERE id = 1), (SELECT v FROM shapes.cref WHERE id = 1)") == ("(q,y,)", "(x,y,)")
+>       changed(record)
+
+tests/test_shapes.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+
+    def changed(record):
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical', 0, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_closure.py:53: AssertionError
+_ test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b7de80>
+
+    def test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains(loader):
+        composite_setup(loader)
+        hook = lambda: ddl("UPDATE shapes.cb SET c = ROW('q', 'y') WHERE id = 1", "ALTER TYPE shapes.comp ADD ATTRIBUTE z text", "ALTER TYPE shapes.comp DROP ATTRIBUTE z")  # noqa: E731
+>       changed(run("cv", "cref", {"after_lock": hook}))
+
+tests/test_shapes.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+
+    def changed(record):
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+E       assert ('different', 1, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'different',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_closure.py:53: AssertionError
+_ test_the_rowtype_of_a_table_used_as_a_column_type_is_covered_too_though_the_table_is_not_in_the_closure _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b7d010>
+
+    def test_the_rowtype_of_a_table_used_as_a_column_type_is_covered_too_though_the_table_is_not_in_the_closure(loader):
+        build(loader, "CREATE TABLE shapes.inner_t (x text, y text)", "CREATE TABLE shapes.ob (id int, c shapes.inner_t)", "INSERT INTO shapes.ob VALUES (1, ROW('x', 'y'))",
+              "CREATE VIEW shapes.ov AS SELECT id, c::text AS v FROM shapes.ob", "CREATE TABLE shapes.oref (id int, v text)", "INSERT INTO shapes.oref VALUES (1, '(x,y,)')")
+        hook = lambda: ddl("UPDATE shapes.ob SET c = ROW('q', 'y') WHERE id = 1", "ALTER TABLE shapes.inner_t ADD COLUMN z text")  # noqa: E731
+        record = run("ov", "oref", {"after_lock": hook})
+        assert final_state("SELECT (SELECT v FROM shapes.ov WHERE id = 1), (SELECT v FROM shapes.oref WHERE id = 1)") == ("(q,y,)", "(x,y,)")
+>       changed(record)
+
+tests/test_shapes.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+
+    def changed(record):
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical', 0, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_closure.py:53: AssertionError
+_ test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b7dfd0>
+
+    def test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change(loader):
+        composite_setup(loader)
+        hook = lambda: ddl("UPDATE shapes.cb SET c = ROW('q', 'y') WHERE id = 1", "ALTER TYPE shapes.comp RENAME ATTRIBUTE y TO yy",  # noqa: E731
+                           "ALTER TYPE shapes.comp RENAME ATTRIBUTE yy TO y")
+>       changed(run("cv", "cref", {"after_lock": hook}))
+
+tests/test_shapes.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+
+    def changed(record):
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'different', 'exit': 1, 'complete': True, 'timed_out': False, ...}
+E       assert ('different', 1, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'different' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'different',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_closure.py:53: AssertionError
+______________________ test_a_nested_composite_is_covered ______________________
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b887d0>
+
+    def test_a_nested_composite_is_covered(loader):
+        build(loader, "CREATE TYPE shapes.inn AS (a int)", "CREATE TYPE shapes.out_t AS (n int, i shapes.inn)", "CREATE TABLE shapes.nb (id int, c shapes.out_t)",
+              "INSERT INTO shapes.nb VALUES (1, ROW(1, ROW(2)))", "CREATE VIEW shapes.nv AS SELECT id, c::text AS v FROM shapes.nb",
+              "CREATE TABLE shapes.nref (id int, v text)", "INSERT INTO shapes.nref VALUES (1, '(1,\"(2,)\")')")
+        hook = lambda: ddl("UPDATE shapes.nb SET c = ROW(9, ROW(2)) WHERE id = 1", "ALTER TYPE shapes.inn ADD ATTRIBUTE b int")  # noqa: E731
+>       changed(run("nv", "nref", {"after_lock": hook}))
+
+tests/test_shapes.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+
+    def changed(record):
+>       assert (record["outcome"], record["exit"], record["complete"]) == ("incomplete", 2, False), record
+E       AssertionError: {'outcome': 'identical', 'exit': 0, 'complete': True, 'timed_out': False, ...}
+E       assert ('identical', 0, True) == ('incomplete', 2, False)
+E         
+E         At index 0 diff: 'identical' != 'incomplete'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'incomplete',
+E         +     'identical',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_closure.py:53: AssertionError
+_ test_the_closure_lists_every_reached_composite_with_a_fingerprint_that_changes_with_each_kind_of_change _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b37e30>
+
+    def test_the_closure_lists_every_reached_composite_with_a_fingerprint_that_changes_with_each_kind_of_change(loader):
+        build(loader, "CREATE TYPE shapes.solo AS (a int, y text)", "CREATE VIEW shapes.sv AS SELECT 1 AS id, ROW(1, 'a')::shapes.solo::text AS v")
+    
+        def composites():
+            with connect("diff_reader") as reader:
+                return catalog.read_closure(reader, reader.execute("SELECT 'shapes.sv'::regclass::int8").fetchone()[0]).composites
+>       first = composites()
+                ^^^^^^^^^^^^
+
+tests/test_shapes.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def composites():
+        with connect("diff_reader") as reader:
+>           return catalog.read_closure(reader, reader.execute("SELECT 'shapes.sv'::regclass::int8").fetchone()[0]).composites
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Closure' object has no attribute 'composites'
+
+tests/test_shapes.py:98: AttributeError
+_ test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference _
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b7d5b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x713778b7f740>
+
+    def test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference(loader, monkeypatch):
+        build(loader, "CREATE TABLE shapes.a (id int, v text)", "INSERT INTO shapes.a VALUES (1, 'x'), (3, 'k')",
+              "CREATE TABLE shapes.b (id int, v text)", "INSERT INTO shapes.b VALUES (2, 'x'), (3, 'k')")
+        original = compare.read_examples
+        seen = {}
+    
+        def slow_examples(session, *args, **kwargs):
+            session.deadline = time.monotonic() + 0.3         # the time that remains when the examples start
+            try:
+                session.run("SELECT pg_catalog.pg_sleep(3)")   # the server cancels it: the transaction is now aborted
+            except compare.Timeout:
+                seen["cancelled"] = True
+                raise
+            return original(session, *args, **kwargs)
+        monkeypatch.setattr(compare, "read_examples", slow_examples)
+>       record = run("a", "b")
+                 ^^^^^^^^^^^^^
+
+tests/test_shapes.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_shapes.py:32: in run
+    return compare.compare(reader, (SCHEMA, before), (SCHEMA, after), ["id"], _hooks=hooks, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <psycopg.Connection [BAD] at 0x713778b7d160>
+before = ('shapes', 'a'), after = ('shapes', 'b'), key = ['id'], exclude = ()
+max_examples = 20, timeout = 300.0, show_values = False, _hooks = None
+
+    def compare(connection, before, after, key, exclude=(), max_examples=DEFAULT_EXAMPLES, timeout=DEFAULT_TIMEOUT, show_values=False,
+                _hooks=None):
+        """The diff record of two relations ((schema, name) each) on `key`, read in one snapshot as the connection's role.
+    
+        The connection must be in autocommit mode: the engine begins and ends its own transaction. `exclude` names columns left out
+        of the value comparison, `max_examples` caps each kind of example (0 gives counts only), `timeout` is a deadline in seconds
+        for the whole run, and `show_values` adds the before and after values of changed examples."""
+        if not connection.autocommit:
+            raise EngineError("connection", "autocommit_required")
+        hooks = _hooks or {}
+        session = Session(connection, timeout, hooks)
+        try:
+            record, classes, relations = execute(session, connection, before, after, key, exclude, max_examples, show_values, hooks)
+            return record
+        except EngineError:
+            raise
+        except psycopg.errors.InsufficientPrivilege:
+            # PostgreSQL gives row-level security and a missing privilege the same SQLSTATE: the catalog tells them apart
+            session.finish()
+            raise EngineError("database", "row_security" if catalog.has_row_security(connection, session.oids) else "permission_denied") from None
+        except psycopg.Error:
+>           raise EngineError("database", "database_error") from None
+E           table_diff.errors.EngineError: database: database_error
+
+src/table_diff/compare.py:469: EngineError
+________ test_the_role_cannot_change_what_a_timezone_abbreviation_means ________
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b31220>
+
+    def test_the_role_cannot_change_what_a_timezone_abbreviation_means(loader):
+        build(loader, "CREATE TABLE shapes.tz (id int, s text)", "INSERT INTO shapes.tz VALUES (1, '2026-01-01')",
+              "CREATE VIEW shapes.tv AS SELECT id, (s || ' 12:00 IST')::timestamptz AS t FROM shapes.tz",
+              "CREATE TABLE shapes.tref (id int, t timestamptz)", "INSERT INTO shapes.tref VALUES (1, '2026-01-01 10:00+00')")
+        base = run("tv", "tref")
+        assert [item for item in base["not_compared"] if item["code"] == "opaque_dependency"] == []
+>       assert run("tv", "tref", connection_options={"options": "-c timezone_abbreviations=India"}) == base
+E       AssertionError: assert {'outcome': '...': False, ...} == {'outcome': '...': False, ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Differing items:
+E         {'outcome': 'different'} != {'outcome': 'identical'}
+E         {'exit': 1} != {'exit': 0}
+E         {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}} != {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}}
+E         {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}} != {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_shapes.py:141: AssertionError
+_________ test_the_role_cannot_change_how_an_array_literal_reads_null __________
+
+loader = <psycopg.Connection [IDLE] (host=postgres user=fixture_loader database=diff) at 0x713778b8b170>
+
+    def test_the_role_cannot_change_how_an_array_literal_reads_null(loader):
+        build(loader, "CREATE TABLE shapes.an (id int, s text)", "INSERT INTO shapes.an VALUES (1, '{a,NULL}')",
+              "CREATE VIEW shapes.av AS SELECT id, coalesce((s::text[])[2], 'was null') AS v FROM shapes.an",
+              "CREATE TABLE shapes.aref (id int, v text)", "INSERT INTO shapes.aref VALUES (1, 'was null')")
+        base = run("av", "aref")
+        assert [item for item in base["not_compared"] if item["code"] == "opaque_dependency"] == [] and base["outcome"] == "identical"
+>       assert run("av", "aref", connection_options={"options": "-c array_nulls=off"}) == base
+E       AssertionError: assert {'outcome': '...': False, ...} == {'outcome': '...': False, ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Differing items:
+E         {'outcome': 'different'} != {'outcome': 'identical'}
+E         {'exit': 1} != {'exit': 0}
+E         {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}} != {'examples': {'only_before': [], 'only_after': [], 'duplicate_before': [], 'duplicate_after': [], ...}}
+E         {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}} != {'rows': {'before': 1, 'after': 1, 'paired': 1, 'only_before': 0, ...}}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_shapes.py:151: AssertionError
+_____________ test_the_settings_the_engine_pins_are_exactly_these ______________
+
+    def test_the_settings_the_engine_pins_are_exactly_these():
+>       assert compare.SETTINGS == {"TimeZone": "UTC", "DateStyle": "ISO, MDY", "extra_float_digits": "1", "bytea_output": "hex", "IntervalStyle": "postgres",
+                                    "row_security": "off", "search_path": "pg_catalog, pg_temp", "jit": "off", "timezone_abbreviations": "Default",
+                                    "array_nulls": "on"}
+E       AssertionError: assert {'TimeZone': ...': 'hex', ...} == {'TimeZone': ...': 'hex', ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Right contains 2 more items:
+E         {'array_nulls': 'on', 'timezone_abbreviations': 'Default'}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_shapes.py:155: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_nodes.py::test_json_value_returning_an_enum_is_refused_and_a_label_rename_in_the_window_cannot_give_identical
+FAILED tests/test_nodes.py::test_json_value_returning_a_regclass_is_refused_and_renames_in_the_window_cannot_give_identical
+FAILED tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[is json predicate]
+FAILED tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_exists]
+FAILED tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_query]
+FAILED tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[json_value]
+FAILED tests/test_nodes.py::test_a_construct_whose_node_kind_is_not_on_the_list_is_refused[xmlelement]
+FAILED tests/test_nodes.py::test_every_node_tag_and_field_the_server_emits_in_the_catalog_and_the_corpus_is_allowed_or_explicitly_refused
+FAILED tests/test_nodes.py::test_every_allowed_or_refused_tag_and_field_was_seen_in_the_catalog_or_the_corpus_so_the_lists_hold_no_unaudited_entry
+FAILED tests/test_nodes.py::test_a_view_with_a_tag_or_a_field_that_is_not_listed_is_unparsed
+FAILED tests/test_nodes.py::test_a_closure_read_with_a_narrower_list_of_tags_or_fields_is_unparsed_and_the_audited_lists_are_not
+FAILED tests/test_nodes.py::test_the_decision_names_a_reason_for_every_allowed_node_tag_audited_type_and_pinned_setting_and_no_other
+FAILED tests/test_shapes.py::test_an_attribute_added_to_a_composite_in_the_window_is_detected_and_the_final_state_differs
+FAILED tests/test_shapes.py::test_an_attribute_added_and_dropped_again_in_the_window_is_detected_the_dropped_row_remains
+FAILED tests/test_shapes.py::test_the_rowtype_of_a_table_used_as_a_column_type_is_covered_too_though_the_table_is_not_in_the_closure
+FAILED tests/test_shapes.py::test_an_attribute_renamed_and_renamed_back_in_the_window_is_detected_a_change_that_leaves_the_same_text_is_still_a_change
+FAILED tests/test_shapes.py::test_a_nested_composite_is_covered - AssertionEr...
+FAILED tests/test_shapes.py::test_the_closure_lists_every_reached_composite_with_a_fingerprint_that_changes_with_each_kind_of_change
+FAILED tests/test_shapes.py::test_examples_cancelled_by_the_server_keep_the_counts_that_prove_a_difference
+FAILED tests/test_shapes.py::test_the_role_cannot_change_what_a_timezone_abbreviation_means
+FAILED tests/test_shapes.py::test_the_role_cannot_change_how_an_array_literal_reads_null
+FAILED tests/test_shapes.py::test_the_settings_the_engine_pins_are_exactly_these
+======================== 22 failed, 30 passed in 5.19s =========================

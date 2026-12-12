@@ -1,0 +1,9 @@
+ok: docker_facts.sh fails on a failing git status
+ok: control: docker_facts.sh succeeds
+ok: run_exclusive.sh stops at a failing docker ps
+ok: control: run_exclusive.sh runs the command
+FAIL: run_project.sh down went on after docker ps failed (exit 1): docker ps -aq --filter label=com.docker.compose.project=dc-table-diff-verifier-run-ci-20261014t000000z-abcdef;docker volume ls -q --filter label=com.docker.compose.project=dc-table-diff-verifier-run-ci-20261014t000000z-abcdef;docker network ls -q --filter label=com.docker.compose.project=dc-table-diff-verifier-run-ci-20261014t000000z-abcdef;docker ps -aq --filter label=com.docker.compose.project=dc-table-diff-verifier-run-ci-20261014t000000z-abcdef;
+ok: control: run_project.sh down tears down its own project
+ok: teardown_project stops at a failing docker stop
+ok: control: teardown_project stops the one-off and runs down
+test_errexit: 1 failure(s)

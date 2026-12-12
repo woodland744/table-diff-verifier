@@ -1,0 +1,16 @@
+F
+=================================== FAILURES ===================================
+_ test_every_row_of_section_7_has_its_pinned_status_and_every_claimed_check_names_a_test_that_exists _
+
+    def test_every_row_of_section_7_has_its_pinned_status_and_every_claimed_check_names_a_test_that_exists():
+>       assert problems(DOC.read_bytes().decode("utf-8"), EXPECTED) == ([], [], [])
+E       AssertionError: assert ([(6, {'preve...t'})], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [(6, {'prevented'}, {'stated limit'})] != []
+E         Use -v to get more diff
+
+tests/test_rules_section7.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rules_section7.py::test_every_row_of_section_7_has_its_pinned_status_and_every_claimed_check_names_a_test_that_exists
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.20s

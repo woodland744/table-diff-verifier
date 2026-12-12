@@ -1,0 +1,6 @@
+{"case": "hand-numeric-scale-and-row-order", "kind": "hand", "covers": ["R7", "AE1"],
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "n", "type": "numeric"}],
+            "rows": [[1, "1.0"], [2, "2.5"], [3, "3"]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "n", "type": "numeric"}],
+           "rows": [[3, "3.000"], [1, "1.00"], [2, "2.50"]]},
+ "key": ["id"], "exclude": []}

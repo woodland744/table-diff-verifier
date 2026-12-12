@@ -1,0 +1,71 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "date"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    "2026-01-02",
+    1
+   ],
+   [
+    "2026-01-03",
+    99
+   ],
+   [
+    "2026-01-04",
+    99
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "k",
+    "type": "date"
+   },
+   {
+    "name": "n",
+    "type": "int4"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    "2026-01-02",
+    1
+   ],
+   [
+    "2026-01-03",
+    2
+   ],
+   [
+    "2026-01-04",
+    3
+   ],
+   [
+    "2026-01-02",
+    9
+   ]
+  ]
+ },
+ "case": "matrix-date-key-duplicate-before-and-another-key-changed",
+ "covers": [
+  "R3",
+  "R12",
+  "AE2"
+ ],
+ "exclude": [],
+ "key": [
+  "k"
+ ],
+ "kind": "matrix"
+}

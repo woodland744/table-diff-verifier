@@ -1,0 +1,8 @@
+{"case": "hand-all-supported-types-identical", "expected_version": 1, "result": {
+ "outcome": "identical", "exit": 0, "complete": true, "timed_out": false, "key": ["id"], "excluded": [],
+ "schema": {"added": [], "removed": [], "retyped": [], "order_changed": false},
+ "columns": {"key": ["id"], "compared": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o"], "excluded": [], "one_side": [], "not_compared": []},
+ "rows": {"before": 2, "after": 2, "paired": 2, "only_before": 0, "only_after": 0, "unchanged": 2, "changed": 0, "duplicate_keys": {"before": 0, "after": 0}, "duplicate_rows": {"before": 0, "after": 0}, "withheld_by_other_side": {"before": 0, "after": 0}, "null_key_rows": {"before": 0, "after": 0}},
+ "changed": {"a": 0, "b": 0, "c": 0, "d": 0, "e": 0, "f": 0, "g": 0, "h": 0, "i": 0, "j": 0, "k": 0, "l": 0, "m": 0, "n": 0, "o": 0},
+ "not_compared": [],
+ "examples": {"only_before": [], "only_after": [], "duplicate_before": [], "duplicate_after": [], "null_key_before": [], "null_key_after": [], "changed": {"a": [], "b": [], "c": [], "d": [], "e": [], "f": [], "g": [], "h": [], "i": [], "j": [], "k": [], "l": [], "m": [], "n": [], "o": []}}}}

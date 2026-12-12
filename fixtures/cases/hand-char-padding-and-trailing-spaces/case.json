@@ -1,0 +1,8 @@
+{"case": "hand-char-padding-and-trailing-spaces", "kind": "hand", "covers": ["R7"],
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "c", "type": "char(3)"},
+                                               {"name": "t", "type": "text"}, {"name": "vc", "type": "varchar(5)"}],
+            "rows": [[1, "a", "a", "a"], [2, "b", "b ", "b"]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "c", "type": "char(3)"},
+                                             {"name": "t", "type": "text"}, {"name": "vc", "type": "varchar(5)"}],
+           "rows": [[1, "a  ", "a", "a"], [2, "b", "b", "b "]]},
+ "key": ["id"], "exclude": []}

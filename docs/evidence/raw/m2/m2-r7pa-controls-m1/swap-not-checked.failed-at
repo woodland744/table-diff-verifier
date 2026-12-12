@@ -1,0 +1,1 @@
+>       assert "FAIL swap_not_capped: dev memswap_limit 2684354560 != mem_limit 1342177280" in result.stdout, result.stdout

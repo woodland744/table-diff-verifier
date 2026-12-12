@@ -1,0 +1,36 @@
+ Volume "dc-table-diff-verifier-run-m1-20261204t202226z-581770_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261204t202226z-581770_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m1-20261204t202226z-581770_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m1-20261204t202226z-581770_pgdata"  Created
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-secrets-1  Created
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-postgres-1  Created
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-secrets-1  Started
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-postgres-1  Started
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m1-20261204t202226z-581770-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_________ test_diff_reader_has_no_temporary_privilege_on_the_database __________
+
+reader = <psycopg.Connection [IDLE] (host=postgres user=diff_reader database=diff) at 0x7428b6dc78f0>
+
+    def test_diff_reader_has_no_temporary_privilege_on_the_database(reader):
+>       assert reader.execute("SELECT has_database_privilege('diff_reader', 'diff', 'TEMPORARY')").fetchone() == (False,)
+E       assert (True,) == (False,)
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_roles.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_roles.py::test_diff_reader_has_no_temporary_privilege_on_the_database
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.05s

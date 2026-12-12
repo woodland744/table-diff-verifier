@@ -1,0 +1,1 @@
+>       assert reader.execute("SELECT has_database_privilege('diff_reader', 'diff', 'TEMPORARY')").fetchone() == (False,)

@@ -1,0 +1,31 @@
+ Network dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe_default  Creating
+ Network dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe_default  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe_pgdata"  Created
+ Volume "dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe_secrets"  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-secrets-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261209t054505z-9b60fe-postgres-1  Healthy
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace
+configfile: pyproject.toml
+collected 5 items
+
+tests/test_compare.py ...                                                [ 60%]
+tests/test_consistency.py .                                              [ 80%]
+tests/test_shapes.py .                                                   [100%]
+
+============================== 5 passed in 8.34s ===============================

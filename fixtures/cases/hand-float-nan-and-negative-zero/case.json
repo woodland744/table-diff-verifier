@@ -1,0 +1,6 @@
+{"case": "hand-float-nan-and-negative-zero", "kind": "hand", "covers": ["R7"],
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "f", "type": "float8"}],
+            "rows": [[1, {"float": "NaN"}], [2, {"float": "-0"}], [3, {"float": "Infinity"}], [4, 0.1], [5, {"float": "-Infinity"}]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "f", "type": "float8"}],
+           "rows": [[1, {"float": "NaN"}], [2, 0.0], [3, {"float": "Infinity"}], [4, 0.1], [5, {"float": "Infinity"}]]},
+ "key": ["id"], "exclude": []}

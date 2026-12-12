@@ -1,0 +1,52 @@
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_secrets"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_secrets"  Created
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_pgdata"  Creating
+ Volume "dc-table-diff-verifier-run-m2-20261208t204031z-7d410a_pgdata"  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Creating
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Created
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Starting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Started
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-secrets-1  Exited
+ Container dc-table-diff-verifier-run-m2-20261208t204031z-7d410a-postgres-1  Healthy
+F
+=================================== FAILURES ===================================
+_ test_twenty_thousand_rows_with_a_known_set_of_differences_are_counted_exactly _
+
+    def test_twenty_thousand_rows_with_a_known_set_of_differences_are_counted_exactly():
+        with connect("fixture_loader") as loader:
+            loader.execute("DROP SCHEMA IF EXISTS eng_big CASCADE")
+            loader.execute("CREATE SCHEMA eng_big")
+            loader.execute("CREATE TABLE eng_big.a (id int4, v int4, t text)")
+            loader.execute("CREATE TABLE eng_big.b (id int4, v int4, t text)")
+            loader.execute("INSERT INTO eng_big.a SELECT g, g, 'x' || g FROM generate_series(1, 20000) g")
+            loader.execute("INSERT INTO eng_big.b SELECT g, CASE WHEN g % 1000 = 0 THEN -g ELSE g END, 'x' || g FROM generate_series(1, 20000) g")
+            loader.execute("DELETE FROM eng_big.b WHERE id > 19990")                          # 10 keys only before
+            loader.execute("INSERT INTO eng_big.b SELECT g, 0, 'new' FROM generate_series(20001, 20005) g")   # 5 only after
+            loader.execute("UPDATE eng_big.b SET t = 'y' WHERE id IN (1, 2, 3)")
+        try:
+            with connect("diff_reader") as reader:
+                record = compare.compare(reader, ("eng_big", "a"), ("eng_big", "b"), ["id"], max_examples=2)
+            rows = record["rows"]
+            assert (rows["before"], rows["after"], rows["paired"], rows["only_before"], rows["only_after"]) == (20000, 19995, 19990, 10, 5)
+            assert record["changed"] == {"t": 3, "v": 19} and rows["changed"] == 22 and rows["unchanged"] == 19990 - 22
+>           assert record["examples"]["only_before"] == [["19991"], ["19992"]] and record["examples"]["changed"]["v"] == [["1000"], ["2000"]]
+E           AssertionError: assert ([['19991'], ['19992']] == [['19991'], ['19992']]
+E             
+E             Use -v to get more diff and [['1000'], ['10000']] == [['1000'], ['2000']]
+E             
+E             At index 1 diff: ['10000'] != ['2000']
+E             Use -v to get more diff)
+
+tests/test_compare.py:433: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_compare.py::test_twenty_thousand_rows_with_a_known_set_of_differences_are_counted_exactly
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.31s

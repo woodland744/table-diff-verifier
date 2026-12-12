@@ -1,0 +1,1 @@
+>       assert "FAIL dirty_tree: the working tree is not clean" in result.stdout, result.stdout

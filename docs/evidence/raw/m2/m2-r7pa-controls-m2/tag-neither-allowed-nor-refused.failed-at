@@ -1,0 +1,1 @@
+>       assert sorted(tags - catalog.ALLOWED_TAGS - catalog.REFUSED_TAGS) == [], "a tag that is neither allowed nor explicitly refused"

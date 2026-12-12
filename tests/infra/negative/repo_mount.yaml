@@ -1,0 +1,5 @@
+# Negative control (KTD2): the database service mounting the repo root, where src/ lives.
+services:
+  postgres:
+    volumes:
+      - .:/repo:ro

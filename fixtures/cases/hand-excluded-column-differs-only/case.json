@@ -1,0 +1,6 @@
+{"case": "hand-excluded-column-differs-only", "kind": "hand", "covers": ["R5", "AE9"],
+ "before": {"relation": "before", "columns": [{"name": "id", "type": "int4"}, {"name": "amount_minor", "type": "int8"}, {"name": "run_id", "type": "text"}],
+            "rows": [[1, 100, "run-1"], [2, 200, "run-1"]]},
+ "after": {"relation": "after", "columns": [{"name": "id", "type": "int4"}, {"name": "amount_minor", "type": "int8"}, {"name": "run_id", "type": "text"}],
+           "rows": [[1, 100, "run-2"], [2, 200, "run-2"]]},
+ "key": ["id"], "exclude": ["run_id"]}

@@ -1,0 +1,72 @@
+{
+ "after": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "char(5)"
+   }
+  ],
+  "relation": "after",
+  "rows": [
+   [
+    1,
+    "ab"
+   ],
+   [
+    2,
+    "ab"
+   ],
+   [
+    3,
+    "ab"
+   ]
+  ]
+ },
+ "before": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int4"
+   },
+   {
+    "name": "v",
+    "type": "char(5)"
+   },
+   {
+    "name": "extra",
+    "type": "char(5)"
+   }
+  ],
+  "relation": "before",
+  "rows": [
+   [
+    1,
+    "ab",
+    "ab"
+   ],
+   [
+    2,
+    "ab",
+    "ab"
+   ],
+   [
+    3,
+    "ab",
+    "ab"
+   ]
+  ]
+ },
+ "case": "matrix-char5-column-removed",
+ "covers": [
+  "R6"
+ ],
+ "exclude": [],
+ "key": [
+  "id"
+ ],
+ "kind": "matrix"
+}
