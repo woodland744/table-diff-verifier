@@ -1,0 +1,200 @@
+commit: 21a9918b563104c0eef5c5566af8b4a848055d36  tree: 98c49a24162e1ed914386f36a86130c5f1039bf7  status: ''
+== bash tests/infra/test_evidence_files.sh
+ok: every raw file docs/evidence/m1.md cites is tracked (34 names)
+ok: every tracked raw file under docs/evidence/raw/m1 is cited
+ok: every raw file docs/evidence/m2.md cites is tracked (204 names)
+ok: every tracked raw file under docs/evidence/raw/m2 is cited
+ok: every raw file docs/evidence/m3.md cites is tracked (80 names)
+ok: every tracked raw file under docs/evidence/raw/m3 is cited
+ok: control: a cited file that does not exist fails
+ok: control: a cited file that exists but is untracked fails
+ok: control: a document citing nothing fails
+ok: control: only the uncited tracked file is reported
+ok: control: nothing is reported when everything is cited
+test_evidence_files: passed
+exit: 0
+== bash tests/infra/test_tracked_files.sh
+ok: the real tree is clean
+ok: a synthetic clean tree passes
+ok: a raw file outside raw/m<N>/ fails (found: docs/evidence/raw/m1-controls-20261203T234708Z/x.txt)
+ok: a loose raw log fails (found: docs/evidence/raw/check-compose.log)
+ok: a run lock fails (found: docs/evidence/raw/.run_exclusive.lock)
+ok: a facts directory fails (found: docs/evidence/raw/m3/facts-20261204T0/containers.json)
+ok: bytecode fails (found: src/pkg/__pycache__/a.cpython-312.pyc)
+ok: a lone .pyc fails (found: src/pkg/a.pyc)
+ok: a pytest cache fails (found: .pytest_cache/v/cache/lastfailed)
+ok: a scratch directory fails (found: docs/evidence/raw/m3/scratch.AbC123/x)
+ok: a run-owner marker fails (found: docs/evidence/raw/m3/.run-owner/p)
+ok: a build output fails (found: build/lib/x.py)
+ok: an egg-info fails (found: src/x.egg-info/PKG-INFO)
+ok: a password file fails (found: docs/evidence/raw/m1/diff_reader.pw)
+ok: a passfile fails (found: .pgpass)
+test_tracked_files: passed
+exit: 0
+== make pytest ARGS=-q -p no:cacheprovider tests/test_release_checklist.py tests/test_evidence_m3.py
+bash scripts/run_project.sh pytest pytest-steps ARGS="-q -p no:cacheprovider tests/test_release_checklist.py tests/test_evidence_m3.py"
+run_project: dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec
+make[1]: Entering directory '/work/projects/tdv-m3relclose-clone-20261211T052738Z'
+bash scripts/build_images.sh 
+build_images: tree 98c49a24162e1ed914386f36a86130c5f1039bf7
+#0 building with "default" instance using docker driver
+
+#1 [secrets internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.99kB done
+#1 DONE 0.0s
+
+#2 [oracle internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.99kB done
+#2 DONE 0.0s
+
+#3 [secrets internal] load metadata for docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#3 DONE 0.0s
+
+#4 [oracle internal] load .dockerignore
+#4 transferring context: 318B done
+#4 DONE 0.0s
+
+#5 [secrets internal] load .dockerignore
+#5 transferring context: 318B done
+#5 DONE 0.0s
+
+#6 [oracle internal] load build context
+#6 DONE 0.0s
+
+#7 [secrets internal] load build context
+#7 transferring context: 1.16kB done
+#7 DONE 0.0s
+
+#8 [secrets base 1/2] FROM docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#8 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 0.0s done
+#8 DONE 0.0s
+
+#9 [secrets secrets 1/2] RUN mkdir /secrets && chown "1000:1000" /secrets
+#9 CACHED
+
+#10 [secrets secrets 2/2] COPY --chmod=0755 scripts/secrets.sh /usr/local/bin/secrets.sh
+#10 CACHED
+
+#6 [oracle internal] load build context
+#6 transferring context: 3.32kB done
+#6 DONE 0.0s
+
+#11 [oracle oracle 1/4] RUN mkdir /oracle
+#11 CACHED
+
+#12 [oracle oracle 2/4] COPY oracle/manifest.py /opt/oracle-manifest.py
+#12 CACHED
+
+#13 [oracle oracle 3/4] RUN python /opt/oracle-manifest.py /opt/oracle-image.json /opt/oracle-env.json
+#13 CACHED
+
+#14 [oracle base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
+#14 CACHED
+
+#15 [oracle oracle 4/4] WORKDIR /oracle
+#15 CACHED
+
+#16 [secrets] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:327fb5b4d26bb2d709eccdc611acbe24a13d54acceca909f8a64aee328b0abe4 done
+#16 exporting config sha256:b9d9b3f9e8ab9469b2eca542d8edfd213e7a9eb17a55bf947eb99bea57168c6c done
+#16 exporting attestation manifest sha256:a4c66f42293b5066e866cdd049648525045a15d7d5cd9ff1f77ead7154de7987 0.0s done
+#16 exporting manifest list sha256:4841ca425d8c83f41723d3ca6d3a11855e9cc003d32635a5caaab7be075d6749 done
+#16 naming to docker.io/library/dc-table-diff-verifier-secrets:run-pytest-20261211t052808z-c821ec done
+#16 unpacking to docker.io/library/dc-table-diff-verifier-secrets:run-pytest-20261211t052808z-c821ec 0.0s done
+#16 DONE 0.1s
+
+#17 [oracle] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:f497a24e6dc0189e11f79242f0380238b6330a9883dc5918cf3362cf5f92c7cf done
+#17 exporting config sha256:73559033170445c8a577e73ce42a3bd43fcc625ae07a10bde56fa67b076f73c3 done
+#17 exporting attestation manifest sha256:ae1bbb3aaa367eeea29d975cc99010a48b319886397127aa0a5080d2c04074f6 done
+#17 exporting manifest list sha256:3d95adf8f63ab4738bddeba98faf729680d52017b8fbcc9826137818fe195fba done
+#17 naming to docker.io/library/dc-table-diff-verifier-oracle:run-pytest-20261211t052808z-c821ec done
+#17 unpacking to docker.io/library/dc-table-diff-verifier-oracle:run-pytest-20261211t052808z-c821ec done
+#17 DONE 0.1s
+
+#18 [secrets] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [oracle] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [dev internal] load build definition from Dockerfile
+#20 transferring dockerfile: 2.99kB done
+#20 DONE 0.0s
+
+#3 [dev internal] load metadata for docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#3 DONE 0.0s
+
+#21 [dev internal] load .dockerignore
+#21 transferring context: 318B done
+#21 DONE 0.0s
+
+#8 [dev base 1/2] FROM docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#8 resolve docker.io/library/python:3.12-slim-trixie@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 done
+#8 DONE 0.0s
+
+#22 [dev internal] load build context
+#22 transferring context: 19.92kB done
+#22 DONE 0.0s
+
+#23 [dev dev 2/5] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.lock && rm -f /tmp/requirements.lock
+#23 CACHED
+
+#24 [dev dev 4/5] COPY --chmod=0755 scripts/dev-entrypoint.sh /usr/local/bin/dev-entrypoint.sh
+#24 CACHED
+
+#14 [dev base 2/2] RUN groupadd -g "1000" app && useradd -u "1000" -g "1000" -m -d /home/app app
+#14 CACHED
+
+#25 [dev dev 1/5] COPY requirements.lock /tmp/requirements.lock
+#25 CACHED
+
+#26 [dev dev 3/5] RUN printf '#!/bin/sh\nPGPASSFILE=/run/pgpass/reader\nexport PGPASSFILE\nexec python -m table_diff "$@"\n' > /usr/local/bin/table-diff  && chmod 0755 /usr/local/bin/table-diff  && mkdir /run/pgpass /secrets && chown "1000:1000" /run/pgpass
+#26 CACHED
+
+#27 [dev dev 5/5] WORKDIR /workspace
+#27 CACHED
+
+#28 [dev] exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:4adeba01fe8a3a7fb3cbce75726940f36b2d4ada19c5072dc61a4dc3b87539fc done
+#28 exporting config sha256:c8ea2390649857d7d3723bca691150d91c270402d7df62ec446392be6e28b7a4 done
+#28 exporting attestation manifest sha256:2aa6ea59d59d3f9e3ec62e4841460bac1c3074b90a7cc0b67e3180991df17553 0.0s done
+#28 exporting manifest list sha256:039816a82c15466c34eaa8d7924718bc72b799547021e98091fbaaa298980497 done
+#28 naming to docker.io/library/dc-table-diff-verifier-dev:run-pytest-20261211t052808z-c821ec done
+#28 unpacking to docker.io/library/dc-table-diff-verifier-dev:run-pytest-20261211t052808z-c821ec
+#28 unpacking to docker.io/library/dc-table-diff-verifier-dev:run-pytest-20261211t052808z-c821ec 0.3s done
+#28 DONE 0.3s
+
+#29 [dev] resolving provenance for metadata file
+#29 DONE 0.0s
+ dev  Built
+ oracle  Built
+ secrets  Built
+bash scripts/run_exclusive.sh --starts "dev oracle postgres" pytest -- bash scripts/stack_run.sh python -m pytest -q -p no:cacheprovider tests/test_release_checklist.py tests/test_evidence_m3.py
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-secrets-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-postgres-1  Creating
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-postgres-1  Created
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-secrets-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-secrets-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-postgres-1  Starting
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-postgres-1  Started
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-postgres-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-secrets-1  Waiting
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-secrets-1  Exited
+ Container dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec-postgres-1  Healthy
+........                                                                 [100%]
+8 passed in 0.38s
+budget: 2.20 CPUs and 2560 MiB with the start (budget 3.00 CPUs, 5120 MiB)
+log: /work/projects/tdv-m3relclose-clone-20261211T052738Z/docs/evidence/raw/pytest-20261211T052810Z.log
+exit: 0
+make[1]: Leaving directory '/work/projects/tdv-m3relclose-clone-20261211T052738Z'
+run_project: tearing down dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec
+teardown: project dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec has no containers, networks or volumes left
+run_project: dc-table-diff-verifier-run-pytest-20261211t052808z-c821ec torn down (exit 0); run exit 0
+exit: 0
+relclose: 0 step(s) failed
